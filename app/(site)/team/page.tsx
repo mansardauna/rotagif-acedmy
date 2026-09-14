@@ -6,22 +6,29 @@ type Person = {
   role?: string;
   department?: string;
   image?: string;
+  // Most headshots crop safely from the top (object-top). A few have a lot
+  // of empty headroom above the actual head, which crops into the face
+  // instead — those get an explicit CSS object-position override here.
+  objectPosition?: string;
 };
 
 // Real people already used elsewhere on the site (About page's leadership
 // carousel) — reused here rather than duplicated with different data.
 const STAFF: Person[] = [
   { name: "Arokoyo Olayemi", role: "Executive Director", image: "/Arokoyo.png" },
-  { name: "Halimah Muhammad", role: "Junior Project Manager", department: "Operations", image: "/team/halimah-muhammad.jpg" },
-  { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT", image: "/team/paul-anyebe.jpeg" },
-  { name: "Courage Umunna", role: "Social Media Manager", department: "Designer", image: "/team/courage-umunna.jpg" },
+  { name: "Halimah Muhammad", role: "Junior Project Manager", department: "Operations Department", image: "/team/halimah-muhammad.jpg" },
+  { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT Department", image: "/team/paul-anyebe.jpeg" },
+  { name: "Courage Umunna", role: "Social Media Manager", department: "Designer Department", image: "/team/courage-umunna.jpg" },
   { name: "Barnabas Orsar", role: "Junior Project Manager", department: "Brand Storytelling & Communications", image: "/team/barnabas-orsar.jpeg" },
-  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program", image: "/team/lola-agondogo.png" },
-  { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication", image: "/team/precious-oyewole.jpeg" },
-  { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program", image: "/team/samuel-kofoworola.jpeg" },
+  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program Department", image: "/team/lola-agondogo.png" },
+  { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication Department", image: "/team/precious-oyewole.jpeg" },
+  // Unlike the others, this photo has a lot of empty wall space above his
+  // head — top-cropping this one cuts into his chin/beard instead, so it
+  // needs its own crop position rather than the shared default.
+  { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program Department", image: "/team/samuel-kofoworola.jpeg", objectPosition: "center 41%" },
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
-  { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jfif" },
-  { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jfif" },
+  { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jpg" },
+  { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jpg" },
 ];
 
 const ADVISORY_BOARD: Person[] = [
@@ -43,7 +50,13 @@ function PersonCard({ person }: { person: Person }) {
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
       <div className="relative w-full aspect-square bg-white">
         {person.image ? (
-          <Image src={person.image} alt={person.name || "Team member"} fill className="object-cover object-top" />
+          <Image
+            src={person.image}
+            alt={person.name || "Team member"}
+            fill
+            className="object-cover"
+            style={{ objectPosition: person.objectPosition || "top" }}
+          />
         ) : null}
       </div>
       <div className="p-5 text-center">
