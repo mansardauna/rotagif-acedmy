@@ -4,6 +4,7 @@ import { User } from "lucide-react";
 type Person = {
   name?: string;
   role?: string;
+  department?: string;
   image?: string;
 };
 
@@ -11,13 +12,16 @@ type Person = {
 // carousel) — reused here rather than duplicated with different data.
 const STAFF: Person[] = [
   { name: "Arokoyo Olayemi", role: "Executive Director", image: "/Arokoyo.png" },
-  { name: "Halimah Muhammad", role: "Junior Project Manager (Operations)", image: "/team/halimah-muhammad.jpg" },
-  { name: "Paul Anyebe", role: "Full Stack Developer", image: "/team/paul-anyebe.jpeg" },
-  { name: "Barnabas Orsar", role: "Junior Project Manager - Brand Storytelling & Communications", image: "/team/barnabas-orsar.jpeg" },
-  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager - Program Department", image: "/team/lola-agondogo.jpeg" },
-  { name: "Precious Oyewole", role: "Junior Project Manager - Communication Department", image: "/team/precious-oyewole.jpeg" },
-  { name: "Samuel Kofoworola", role: "Junior Project Manager - Program Department", image: "/team/samuel-kofoworola.jpeg" },
-  { name: "Tosin Adebowale", role: "Onsite Ambassador", image: "/team/tosin-adebowale.jpeg" },
+  { name: "Halimah Muhammad", role: "Junior Project Manager", department: "Operations", image: "/team/halimah-muhammad.jpg" },
+  { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT", image: "/team/paul-anyebe.jpeg" },
+  { name: "Courage Umunna", role: "Social Media Manager", department: "Designer", image: "/team/courage-umunna.jpg" },
+  { name: "Barnabas Orsar", role: "Junior Project Manager", department: "Brand Storytelling & Communications", image: "/team/barnabas-orsar.jpeg" },
+  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program", image: "/team/lola-agondogo.png" },
+  { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication", image: "/team/precious-oyewole.jpeg" },
+  { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program", image: "/team/samuel-kofoworola.jpeg" },
+  { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
+  { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jfif" },
+  { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jfif" },
 ];
 
 const ADVISORY_BOARD: Person[] = [
@@ -37,9 +41,9 @@ const ADVISORY_PLACEHOLDER_COUNT = 0;
 function PersonCard({ person }: { person: Person }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="relative w-full aspect-square bg-primary">
+      <div className="relative w-full aspect-square bg-white">
         {person.image ? (
-          <Image src={person.image} alt={person.name || "Team member"} fill className="object-cover" />
+          <Image src={person.image} alt={person.name || "Team member"} fill className="object-cover object-top" />
         ) : null}
       </div>
       <div className="p-5 text-center">
@@ -53,6 +57,9 @@ function PersonCard({ person }: { person: Person }) {
         ) : (
           <p className="text-gray-400 text-sm font-semibold italic mt-1">Role Coming Soon</p>
         )}
+        {person.department ? (
+          <p className="text-gray-500 text-xs mt-0.5">{person.department}</p>
+        ) : null}
       </div>
     </div>
   );
@@ -93,9 +100,6 @@ export default function TeamPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-cal-sans text-3xl md:text-4xl text-gray-900 mb-3">Our Team</h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
-              The staff leading ROTAGI&apos;s day-to-day work.
-            </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {STAFF.map((person) => (

@@ -67,7 +67,7 @@ const DonatePrompt = () => {
               Sponsor African Girls and Women in Tech
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-5">
-              With $20 (₦30,000), you can provide a laptop, AI tool subscriptions, and a scholarship.
+              With $20 (₦30,000), you can provide AI tool subscriptions and a scholarship.
             </p>
 
             <Button href="/donate" variant="primary" size="sm" className="rounded-full">
