@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { User } from "lucide-react";
-// no-op: forces a fresh Vercel deployment
 
 type Person = {
   name?: string;
