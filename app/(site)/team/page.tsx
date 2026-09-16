@@ -29,6 +29,7 @@ const STAFF: Person[] = [
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
   { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jpg" },
   { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jpg" },
+  { name: "Ali Muhammad", role: "Accountant", department: "Account Department", image: "/team/ali-muhammad.jpeg" },
 ];
 
 const ADVISORY_BOARD: Person[] = [
