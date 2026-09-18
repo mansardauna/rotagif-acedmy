@@ -26,10 +26,10 @@ const STAFF: Person[] = [
   // head — top-cropping this one cuts into his chin/beard instead, so it
   // needs its own crop position rather than the shared default.
   { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program Department", image: "/team/samuel-kofoworola.jpeg", objectPosition: "center 41%" },
+  { name: "Ali Muhammad", role: "Accountant", department: "Account Department", image: "/team/ali-muhammad.jpeg" },
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
   { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jpg" },
   { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jpg" },
-  { name: "Ali Muhammad", role: "Accountant", department: "Account Department", image: "/team/ali-muhammad.jpeg" },
 ];
 
 const ADVISORY_BOARD: Person[] = [
