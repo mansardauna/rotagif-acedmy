@@ -86,11 +86,12 @@ export default function EventForm({ initialData, onSubmit, onCancel, isLoading }
     }));
   };
 
+  // Must store Quill's own HTML untouched: rewriting it here (nbsp -> space)
+  // makes the controlled value differ from Quill's contents on every change,
+  // so it re-sets itself and re-fires onChange forever (freezes the tab on
+  // paste). Normalizing happens once, at submit time.
   const handleDescriptionChange = (description: string) => {
-    // Pasting from Word/Docs/AI drafts often carries real non-breaking spaces
-    // instead of regular ones, which leaves the published prose with no valid
-    // line-wrap points and forces the browser to hard-break mid-word.
-    setFormData((prev) => ({ ...prev, description: normalizeRichTextHtml(description) }));
+    setFormData((prev) => ({ ...prev, description }));
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -118,6 +119,7 @@ export default function EventForm({ initialData, onSubmit, onCancel, isLoading }
     // Add schedule if not present, for compatibility with UI
     const finalData = {
       ...formData,
+      description: normalizeRichTextHtml(formData.description || ""),
       schedule: [
         { content: formData.date, image: "/date.png" },
         { content: formData.time, image: "/clock.png" },

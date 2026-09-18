@@ -60,12 +60,20 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
     }
   };
 
+  // Must store Quill's own HTML untouched: the editor is controlled, and
+  // rewriting it here (nbsp -> space) makes value differ from Quill's contents
+  // on every change, so it re-sets itself and re-fires onChange forever
+  // (freezes the tab on paste). Normalizing happens once, at submit time.
   const handleContentChange = (content: string) => {
-    // Pasting from Word/Docs/AI drafts often carries real non-breaking spaces
-    // instead of regular ones, which leaves the published prose with no valid
-    // line-wrap points and forces the browser to hard-break mid-word.
-    setFormData((prev) => ({ ...prev, content: normalizeRichTextHtml(content) }));
+    setFormData((prev) => ({ ...prev, content }));
   };
+
+  // Pasting from Word/Docs/AI drafts often carries real non-breaking spaces,
+  // which leaves published prose with no valid line-wrap points.
+  const withNormalizedContent = (data: BlogPost): BlogPost => ({
+    ...data,
+    content: normalizeRichTextHtml(data.content || ""),
+  });
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -88,15 +96,14 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
   };
 
   const handleSave = (status: "draft" | "published") => {
-    const updatedData = { ...formData, status };
-    setFormData(updatedData);
-    onSubmit(updatedData, pendingImageFile);
+    setFormData((prev) => ({ ...prev, status }));
+    onSubmit(withNormalizedContent({ ...formData, status }), pendingImageFile);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Default to current status if triggered by Enter key
-    onSubmit(formData, pendingImageFile);
+    onSubmit(withNormalizedContent(formData), pendingImageFile);
   };
 
   const modules = {
