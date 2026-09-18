@@ -125,13 +125,13 @@ export const adminService = {
         method: "PATCH",
         body: payload,
       });
-      return normalizeBlog(res.data!);
+      return normalizeBlog(res.data?.post || res.data!);
     } else {
       const res = await apiFetch<ApiResponse<any>>("/admin/blog/posts", {
         method: "POST",
         body: payload,
       });
-      return normalizeBlog(res.data!);
+      return normalizeBlog(res.data?.post || res.data!);
     }
   },
 
@@ -146,7 +146,7 @@ export const adminService = {
       method: "POST",
       body: formData,
     });
-    return normalizeBlog(res.data!);
+    return normalizeBlog(res.data?.post || res.data!);
   },
 
   // Event operations
@@ -224,7 +224,7 @@ export const adminService = {
       method: "POST",
       body: formData,
     });
-    return normalizeEvent(res.data!);
+    return normalizeEvent(res.data?.event || res.data!);
   },
 
   // Mentor operations

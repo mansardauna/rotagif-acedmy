@@ -24,6 +24,18 @@ interface BlogFormProps {
   isLoading?: boolean;
 }
 
+// Mirrors the backend's slugify (src/routes/adminBlog.js): lowercase, hyphens,
+// capped at 80 chars, so the suggested slug matches what the server would make.
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80)
+    .replace(/-+$/g, "");
+}
+
 export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }: BlogFormProps) {
   const [showHtmlSource, setShowHtmlSource] = useState(false);
   // A picked file is kept separate from formData.image (which stays a plain
@@ -47,8 +59,17 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
     }
   );
 
+  // Once the admin types a slug themselves (or the post already has one),
+  // stop overwriting it as the title changes; otherwise it follows the title.
+  const [slugTouched, setSlugTouched] = useState(!!initialData?.slug);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+    if (name === "slug") setSlugTouched(true);
+    if (name === "title" && !slugTouched) {
+      setFormData((prev) => ({ ...prev, title: value, slug: slugify(value) }));
+      return;
+    }
     if (name.startsWith("author.")) {
       const authorField = name.split(".")[1];
       setFormData((prev) => ({
@@ -70,8 +91,10 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
 
   // Pasting from Word/Docs/AI drafts often carries real non-breaking spaces,
   // which leaves published prose with no valid line-wrap points.
+  // Also guarantees a slug is sent even if the field was cleared by hand.
   const withNormalizedContent = (data: BlogPost): BlogPost => ({
     ...data,
+    slug: data.slug.trim() || slugify(data.title),
     content: normalizeRichTextHtml(data.content || ""),
   });
 
@@ -142,7 +165,9 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700">Slug</label>
+            <label className="text-sm font-semibold text-gray-700">
+              Slug <span className="font-normal text-gray-400">(optional — generated from the title if left blank)</span>
+            </label>
             <input
               type="text"
               name="slug"
@@ -150,7 +175,6 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
               onChange={handleChange}
               placeholder="how-to-start-ai"
               className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black/5 focus:border-black transition-all"
-              required
             />
           </div>
 
