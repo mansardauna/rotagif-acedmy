@@ -20,7 +20,7 @@ const STAFF: Person[] = [
   { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT Department", image: "/team/paul-anyebe.jpeg" },
   { name: "Courage Umunna", role: "Social Media Manager", department: "Designer Department", image: "/team/courage-umunna.jpg" },
   { name: "Barnabas Orsar", role: "Junior Project Manager", department: "Brand Storytelling & Communications", image: "/team/barnabas-orsar.jpeg" },
-  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program Department", image: "/team/lola-agondogo.png" },
+  { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program Department", image: "/team/lola-agondogo.jpeg", objectPosition: "center 24%" },
   { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication Department", image: "/team/precious-oyewole.jpeg" },
   // Unlike the others, this photo has a lot of empty wall space above his
   // head — top-cropping this one cuts into his chin/beard instead, so it
