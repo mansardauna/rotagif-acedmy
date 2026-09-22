@@ -9,6 +9,35 @@ import {
   CohortDashboard as CohortDashboardData,
 } from "@/lib/services/cohort.service";
 
+// Many mobile browsers (iOS Safari, in-app browsers like Instagram/Facebook)
+// ignore the `download` attribute on a data: URL — it just navigates to it
+// instead of saving a file, which is why some learners could see their
+// certificate but not download it. Converting to a blob: URL first makes
+// `download` work on every browser we've tested; if that ever throws (very
+// old browsers), open the data URL in a new tab so the learner can still
+// long-press/share to save it manually.
+function downloadDataUrl(dataUrl: string, filename: string) {
+  try {
+    const [meta, base64] = dataUrl.split(",");
+    const mimeMatch = meta.match(/data:([^;]+);base64/);
+    const mime = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: mime });
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  } catch {
+    window.open(dataUrl, "_blank");
+  }
+}
+
 function ActionCard({
   title,
   subtitle,
@@ -245,21 +274,21 @@ function CertificateChecker({ program, onClose }: { program: string; onClose: ()
           {/* eslint-disable-next-line @next/next/no-img-element -- data: URL */}
           <img src={certImage} alt="Your certificate" className="w-full rounded-lg border border-gray-100 mb-4" />
           <div className="flex gap-3">
-            <a
-              href={certImage}
-              download="certificate.png"
+            <button
+              type="button"
+              onClick={() => downloadDataUrl(certImage, "certificate.png")}
               className="flex-1 inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary/90 text-white font-bold py-3 rounded-xl"
             >
               <Download className="w-4 h-4" /> Image
-            </a>
+            </button>
             {certPdf && (
-              <a
-                href={certPdf}
-                download="certificate.pdf"
+              <button
+                type="button"
+                onClick={() => downloadDataUrl(certPdf, "certificate.pdf")}
                 className="flex-1 inline-flex items-center justify-center gap-2 border-2 border-gray-200 hover:bg-gray-50 text-gray-700 font-bold py-3 rounded-xl"
               >
                 <Download className="w-4 h-4" /> PDF
-              </a>
+              </button>
             )}
           </div>
         </div>
