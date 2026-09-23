@@ -52,12 +52,15 @@ const About = () => {
         <div className="max-w-6xl mx-auto text-center">
           <div className="mb-12">
             <h2 className="text-white uppercase">Leadership team</h2>
-            <Link
-              href="/team"
-              className="inline-block mt-4 text-white/90 hover:text-white text-sm font-semibold underline underline-offset-4"
-            >
-              Meet the full team &amp; advisory board
-            </Link>
+            {/* Hidden per request — /team link paused for now, not removed. */}
+            {false && (
+              <Link
+                href="/team"
+                className="inline-block mt-4 text-white/90 hover:text-white text-sm font-semibold underline underline-offset-4"
+              >
+                Meet the full team &amp; advisory board
+              </Link>
+            )}
           </div>
 
           <div className="md:hidden">
