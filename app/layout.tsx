@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ROTAGI Empowering African Girl Innovators",
     description: "Equipping African girls and women with AI literacy, digital skills, and leadership confidence.",
-    url: "https://rotagi.org",
+    url: "https://www.rotagif.com",
     siteName: "ROTAGI",
     images: [
       {
