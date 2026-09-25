@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/', '/_next/'],
     },
-    sitemap: 'https://rotagif.org/sitemap.xml',
+    sitemap: 'https://www.rotagif.com/sitemap.xml',
   };
 }
