@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { Calendar, Clock, ChevronLeft, MapPin, Share2 } from "lucide-react";
+import { Calendar, Clock, ChevronLeft, MapPin } from "lucide-react";
 import PTA from "@/components/globalComp/PTA";
+import ShareButton from "@/components/globalComp/ShareButton";
 import AdSenseUnit from "@/components/globalComp/AdSenseUnit";
 import { publicService } from "@/lib/services/public.service";
 import { notFound } from "next/navigation";
@@ -145,12 +146,12 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                   Support our cause
                 </Link>
                 
-                <button
+                <ShareButton
+                  title={event.title}
+                  label="Share Event"
+                  heading="Share this event"
                   className="w-full py-4 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-2xl font-semibold text-center transition-colors border border-gray-200 flex items-center justify-center gap-2"
-                >
-                  <Share2 size={18} />
-                  Share Event
-                </button>
+                />
               </div>
             </div>
           </div>

@@ -8,6 +8,8 @@ export type PartnershipInterestPayload = {
   website?: string;
   interestAreas?: string[];
   message?: string;
+  _hp?: string;
+  captchaToken?: string;
 };
 
 export type PartnershipInterestResponse = {

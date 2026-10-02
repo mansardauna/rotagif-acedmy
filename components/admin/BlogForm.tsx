@@ -6,11 +6,25 @@ import { BlogPost } from "@/types/blog";
 import Button from "@/components/ui/Button";
 import { Save, X, Image as ImageIcon, User, Tag, Upload, Link as LinkIcon, Code } from "lucide-react";
 import { adminService } from "@/lib/services/admin.service";
-import { normalizeRichTextHtml } from "@/lib/utils";
+import { normalizeRichTextHtml, autoLinkHtml } from "@/lib/utils";
+import { loadQuillWithAutoLink } from "@/lib/quillAutoLink";
 import "react-quill-new/dist/quill.snow.css";
 
 // Dynamic import for React Quill to avoid SSR issues
-const ReactQuill = dynamic(() => import("react-quill-new"), {
+// Kept at file level (not inside the component) so the editor options keep the
+// same identity between renders and Quill isn't re-created on every keystroke.
+const modules = {
+  autoLink: true,
+  toolbar: [
+    [{ header: [1, 2, 3, false] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ list: "ordered" }, { list: "bullet" }],
+    ["link", "image"],
+    ["clean"],
+  ],
+};
+
+const ReactQuill = dynamic(loadQuillWithAutoLink, {
   ssr: false,
   loading: () => <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />,
 });
@@ -95,7 +109,7 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
   const withNormalizedContent = (data: BlogPost): BlogPost => ({
     ...data,
     slug: data.slug.trim() || slugify(data.title),
-    content: normalizeRichTextHtml(data.content || ""),
+    content: autoLinkHtml(normalizeRichTextHtml(data.content || "")),
   });
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -127,16 +141,6 @@ export default function BlogForm({ initialData, onSubmit, onCancel, isLoading }:
     e.preventDefault();
     // Default to current status if triggered by Enter key
     onSubmit(withNormalizedContent(formData), pendingImageFile);
-  };
-
-  const modules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
   };
 
   return (

@@ -6,16 +6,18 @@ import { events as EventType } from "@/types/event";
 import Button from "@/components/ui/Button";
 import { Save, X, Calendar, MapPin, Clock, Image as ImageIcon, Link as LinkIcon, Upload, Code } from "lucide-react";
 import { adminService } from "@/lib/services/admin.service";
-import { normalizeRichTextHtml } from "@/lib/utils";
+import { normalizeRichTextHtml, autoLinkHtml } from "@/lib/utils";
+import { loadQuillWithAutoLink } from "@/lib/quillAutoLink";
 import "react-quill-new/dist/quill.snow.css";
 
 // Dynamic import for React Quill to avoid SSR issues — same pattern as BlogForm.
-const ReactQuill = dynamic(() => import("react-quill-new"), {
+const ReactQuill = dynamic(loadQuillWithAutoLink, {
   ssr: false,
   loading: () => <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />,
 });
 
 const quillModules = {
+  autoLink: true,
   toolbar: [
     [{ header: [1, 2, 3, false] }],
     ["bold", "italic", "underline", "strike"],
@@ -119,7 +121,7 @@ export default function EventForm({ initialData, onSubmit, onCancel, isLoading }
     // Add schedule if not present, for compatibility with UI
     const finalData = {
       ...formData,
-      description: normalizeRichTextHtml(formData.description || ""),
+      description: autoLinkHtml(normalizeRichTextHtml(formData.description || "")),
       schedule: [
         { content: formData.date, image: "/date.png" },
         { content: formData.time, image: "/clock.png" },

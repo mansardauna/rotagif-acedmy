@@ -2,8 +2,9 @@ import { publicService } from "@/lib/services/public.service";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, Calendar, User, Tag, Share2 } from "lucide-react";
+import { ChevronLeft, Calendar, User, Tag } from "lucide-react";
 import PTA from "@/components/globalComp/PTA";
+import ShareButton from "@/components/globalComp/ShareButton";
 import AdSenseUnit from "@/components/globalComp/AdSenseUnit";
 import { normalizeRichTextHtml } from "@/lib/utils";
 
@@ -162,10 +163,12 @@ export default async function BlogPostPage({
                   Support our cause
                 </Link>
 
-                <button className="w-full py-4 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-2xl font-semibold text-center transition-colors border border-gray-200 flex items-center justify-center gap-2">
-                  <Share2 size={18} />
-                  Share Story
-                </button>
+                <ShareButton
+                  title={post.title}
+                  label="Share Story"
+                  heading="Share this story"
+                  className="w-full py-4 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-2xl font-semibold text-center transition-colors border border-gray-200 flex items-center justify-center gap-2"
+                />
               </div>
             </div>
           </div>

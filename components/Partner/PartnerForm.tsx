@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import Button from "@/components/ui/Button";
 import { submitPartnershipInterest, PartnershipInterestPayload } from "@/lib/services/partnership.service";
 
@@ -26,6 +27,9 @@ const PartnerForm = ({
     partnershipType: "", // Updated to single select based on image
   });
   const [loading, setLoading] = useState(false);
+  // Hidden honeypot: real visitors never see or fill it, bots usually do.
+  const [honeypot, setHoneypot] = useState("");
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -40,7 +44,14 @@ const PartnerForm = ({
     onSubmitStart();
 
     try {
+      let captchaToken = "";
+      if (executeRecaptcha) {
+        captchaToken = await executeRecaptcha("partner_form");
+      }
+
       const payload: PartnershipInterestPayload = {
+        _hp: honeypot,
+        captchaToken,
         organizationName: formData.organizationName,
         contactName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
@@ -87,6 +98,16 @@ const PartnerForm = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-10">
+          <input
+            type="text"
+            name="_hp"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+          />
           {/* Contact Information */}
           <div className="space-y-6">
             <h3 className="text-xl text-black">Contact Information</h3>
