@@ -27,6 +27,7 @@ const STAFF: Person[] = [
   // needs its own crop position rather than the shared default.
   { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program Department", image: "/team/samuel-kofoworola.jpeg", objectPosition: "center 41%" },
   { name: "Ali Muhammad", role: "Accountant", department: "Account Department", image: "/team/ali-muhammad.jpeg" },
+  { name: "Olajumoke Oguntoyinbo", role: "Community & Operation Coordinator", image: "/team/olajumoke-oguntoyinbo.jpg" },
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
   { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jpg" },
   { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jpg" },
