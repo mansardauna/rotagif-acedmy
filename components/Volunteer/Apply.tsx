@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { UploadCloud, Plus, Loader2, CheckCircle, AlertCircle, FileText } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { submitVolunteerApplication } from "@/lib/services/volunteer.service";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
@@ -13,42 +13,42 @@ type FormData = {
   phone?: string;
   motivation: string;
   experience: string;
-  photo: FileList;
-  idDocument: FileList;
   cv: FileList;
   _hp: string;
 };
 
 export default function VolunteerForm() {
   const { executeRecaptcha } = useGoogleReCaptcha();
-  const { register, handleSubmit, setValue, watch, reset } = useForm<FormData>();
-  const [fileNames, setFileNames] = useState({
-    photo: "",
-    idDocument: "",
-    cv: "",
-  });
-  const [selectedFiles, setSelectedFiles] = useState<{
-    photo?: File;
-    idDocument?: File;
-    cv?: File;
-  }>({});
-  const [filePreviews, setFilePreviews] = useState({
-    photo: "",
-  });
+  const { register, handleSubmit, setValue, reset } = useForm<FormData>();
+  const [cvName, setCvName] = useState("");
+  const [cvFile, setCvFile] = useState<File | undefined>();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  // The error message sits right above the button so it's always in view
+  // when someone presses Apply; scroll to it in case it was off-screen.
+  const showError = (message: string) => {
+    setStatus("error");
+    setErrorMsg(message);
+    setTimeout(() => errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  };
+
+  const resetForm = () => {
+    reset();
+    setCvName("");
+    setCvFile(undefined);
+  };
+
+  // react-hook-form skips onSubmit silently when a required field is empty,
+  // which made Apply look dead. Tell the person what's missing instead.
+  const onInvalid = () => {
+    showError("Please fill in your first name, last name, email address and why you want to volunteer.");
+  };
 
   const onSubmit = async (data: FormData) => {
-    // Manual validation for files because hidden inputs cannot use HTML validation
-    if (!selectedFiles.photo || !selectedFiles.idDocument || !selectedFiles.cv) {
-      setStatus("error");
-      setErrorMsg("Please upload your Photo, ID Document, and CV.");
-      return;
-    }
-
     if (!data.motivation || data.motivation.trim().length < 20) {
-      setStatus("error");
-      setErrorMsg("Please provide a longer motivation message (at least 20 characters).");
+      showError("Please provide a longer motivation message (at least 20 characters).");
       return;
     }
 
@@ -58,7 +58,7 @@ export default function VolunteerForm() {
     try {
       let captchaToken = "";
       if (executeRecaptcha) {
-        captchaToken = await executeRecaptcha('volunteer_form');
+        captchaToken = await executeRecaptcha("volunteer_form");
       }
 
       const formPayload = new FormData();
@@ -66,55 +66,40 @@ export default function VolunteerForm() {
       formPayload.append("lastName", data.lastName);
       formPayload.append("email", data.email);
       if (data.phone) formPayload.append("phone", data.phone);
-      formPayload.append("experience", data.experience);
+      formPayload.append("yearsExperience", data.experience);
       formPayload.append("motivation", data.motivation);
-      
-      formPayload.append("photo", selectedFiles.photo);
-      formPayload.append("idDocument", selectedFiles.idDocument);
-      formPayload.append("cv", selectedFiles.cv);
+      if (cvFile) formPayload.append("cv", cvFile);
       formPayload.append("_hp", data._hp || "");
       formPayload.append("captchaToken", captchaToken);
 
       const res = await submitVolunteerApplication(formPayload);
       if (res.success) {
         setStatus("success");
-        reset();
-        setFileNames({ photo: "", idDocument: "", cv: "" });
-        setFilePreviews({ photo: "" });
-        setSelectedFiles({});
+        resetForm();
       } else {
-        setStatus("error");
-        setErrorMsg("Failed to submit application. Please check the fields and try again.");
+        showError("Failed to submit application. Please check the fields and try again.");
       }
     } catch (err: any) {
-      const msg = err?.message || "";
-      if (msg.includes("400")) {
-        setStatus("error");
-        setErrorMsg("Validation error: Please ensure all required fields and files (JPG/PNG/PDF) are provided.");
-      } else if (msg.includes("500") || msg.toLowerCase().includes("internal")) {
+      const msg: string = err?.message || "";
+      if (msg.includes("500") || msg.toLowerCase().includes("internal")) {
+        // The application is saved before the notification email is sent, so a
+        // 500 here usually means only the email step failed.
         setStatus("success");
-        reset();
-        setFileNames({ photo: "", idDocument: "", cv: "" });
-        setFilePreviews({ photo: "" });
-        setSelectedFiles({});
+        resetForm();
+      } else if (msg) {
+        showError(msg);
       } else {
-        setStatus("error");
-        setErrorMsg("Something went wrong. Please try again.");
+        showError("Something went wrong. Please try again.");
       }
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, fieldName: "photo" | "idDocument" | "cv") => {
+  const handleCvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setFileNames((prev) => ({ ...prev, [fieldName]: file.name }));
-      setSelectedFiles((prev) => ({ ...prev, [fieldName]: file }));
-      setValue(fieldName, e.target.files as FileList);
-
-      if (fieldName === "photo" && file.type.startsWith("image/")) {
-        const url = URL.createObjectURL(file);
-        setFilePreviews((prev) => ({ ...prev, photo: url }));
-      }
+      setCvName(file.name);
+      setCvFile(file);
+      setValue("cv", e.target.files as FileList);
     }
   };
 
@@ -156,15 +141,8 @@ export default function VolunteerForm() {
           </p>
         </div>
 
-        {status === "error" && (
-          <div className="mt-4 mx-10 flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
         {/* Form */}
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6 bg-[#fff6fb] p-10">
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="mt-8 space-y-6 bg-[#fff6fb] p-10">
           <input
             type="text"
             {...register("_hp")}
@@ -248,111 +226,51 @@ export default function VolunteerForm() {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Photo Upload */}
-            <div>
-              <label className="block text-sm font-medium text-gray-500 mb-2">
-                Photo (JPG/PNG) *
-              </label>
-              <label className="relative w-full h-40 flex flex-col items-center justify-center border-none rounded-lg p-4 cursor-pointer bg-white hover:bg-pink-50 transition overflow-hidden group">
-                {filePreviews.photo ? (
-                  <>
-                    <img src={filePreviews.photo} alt="Preview" className="absolute inset-0 w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
-                      <p className="text-white text-xs font-bold uppercase">Change</p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <UploadCloud className="w-6 h-6 text-gray-500 mb-2" />
-                    <p className="text-xs text-gray-500 text-center break-all px-2">
-                      Upload Photo
-                    </p>
-                    <div className="mt-2 bg-pink-500 text-white p-1.5 rounded-full">
-                      <Plus size={14} />
-                    </div>
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  {...register("photo")}
-                  onChange={(e) => handleFileChange(e, "photo")}
-                />
-              </label>
-            </div>
-
-            {/* ID Upload */}
-            <div>
-              <label className="block text-sm font-medium text-gray-500 mb-2">
-                ID Document *
-              </label>
-              <label className="w-full h-40 flex flex-col items-center justify-center border-none rounded-lg p-4 cursor-pointer bg-white hover:bg-pink-50 transition text-center">
-                {fileNames.idDocument ? (
-                  <>
-                    <FileText className="w-8 h-8 text-pink-500 mb-2" />
-                    <p className="text-xs text-gray-700 font-semibold break-all px-2 line-clamp-2">
-                      {fileNames.idDocument}
-                    </p>
-                    <p className="text-[10px] text-gray-400 mt-2">Click to change</p>
-                  </>
-                ) : (
-                  <>
-                    <UploadCloud className="w-6 h-6 text-gray-500 mb-2" />
-                    <p className="text-xs text-gray-500 text-center break-all px-2">
-                      Upload ID (PDF/JPG)
-                    </p>
-                    <div className="mt-2 bg-pink-500 text-white p-1.5 rounded-full">
-                      <Plus size={14} />
-                    </div>
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
-                  className="hidden"
-                  {...register("idDocument")}
-                  onChange={(e) => handleFileChange(e, "idDocument")}
-                />
-              </label>
-            </div>
-
-            {/* CV Upload */}
-            <div>
-              <label className="block text-sm font-medium text-gray-500 mb-2">
-                CV Upload *
-              </label>
-              <label className="w-full h-40 flex flex-col items-center justify-center border-none rounded-lg p-4 cursor-pointer bg-white hover:bg-pink-50 transition text-center">
-                {fileNames.cv ? (
-                  <>
-                    <FileText className="w-8 h-8 text-pink-500 mb-2" />
-                    <p className="text-xs text-gray-700 font-semibold break-all px-2 line-clamp-2">
-                      {fileNames.cv}
-                    </p>
-                    <p className="text-[10px] text-gray-400 mt-2">Click to change</p>
-                  </>
-                ) : (
-                  <>
-                    <UploadCloud className="w-6 h-6 text-gray-500 mb-2" />
-                    <p className="text-xs text-gray-500 text-center break-all px-2">
-                      Upload CV (PDF/DOC)
-                    </p>
-                    <div className="mt-2 bg-pink-500 text-white p-1.5 rounded-full">
-                      <Plus size={14} />
-                    </div>
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx"
-                  className="hidden"
-                  {...register("cv")}
-                  onChange={(e) => handleFileChange(e, "cv")}
-                />
-              </label>
-            </div>
+          {/* CV Upload (optional) */}
+          <div>
+            <label className="block text-sm font-medium text-gray-500 mb-2">
+              CV Upload <span className="text-gray-400">(optional)</span>
+            </label>
+            <label className="w-full h-32 flex flex-col items-center justify-center border-none rounded-lg p-4 cursor-pointer bg-white hover:bg-pink-50 transition text-center">
+              {cvName ? (
+                <>
+                  <FileText className="w-8 h-8 text-pink-500 mb-2" />
+                  <p className="text-xs text-gray-700 font-semibold break-all px-2 line-clamp-2">
+                    {cvName}
+                  </p>
+                  <p className="text-[10px] text-gray-400 mt-2">Click to change</p>
+                </>
+              ) : (
+                <>
+                  <UploadCloud className="w-6 h-6 text-gray-500 mb-2" />
+                  <p className="text-xs text-gray-500 text-center break-all px-2">
+                    Upload CV (PDF/DOC)
+                  </p>
+                  <div className="mt-2 bg-pink-500 text-white p-1.5 rounded-full">
+                    <Plus size={14} />
+                  </div>
+                </>
+              )}
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                className="hidden"
+                {...register("cv")}
+                onChange={handleCvChange}
+              />
+            </label>
           </div>
+
+          {status === "error" && (
+            <div
+              ref={errorRef}
+              role="alert"
+              className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm"
+            >
+              <AlertCircle className="w-5 h-5 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
 
           {/* Submit Button */}
           <button
