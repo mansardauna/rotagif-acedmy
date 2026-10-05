@@ -3,8 +3,20 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import Button from "../ui/Button";
 import { DonationDetailsInputs } from "@/types/donation";
 import { useState, useEffect, useMemo } from "react";
-import { ChevronDown, Search, ShieldCheck } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import countriesData from "@/data/countries.json";
+
+// A classic solid padlock (closed shackle, keyhole) for the security message.
+function Padlock({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
+      <circle cx="12" cy="15.2" r="1.7" fill="#fff" />
+      <rect x="11.1" y="15.8" width="1.8" height="3.4" rx="0.9" fill="#fff" />
+    </svg>
+  );
+}
 
 // Define the Country type based on our JSON structure
 type Country = {
@@ -146,7 +158,7 @@ const DonateDetails = ({ onNext }: Props) => {
       >
         {/* Security first: this is what a donor needs to see before typing anything */}
         <div className="mb-8 rounded-2xl bg-pink-50 border border-pink-100 p-5 flex gap-4 items-center">
-          <ShieldCheck className="w-9 h-9 text-[#D62D88] shrink-0" />
+          <Padlock className="w-10 h-10 text-[#D62D88] shrink-0" />
           <div>
             <p className="font-cal-sans text-xl sm:text-2xl text-[#D62D88] uppercase leading-tight">
               100% Secure Donation
@@ -469,7 +481,7 @@ const DonateDetails = ({ onNext }: Props) => {
           </Button>
 
           <p className="flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-[#D62D88] mt-4">
-            <ShieldCheck className="w-4 h-4" />
+            <Padlock className="w-4 h-4" />
             100% Secure Donation
           </p>
           <p className="text-center text-xs text-gray-400 mt-2">
