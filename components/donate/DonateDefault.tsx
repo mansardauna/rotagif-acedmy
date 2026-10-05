@@ -34,7 +34,7 @@ const DonateDefault = () => {
         </h2>
 
         {/* Feature Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 w-full max-w-6xl mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 w-full max-w-6xl">
           {donateTransformData.map((data) => (
             <div
               className="flex flex-col items-center text-center px-4"
@@ -63,11 +63,6 @@ const DonateDefault = () => {
             </div>
           ))}
         </div>
-
-        {/* Mid-text Footer Quote */}
-        <p className="text-gray-500 font-dm-sans text-sm md:text-base">
-          Back the African girl who will build the future.
-        </p>
       </div>
     </section>
   );
