@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Button from "../ui/Button";
 
 interface Props {
   description: string;
@@ -44,22 +43,6 @@ export default function DonateHero({ description }: Props) {
             >
               {description}
             </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="shrink-0"
-            >
-              <Button
-                variant="primary"
-                size="md"
-                href="#donate-form"
-                className="cursor-pointer px-8 py-3.5 bg-white hover:bg-white/70 text-black rounded-full font-semibold whitespace-nowrap transition-colors"
-              >
-                Donate Now
-              </Button>
-            </motion.div>
           </div>
         </div>
       </div>

@@ -65,18 +65,9 @@ const DonateDefault = () => {
         </div>
 
         {/* Mid-text Footer Quote */}
-        <p className="text-gray-500 font-dm-sans text-sm md:text-base mb-8">
+        <p className="text-gray-500 font-dm-sans text-sm md:text-base">
           Back the African girl who will build the future.
         </p>
-
-        {/* Action Button */}
-        <a
-          href="#donate-form"
-          className="inline-flex items-center justify-center w-full sm:w-[280px] px-8 py-4 bg-[#D12B83] hover:bg-[#b82170] text-white font-semibold rounded-full transition-all shadow-md cursor-pointer text-sm md:text-base"
-        >
-          Donate Now
-        </a>
-
       </div>
     </section>
   );
