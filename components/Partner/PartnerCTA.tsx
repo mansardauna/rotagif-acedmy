@@ -36,7 +36,7 @@ export default function PartnerCTA() {
             <div className="hidden md:flex gap-4">
               <Button 
                 variant="primary" 
-                           href="/partner/inquiry"
+                           href="#partner-form"
 
               >
                 Partner with Us

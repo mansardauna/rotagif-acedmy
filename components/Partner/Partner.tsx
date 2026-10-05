@@ -5,6 +5,7 @@ import PartnerHero from "./PartnerHero";
 import PartnerInfo from "./PartnerInfo";
 
 import Collaboration from "./Collaboration";
+import PartnerFormSection from "./PartnerFormSection";
 
 const Partner = () => {
   return (
@@ -12,6 +13,7 @@ const Partner = () => {
       <PartnerHero />
       <PartnerInfo />
      <Collaboration/>
+      <PartnerFormSection />
     </div>
   );
 };

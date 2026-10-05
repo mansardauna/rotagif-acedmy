@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // The inquiry form now lives at the bottom of /partner; keep old links
+    // and bookmarks working.
+    return [
+      { source: "/partner/inquiry", destination: "/partner#partner-form", permanent: true },
+    ];
+  },
   async headers() {
     // Restoring unsafe-eval globally for debugging development issues.
     // The user's Turbopack runtime is being blocked.

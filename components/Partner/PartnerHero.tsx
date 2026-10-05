@@ -9,7 +9,7 @@ const PartnerHero = () => {
   return (
     <section className="relative w-full min-h-[420px] md:min-h-[450px] lg:mx-4 lg:rounded-2xl overflow-hidden mt-5 lg:mt-0 lg:w-[calc(100%-2rem)] flex items-center justify-center">
      <Image
-  src="/partner-hero.jpg"
+  src="/partner-hero-1.png"
   alt="Partner with ROTAGI"
   fill
   priority
@@ -34,7 +34,7 @@ const PartnerHero = () => {
           </p>
           <Button
             variant="primary"
-            href="/partner/inquiry"
+            href="#partner-form"
             className="mt-4 px-10 py-3 text-sm md:text-base font-bold bg-[#D62D88] hover:bg-pink-700 text-white rounded-full transition-colors shadow-lg"
           >
             Partner With Us

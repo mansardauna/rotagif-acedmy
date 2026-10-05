@@ -128,7 +128,7 @@ export default function VolunteerForm() {
   }
 
   return (
-    <div id="apply" className="w-full flex justify-center bg-white">
+    <div id="apply" className="scroll-mt-24 w-full flex justify-center bg-white">
       <div className="w-full max-w-3xl rounded-2xl py-20">
         {/* Header */}
         <h3 className="text-center font-medium uppercase">
