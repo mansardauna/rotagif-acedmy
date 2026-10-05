@@ -54,13 +54,7 @@ export default function DonateHero({ description }: Props) {
               <Button
                 variant="primary"
                 size="md"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.dispatchEvent(new CustomEvent("openDonateStepper"));
-                  document
-                    .getElementById("donate-section")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                href="#donate-form"
                 className="cursor-pointer px-8 py-3.5 bg-white hover:bg-white/70 text-black rounded-full font-semibold whitespace-nowrap transition-colors"
               >
                 Donate Now

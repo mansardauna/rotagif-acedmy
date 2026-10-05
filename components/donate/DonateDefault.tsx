@@ -2,11 +2,7 @@
 
 import Image from "next/image";
 
-type Props = {
-  onNext: () => void;
-};
-
-const DonateDefault = ({ onNext }: Props) => {
+const DonateDefault = () => {
   const donateTransformData = [
     {
       title: "Skills for the Future",
@@ -74,12 +70,12 @@ const DonateDefault = ({ onNext }: Props) => {
         </p>
 
         {/* Action Button */}
-        <button
-          className="w-full sm:w-[280px] px-8 py-4 bg-[#D12B83] hover:bg-[#b82170] text-white font-semibold rounded-full transition-all shadow-md cursor-pointer text-sm md:text-base"
-          onClick={onNext}
+        <a
+          href="#donate-form"
+          className="inline-flex items-center justify-center w-full sm:w-[280px] px-8 py-4 bg-[#D12B83] hover:bg-[#b82170] text-white font-semibold rounded-full transition-all shadow-md cursor-pointer text-sm md:text-base"
         >
           Donate Now
-        </button>
+        </a>
 
       </div>
     </section>

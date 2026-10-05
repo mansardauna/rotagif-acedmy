@@ -1,43 +1,25 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Stepper from "./Stepper";
-import DonateDefault from "./DonateDefault";
+import { useState } from "react";
 import DonateDetails from "./DonateDetails";
-import DonateComplete from "./DonateComplete";
+import OfflineDonation from "./OfflineDonation";
 import Loader from "../globalComp/Loader";
-import DonateImpact from "./DonateImpact";
-import { initDonation, verifyDonation } from "@/lib/services/donation.service";
+import { initDonation } from "@/lib/services/donation.service";
 
 import {
   DonationData,
   DonationDetailsInputs,
 } from "@/types/donation";
 
+// The donation form at the bottom of /donate. One submit starts the payment
+// and sends the donor to the gateway; there are no further steps.
 const DonateTransform = () => {
-  const router = useRouter();
-  const [step, setStep] = useState(0);
-  const [formData, setFormData] = useState<DonationData | null>(null);
   const [paymentStatus, setPaymentStatus] = useState<
     "idle" | "loading" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleOpenStepper = () => setStep(1);
-    document.addEventListener('openDonateStepper', handleOpenStepper);
-    return () => document.removeEventListener('openDonateStepper', handleOpenStepper);
-  }, []);
-
-  const handleDefaultNext = () => setStep(1);
-
-  const handleDetailsNext = (data: DonationDetailsInputs) => {
-    setFormData(data as DonationData);
-    setStep(2);
-  };
-
-  const handleConfirm = async () => {
-    if (!formData) return;
+  const handleDonate = async (details: DonationDetailsInputs) => {
+    const formData = details as DonationData;
 
     setPaymentStatus("loading");
     setErrorMessage(null);
@@ -93,7 +75,7 @@ const DonateTransform = () => {
   };
 
   return (
-    <section id="donate-section" className="w-full">
+    <section id="donate-form" className="scroll-mt-24 w-full bg-primary py-10 md:py-20">
       {/* LOADING */}
       {paymentStatus === "loading" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm pointer-events-auto">
@@ -124,26 +106,10 @@ const DonateTransform = () => {
         </div>
       )}
 
-      {/* NORMAL DONATE FLOW */}
-      {paymentStatus === "idle" && (
-        <div className="py-10 md:py-20">
-          {step === 0 && <DonateImpact />}
-          {step > 0 && <Stepper currentStep={step} totalSteps={2} />}
+      {/* Kept mounted while loading or on error, so nothing the donor typed is lost */}
+      <DonateDetails onNext={handleDonate} />
 
-          {step === 0 && <DonateDefault onNext={handleDefaultNext} />}
-
-          {step === 1 && <DonateDetails onNext={handleDetailsNext} />}
-
-          {step === 2 && formData && (
-            <DonateComplete
-              data={formData}
-              onBack={() => setStep(1)}
-              onNext={handleConfirm}
-            />
-          )}
-        </div>
-      )}
-
+      <OfflineDonation />
     </section>
   );
 };
