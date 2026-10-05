@@ -172,7 +172,7 @@ const DonateDetails = ({ onNext }: Props) => {
 
   const recurringActive = recurringEnabled && isRecurring;
   const intervalOption = INTERVAL_OPTIONS.find((o) => o.value === interval)!;
-  const formattedAmount = numericAmount > 0 ? `${symbol}${amountValue}` : "—";
+  const formattedAmount = numericAmount > 0 ? `${symbol}${amountValue}` : "â€”";
 
   return (
     <div className="flex justify-center items-start py-4 px-4">
