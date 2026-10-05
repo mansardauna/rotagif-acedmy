@@ -16,14 +16,12 @@ const weAreDropdown = [
     description: "Our mission, story, and why we exist",
     iconSrc: "/icons/about-us.png",
   },
-  // Our Team is still a work in progress (placeholders being filled in) —
-  // hidden from the nav for now but the page itself stays reachable directly.
-  // {
-  //   label: "Our Team",
-  //   href: "/team",
-  //   description: "The people behind ROTAGI",
-  //   iconSrc: "/icons/team.png",
-  // },
+  {
+    label: "Our Team",
+    href: "/team",
+    description: "The people behind ROTAGI",
+    iconSrc: "/icons/team.png",
+  },
   {
     label: "Volunteer",
     href: "/volunteer",
