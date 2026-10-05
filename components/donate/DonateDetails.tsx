@@ -1,7 +1,8 @@
 "use client";
 import { SubmitHandler, useForm } from "react-hook-form";
 import Button from "../ui/Button";
-import { DonationDetailsInputs } from "@/types/donation";
+import { DonationDetailsInputs, RecurringInterval } from "@/types/donation";
+import { getDonationConfig } from "@/lib/services/donation.service";
 import { useState, useEffect, useMemo } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import countriesData from "@/data/countries.json";
@@ -43,6 +44,14 @@ function niceRound(n: number) {
   return Math.round(n);
 }
 
+const INTERVAL_OPTIONS: { value: RecurringInterval; label: string; every: string }[] = [
+  { value: "day", label: "Daily", every: "day" },
+  { value: "week", label: "Weekly", every: "week" },
+  { value: "month", label: "Monthly", every: "month" },
+  { value: "quarter", label: "Quarterly", every: "quarter" },
+  { value: "year", label: "Yearly", every: "year" },
+];
+
 type Props = {
   onNext: (data: DonationDetailsInputs) => void;
 };
@@ -58,6 +67,16 @@ const DonateDetails = ({ onNext }: Props) => {
   const [rates, setRates] = useState<Record<string, number> | null>(null);
   const [isLoadingRate, setIsLoadingRate] = useState(true);
   const [isAnonymous, setIsAnonymous] = useState(false);
+  // Recurring giving is shown only when the server has it switched on.
+  const [recurringEnabled, setRecurringEnabled] = useState(false);
+  const [isRecurring, setIsRecurring] = useState(false);
+  const [interval, setFrequency] = useState<RecurringInterval>("month");
+
+  useEffect(() => {
+    getDonationConfig()
+      .then((res) => setRecurringEnabled(Boolean(res?.data?.recurringEnabled)))
+      .catch(() => setRecurringEnabled(false));
+  }, []);
 
   // PayPal isn't connected yet, and Flutterwave has since been enabled to
   // collect international payments directly â€” so there's no longer a choice
@@ -147,8 +166,13 @@ const DonateDetails = ({ onNext }: Props) => {
       currency,
       currencySymbol: symbol,
       provider,
+      recurringInterval: recurringEnabled && isRecurring ? interval : undefined,
     });
   };
+
+  const recurringActive = recurringEnabled && isRecurring;
+  const intervalOption = INTERVAL_OPTIONS.find((o) => o.value === interval)!;
+  const formattedAmount = numericAmount > 0 ? `${symbol}${amountValue}` : "—";
 
   return (
     <div className="flex justify-center items-start py-4 px-4">
@@ -348,6 +372,42 @@ const DonateDetails = ({ onNext }: Props) => {
           )}
         </div>
 
+        {/* Recurring gift */}
+        {recurringEnabled && (
+          <div className="mb-10 -mt-4 rounded-2xl border-2 border-[#D3D3D3] bg-gray-50 p-4">
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isRecurring}
+                onChange={(e) => setIsRecurring(e.target.checked)}
+                className="w-5 h-5 accent-[#D62D88]"
+              />
+              <span className="text-sm sm:text-base text-black font-medium">
+                Make this donation every
+              </span>
+              <select
+                value={interval}
+                onChange={(e) => setFrequency(e.target.value as RecurringInterval)}
+                disabled={!isRecurring}
+                aria-label="Donation frequency"
+                className="border-2 border-[#D3D3D3] focus:border-[#D62D88] outline-0 rounded-lg px-3 py-1.5 text-sm bg-white disabled:opacity-50"
+              >
+                {INTERVAL_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.every}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {isRecurring && (
+              <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+                Recurring gifts are charged to your card automatically. You can change or cancel any time by
+                emailing info@rotagif.com.
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Your details */}
         <div className="border-t border-gray-100 pt-8 mb-10">
           <h3 className="font-semibold text-black mb-5">Your details</h3>
@@ -464,12 +524,43 @@ const DonateDetails = ({ onNext }: Props) => {
 
         {/* Pay */}
         <div className="border-t border-gray-100 pt-8">
+          <div className="mb-6 rounded-2xl border border-gray-200 overflow-hidden">
+            <div className="bg-gray-50 px-5 py-3 border-b border-gray-200">
+              <p className="text-sm text-gray-500">Here&apos;s what you&apos;re about to donate:</p>
+              <h3 className="font-semibold text-black">Donation Summary</h3>
+            </div>
+            <dl className="px-5 py-4 text-sm space-y-2">
+              <div className="flex justify-between gap-4">
+                <dt className="text-gray-500">Donation amount</dt>
+                <dd className="font-medium text-black">{formattedAmount}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-gray-500">Giving frequency</dt>
+                <dd className="font-medium text-black">
+                  {recurringActive ? `Every ${intervalOption.every}` : "One time"}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-gray-500">Paid with</dt>
+                <dd className="font-medium text-black">{provider === "paystack" ? "Paystack" : "Flutterwave"}</dd>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-gray-100 pt-3 text-base">
+                <dt className="font-semibold text-black">
+                  {recurringActive ? `Total, charged every ${intervalOption.every}` : "Total donation"}
+                </dt>
+                <dd className="font-bold text-[#D62D88]">{formattedAmount}</dd>
+              </div>
+            </dl>
+          </div>
+
           <p className="text-sm text-gray-500 mb-4">
             You will pay securely with{" "}
             <strong className="text-black">{provider === "paystack" ? "Paystack" : "Flutterwave"}</strong>
-            {provider === "paystack"
-              ? " (card, bank transfer or USSD)."
-              : " (card, Apple Pay or Google Pay)."}
+            {recurringActive
+              ? " (card only, so future gifts can be charged automatically)."
+              : provider === "paystack"
+                ? " (card, bank transfer or USSD)."
+                : " (card, Apple Pay or Google Pay)."}
           </p>
 
           <Button
@@ -477,7 +568,9 @@ const DonateDetails = ({ onNext }: Props) => {
             type="submit"
             className="w-full justify-center py-4 rounded-full font-bold bg-[#D62D88] hover:bg-[#D62D88]/90 shadow-lg shadow-pink-200"
           >
-            {amountValue ? `Donate ${symbol}${amountValue}` : "Proceed to Payment"}
+            {amountValue
+              ? `Donate ${symbol}${amountValue}${recurringActive ? ` every ${intervalOption.every}` : ""}`
+              : "Proceed to Payment"}
           </Button>
 
           <p className="flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-[#D62D88] mt-4">

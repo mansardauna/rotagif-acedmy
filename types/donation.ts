@@ -1,3 +1,5 @@
+export type RecurringInterval = "day" | "week" | "month" | "quarter" | "year";
+
 export type DonationData = {
   email: string;
   fullName: string;
@@ -7,6 +9,7 @@ export type DonationData = {
   currency?: string;
   currencySymbol?: string;
   provider?: "paystack" | "paypal" | "flutterwave";
+  recurringInterval?: RecurringInterval;
   cardNumber?: string;
   cardholderName?: string;
   CVV?: string;

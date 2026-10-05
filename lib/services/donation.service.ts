@@ -1,4 +1,5 @@
 import { apiFetch } from "../api";
+import type { RecurringInterval } from "@/types/donation";
 
 export type DonationInitPayload = {
   email: string;
@@ -8,6 +9,7 @@ export type DonationInitPayload = {
   metadata?: Record<string, unknown>;
   callback_url?: string;
   provider?: "paystack" | "paypal" | "flutterwave";
+  recurring?: { interval: RecurringInterval };
 };
 
 export type DonationInitResponse = {
@@ -63,6 +65,20 @@ export async function capturePayPalOrder(reference: string) {
   return apiFetch<DonationVerifyResponse>("/donations/paypal/capture", {
     method: "POST",
     body: { reference },
+    credentials: "omit",
+  });
+}
+
+export type DonationConfigResponse = {
+  success: boolean;
+  data?: {
+    recurringEnabled: boolean;
+    recurringIntervals?: RecurringInterval[];
+  };
+};
+
+export async function getDonationConfig() {
+  return apiFetch<DonationConfigResponse>("/donations/config", {
     credentials: "omit",
   });
 }

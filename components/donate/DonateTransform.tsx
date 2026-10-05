@@ -42,6 +42,9 @@ const DonateTransform = () => {
         name: formData.fullName,
         callback_url: callbackUrl,
         provider: provider,
+        ...(formData.recurringInterval
+          ? { recurring: { interval: formData.recurringInterval } }
+          : {}),
       });
 
       if (!initResponse.success || !initResponse.data) {
