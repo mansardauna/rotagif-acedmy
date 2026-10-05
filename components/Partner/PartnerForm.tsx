@@ -52,7 +52,7 @@ const PartnerForm = ({
       const payload: PartnershipInterestPayload = {
         _hp: honeypot,
         captchaToken,
-        organizationName: formData.organizationName,
+        organizationName: formData.organizationName.trim() || undefined,
         contactName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
         phone: formData.phone,
@@ -166,13 +166,12 @@ const PartnerForm = ({
             <h3 className="text-xl text-black">Organization Details</h3>
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-black">Company/Organization Name <span className="text-pink-500">*</span></label>
+                <label className="block text-sm font-medium text-black">Company/Organization Name <span className="text-gray-400 font-normal">(optional)</span></label>
                 <input
-                  required
                   name="organizationName"
                   value={formData.organizationName}
                   onChange={handleInputChange}
-                  placeholder="Enter your organization name"
+                  placeholder="Enter your organization name, if you have one"
                   className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-1 focus:ring-pink-500 outline-none transition-all placeholder:text-gray-300"
                 />
               </div>

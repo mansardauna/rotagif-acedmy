@@ -1,7 +1,7 @@
 import { apiFetch } from "../api";
 
 export type PartnershipInterestPayload = {
-  organizationName: string;
+  organizationName?: string;
   contactName: string;
   email: string;
   phone?: string;
