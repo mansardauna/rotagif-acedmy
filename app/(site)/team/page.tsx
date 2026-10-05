@@ -16,10 +16,10 @@ type Person = {
 // carousel) — reused here rather than duplicated with different data.
 const STAFF: Person[] = [
   { name: "Halimah Muhammad", role: "Junior Project Manager", department: "Operations Department", image: "/team/halimah-muhammad.jpg" },
-  { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT Department", image: "/team/paul-anyebe.jpeg" },
   { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program Department", image: "/team/lola-agondogo.jpeg", objectPosition: "center 24%" },
   { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication Department", image: "/team/precious-oyewole.jpeg" },
   { name: "Olajumoke Oguntoyinbo", role: "Community & Operation Coordinator", image: "/team/olajumoke-oguntoyinbo.jpg" },
+  { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT Department", image: "/team/paul-anyebe.jpeg" },
   { name: "Courage Umunna", role: "Social Media Manager", department: "Designer Department", image: "/team/courage-umunna.jpg" },
   // Ambassadors come last.
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
