@@ -15,25 +15,26 @@ type Person = {
 // Real people already used elsewhere on the site (About page's leadership
 // carousel) — reused here rather than duplicated with different data.
 const STAFF: Person[] = [
-  { name: "Arokoyo Olayemi", role: "Executive Director", image: "/Arokoyo.png" },
   { name: "Halimah Muhammad", role: "Junior Project Manager", department: "Operations Department", image: "/team/halimah-muhammad.jpg" },
   { name: "Paul Anyebe", role: "Full Stack Developer", department: "IT Department", image: "/team/paul-anyebe.jpeg" },
-  { name: "Courage Umunna", role: "Social Media Manager", department: "Designer Department", image: "/team/courage-umunna.jpg" },
-  { name: "Barnabas Orsar", role: "Junior Project Manager", department: "Brand Storytelling & Communications", image: "/team/barnabas-orsar.jpeg" },
   { name: "Lola Inès Raïssa Agondogo", role: "Junior Project Manager", department: "Program Department", image: "/team/lola-agondogo.jpeg", objectPosition: "center 24%" },
   { name: "Precious Oyewole", role: "Junior Project Manager", department: "Communication Department", image: "/team/precious-oyewole.jpeg" },
-  // Unlike the others, this photo has a lot of empty wall space above his
-  // head — top-cropping this one cuts into his chin/beard instead, so it
-  // needs its own crop position rather than the shared default.
-  { name: "Samuel Kofoworola", role: "Junior Project Manager", department: "Program Department", image: "/team/samuel-kofoworola.jpeg", objectPosition: "center 41%" },
-  { name: "Ali Muhammad", role: "Accountant", department: "Account Department", image: "/team/ali-muhammad.jpeg" },
   { name: "Olajumoke Oguntoyinbo", role: "Community & Operation Coordinator", image: "/team/olajumoke-oguntoyinbo.jpg" },
+  { name: "Courage Umunna", role: "Social Media Manager", department: "Designer Department", image: "/team/courage-umunna.jpg" },
+  // Ambassadors come last.
   { name: "Tosin Adebowale", role: "Ambassador", image: "/team/tosin-adebowale.jpeg" },
   { name: "Isah Godslove Sunday", role: "Ambassador", image: "/team/isah-sunday.jpg" },
   { name: "Mary Oyetunji", role: "Ambassador", image: "/team/mary-oyetunji.jpg" },
+  { name: "Barnabas Orsar", role: "Ambassador", image: "/team/barnabas-orsar.jpeg" },
+  // Unlike the others, this photo has a lot of empty wall space above his
+  // head — top-cropping this one cuts into his chin/beard instead, so it
+  // needs its own crop position rather than the shared default.
+  { name: "Samuel Kofoworola", role: "Ambassador", image: "/team/samuel-kofoworola.jpeg", objectPosition: "center 41%" },
+  { name: "Ali Muhammad", role: "Ambassador", image: "/team/ali-muhammad.jpeg" },
 ];
 
 const ADVISORY_BOARD: Person[] = [
+  { name: "Arokoyo Olayemi", role: "Executive Director", image: "/Arokoyo.png" },
   { name: "Dr. Tolulope Oko-Igare", role: "Advisory Board", image: "/Tolulope.png" },
   { name: "Adetoro Okide", role: "Advisory Board", image: "/Adetoro.png" },
   { name: "Abisayo Busari Akinnadeju", role: "Advisory Board", image: "/Busari.png" },
@@ -110,23 +111,6 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Staff */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-cal-sans text-3xl md:text-4xl text-gray-900 mb-3">Our Team</h2>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-            {STAFF.map((person) => (
-              <PersonCard key={person.name || person.image} person={person} />
-            ))}
-            {Array.from({ length: STAFF_PLACEHOLDER_COUNT }, (_, i) => (
-              <PlaceholderCard key={`staff-placeholder-${i}`} role="Staff" />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Advisory Board */}
       <section className="py-20 px-6 bg-primary">
         <div className="max-w-6xl mx-auto">
@@ -144,6 +128,23 @@ export default function TeamPage() {
             ))}
             {Array.from({ length: ADVISORY_PLACEHOLDER_COUNT }, (_, i) => (
               <PlaceholderCard key={`advisory-placeholder-${i}`} role="Advisory Board" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Staff */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-cal-sans text-3xl md:text-4xl text-gray-900 mb-3">Our Team</h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+            {STAFF.map((person) => (
+              <PersonCard key={person.name || person.image} person={person} />
+            ))}
+            {Array.from({ length: STAFF_PLACEHOLDER_COUNT }, (_, i) => (
+              <PlaceholderCard key={`staff-placeholder-${i}`} role="Staff" />
             ))}
           </div>
         </div>
