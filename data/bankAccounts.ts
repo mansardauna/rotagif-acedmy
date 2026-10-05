@@ -18,17 +18,17 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   {
     currency: "NGN",
     title: "Naira account",
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
+    bankName: "Fidelity Bank",
+    accountName: "Reaching Out to African Girls Initiative",
+    accountNumber: "5600167613",
   },
   {
     currency: "USD",
     title: "US Dollar account",
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
-    swiftCode: "",
+    bankName: "Fidelity Bank",
+    accountName: "Reaching Out to African Girls Initiative",
+    accountNumber: "5250320660",
+    swiftCode: "FIDTNGLA",
   },
 ];
 
