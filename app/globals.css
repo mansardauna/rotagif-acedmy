@@ -212,16 +212,18 @@ body {
   margin-bottom: 2rem;
 }
 
-/* Links in a post stand out in blue and underlined; the body text is grey
-   and the pink accent was getting lost. Long URLs wrap instead of running
-   off the screen. */
-.blog-article-content a {
+/* Links in a post or event description stand out in blue and underlined; the
+   body text is grey and the pink accent was getting lost. Long URLs wrap
+   instead of running off the screen. */
+.blog-article-content a,
+.event-article-content a {
   color: #1d4ed8;
   text-decoration: underline;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 
-.blog-article-content a:hover {
+.blog-article-content a:hover,
+.event-article-content a:hover {
   color: #1e40af;
 }
