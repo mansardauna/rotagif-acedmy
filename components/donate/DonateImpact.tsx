@@ -32,10 +32,10 @@ const DonateImpact = () => {
         {/* Right: Image Wrapper */}
         <div className="order-2 md:order-1 w-full aspect-[4/3] md:aspect-square relative rounded-[2rem] md:rounded-[3rem] overflow-hidden">
           <Image
-            src="/successful-woman.png"
-            alt="Young women learning"
+            src="/happy-kids.png"
+            alt="Girls at a ROTAGI event holding a sign that reads Invest in girls right"
             fill
-            className="object-cover"
+            className="object-cover object-[50%_60%]"
             sizes="(max-w-768px) 100vw, 50vw"
             priority
           />
