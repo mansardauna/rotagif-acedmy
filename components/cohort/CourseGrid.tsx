@@ -12,16 +12,6 @@ import Button from "@/components/ui/Button";
 
 const COURSES = [
   {
-    id: "price-for-profit",
-    title: "Price for Profit",
-    description: "Learn how to price your products for profit using practical business strategies.",
-    icon: DollarSign,
-    color: "bg-emerald-50 text-emerald-600",
-    image: "/cohort-images/price-for-profit.jpg",
-    available: false,
-    applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdvSvhBliU5R1z2DwG8MpNwbTJH05cb2sFRN5OawAKEjqVa2Q/viewform?usp=preview",
-  },
-  {
     id: "artificial-intelligence",
     title: "Artificial Intelligence Skills Training",
     description: "Learn how to use AI tools to work faster and solve real problems.",
@@ -30,6 +20,16 @@ const COURSES = [
     image: "/cohort-images/artificial-intelligence.jpg",
     available: false,
     applyUrl: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=RVNyegZvkUS5ZdDKnKhkcKG0LwzxGBFOpKARi6tkYdhUNkRLWUtLQ1BRQjlNVTNLNzBUVlgySEo1TSQlQCN0PWcu&route=shorturl",
+  },
+  {
+    id: "price-for-profit",
+    title: "Price for Profit",
+    description: "Learn how to price your products for profit using practical business strategies.",
+    icon: DollarSign,
+    color: "bg-emerald-50 text-emerald-600",
+    image: "/cohort-images/price-for-profit.jpg",
+    available: false,
+    applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdvSvhBliU5R1z2DwG8MpNwbTJH05cb2sFRN5OawAKEjqVa2Q/viewform?usp=preview",
   },
   {
     id: "canva-training",
