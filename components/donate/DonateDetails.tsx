@@ -60,7 +60,8 @@ type Props = {
 // single button that goes straight to secure payment.
 const DonateDetails = ({ onNext }: Props) => {
   const [selectedCountry, setSelectedCountry] = useState<Country>(
-    COUNTRIES.find((c) => c.id === "NG") || COUNTRIES[0],
+    // US dollars are the default; donors in other countries pick theirs.
+    COUNTRIES.find((c) => c.id === "US") || COUNTRIES[0],
   );
   const [isCountryOpen, setIsCountryOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
