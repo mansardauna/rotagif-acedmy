@@ -49,11 +49,6 @@ const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
     heading: "Past",
     items: [
       {
-        label: "SHE TechSkills",
-        description: "Our cohort of hands-on tech skills trainings",
-        href: "/cohort",
-      },
-      {
         label: "AI & Digital Bridge",
         description: "Our AI and digital skills bridge programme",
       },
@@ -82,12 +77,12 @@ const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
   },
 ];
 
-const PROGRAMME_PREFIXES = ["/programs", "/cohort", "/sheempower"];
+const PROGRAMME_PREFIXES = ["/programs", "/sheempower"];
 
 const navItems = [
   { label: "Who We Are", dropdown: weAreDropdown },
   { label: "Programmes", groups: programmesGroups },
-  { label: "SHE EMPOWER", href: "/sheempower" },
+  { label: "Cohort", href: "/cohort" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
   { label: "Contact", href: "/contact" },
 ] as const;
