@@ -36,10 +36,57 @@ const weAreDropdown = [
   },
 ];
 
+type ProgrammeLink = {
+  label: string;
+  description: string;
+  // No href means the programme has no page yet, so it is shown but not clickable.
+  href?: string;
+  children?: { label: string; href: string }[];
+};
+
+const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
+  {
+    heading: "Past",
+    items: [
+      {
+        label: "SHE TechSkills",
+        description: "Our cohort of hands-on tech skills trainings",
+        href: "/cohort",
+      },
+      {
+        label: "AI & Digital Bridge",
+        description: "Our AI and digital skills bridge programme",
+      },
+    ],
+  },
+  {
+    heading: "Upcoming",
+    items: [
+      {
+        label: "SHE Empower",
+        description: "Our flagship programme for girls in tech",
+        href: "/sheempower",
+      },
+      {
+        label: "Program Pathways",
+        description: "Learning pathways for every age",
+        href: "/programs",
+        children: [
+          { label: "SHE Ignite", href: "/programs/she-ignite" },
+          { label: "SHE Blossom", href: "/programs/she-blossom" },
+          { label: "SHE Blaze", href: "/programs/she-blaze" },
+          { label: "SHE Ascend", href: "/programs/she-ascend" },
+        ],
+      },
+    ],
+  },
+];
+
+const PROGRAMME_PREFIXES = ["/programs", "/cohort", "/sheempower"];
+
 const navItems = [
   { label: "Who We Are", dropdown: weAreDropdown },
-  { label: "Programs", href: "/programs" },
-  { label: "Cohort", href: "/cohort" },
+  { label: "Programmes", groups: programmesGroups },
   { label: "SHE EMPOWER", href: "/sheempower" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
   { label: "Contact", href: "/contact" },
@@ -51,27 +98,28 @@ export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [lastProgramSlug, setLastProgramSlug] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [isWeAreOpen, setIsWeAreOpen] = useState(false);
-  const [isMobileWeAreOpen, setIsMobileWeAreOpen] = useState(false);
-  const weAreRef = useRef<HTMLDivElement>(null);
+  // Which desktop / mobile dropdown is open, by its nav label (null = none).
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileMenu, setMobileMenu] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => {
     setIsOpen(false);
-    setIsMobileWeAreOpen(false);
+    setMobileMenu(null);
   };
 
-  // Close the "We Are" dropdown on outside click or Escape.
+  // Close an open desktop dropdown on outside click or Escape.
   useEffect(() => {
-    if (!isWeAreOpen) return;
+    if (!openMenu) return;
 
     const handleClickOutside = (e: MouseEvent) => {
-      if (weAreRef.current && !weAreRef.current.contains(e.target as Node)) {
-        setIsWeAreOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsWeAreOpen(false);
+      if (e.key === "Escape") setOpenMenu(null);
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -80,7 +128,7 @@ export default function Header() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [isWeAreOpen]);
+  }, [openMenu]);
 
   useEffect(() => {
     const checkAuth = () => {
@@ -118,6 +166,9 @@ export default function Header() {
   }, []);
 
   const isWeAreActive = weAreDropdown.some((item) => pathname.startsWith(item.href));
+  const isProgrammesActive = PROGRAMME_PREFIXES.some((p) => pathname.startsWith(p));
+  const isMenuActive = (label: string) =>
+    label === "Programmes" ? isProgrammesActive : isWeAreActive;
 
   const isProgramsPage = pathname === "/programs";
   const isProgramDetailPage =
@@ -176,16 +227,107 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav
+            ref={navRef}
             className="hidden items-center gap-8 md:flex"
             aria-label="Desktop navigation"
           >
             {navItems.map((item) =>
-              "dropdown" in item ? (
-                <div key={item.label} className="relative" ref={weAreRef}>
+              "groups" in item ? (
+                <div key={item.label} className="relative">
                   <button
                     type="button"
-                    onClick={() => setIsWeAreOpen((prev) => !prev)}
-                    aria-expanded={isWeAreOpen}
+                    onClick={() => setOpenMenu((prev) => (prev === item.label ? null : item.label))}
+                    aria-expanded={openMenu === item.label}
+                    aria-haspopup="true"
+                    className={`flex items-center gap-1 text-sm font-medium uppercase transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-secondary focus-visible:outline-offset-4 rounded-sm ${
+                      isMenuActive(item.label) ? "text-secondary" : "text-gray-700"
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${openMenu === item.label ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {openMenu === item.label && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        className="absolute left-1/2 top-full z-10 mt-4 w-96 max-h-[75vh] -translate-x-1/2 overflow-y-auto rounded-3xl border border-gray-100 bg-white p-3 shadow-2xl shadow-black/10"
+                      >
+                        {item.groups.map((group, gi) => (
+                          <div key={group.heading} className={gi > 0 ? "mt-2 border-t border-gray-100 pt-3" : ""}>
+                            <p className="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-widest text-secondary">
+                              {group.heading}
+                            </p>
+                            {group.items.map((sub) => {
+                              const active = sub.href ? (sub.href === "/programs" ? pathname === "/programs" : pathname.startsWith(sub.href)) : false;
+                              const body = (
+                                <>
+                                  <span
+                                    className={`text-sm font-semibold uppercase tracking-wide ${
+                                      active ? "text-secondary" : "text-gray-900"
+                                    }`}
+                                  >
+                                    {sub.label}
+                                    {!sub.href && (
+                                      <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal text-gray-500">
+                                        Page coming soon
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="mt-0.5 text-xs leading-snug text-gray-500">{sub.description}</span>
+                                </>
+                              );
+                              return (
+                                <div key={sub.label}>
+                                  {sub.href ? (
+                                    <Link
+                                      href={sub.href}
+                                      onClick={() => setOpenMenu(null)}
+                                      className={`flex flex-col rounded-2xl px-3.5 py-2.5 transition-colors ${
+                                        active ? "bg-primary" : "hover:bg-primary/60"
+                                      }`}
+                                    >
+                                      {body}
+                                    </Link>
+                                  ) : (
+                                    <div className="flex flex-col rounded-2xl px-3.5 py-2.5 opacity-80">{body}</div>
+                                  )}
+                                  {sub.children && (
+                                    <div className="ml-6 mb-1 flex flex-col border-l border-gray-100 pl-3">
+                                      {sub.children.map((c) => (
+                                        <Link
+                                          key={c.href}
+                                          href={c.href}
+                                          onClick={() => setOpenMenu(null)}
+                                          className={`rounded-lg px-3 py-1.5 text-sm transition-colors hover:bg-primary/60 hover:text-secondary ${
+                                            pathname === c.href ? "font-semibold text-secondary" : "text-gray-700"
+                                          }`}
+                                        >
+                                          {c.label}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : "dropdown" in item ? (
+                <div key={item.label} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu((prev) => (prev === item.label ? null : item.label))}
+                    aria-expanded={openMenu === item.label}
                     aria-haspopup="true"
                     className={`flex items-center gap-1 text-sm font-medium uppercase transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-secondary focus-visible:outline-offset-4 rounded-sm ${
                       isWeAreActive ? "text-secondary" : "text-gray-700"
@@ -193,12 +335,12 @@ export default function Header() {
                   >
                     {item.label}
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 ${isWeAreOpen ? "rotate-180" : ""}`}
+                      className={`h-4 w-4 transition-transform duration-200 ${openMenu === item.label ? "rotate-180" : ""}`}
                     />
                   </button>
 
                   <AnimatePresence>
-                    {isWeAreOpen && (
+                    {openMenu === item.label && (
                       <motion.div
                         initial={{ opacity: 0, y: 8, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -215,7 +357,7 @@ export default function Header() {
                             <Link
                               key={sub.href}
                               href={sub.href}
-                              onClick={() => setIsWeAreOpen(false)}
+                              onClick={() => setOpenMenu(null)}
                               className={`group/item relative flex items-start gap-3.5 rounded-2xl px-3.5 py-3 transition-colors ${
                                 active ? "bg-primary" : "hover:bg-primary/60"
                               }`}
@@ -310,23 +452,98 @@ export default function Header() {
           <div className="flex flex-col gap-4 p-6">
             <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
               {navItems.map((item) =>
-                "dropdown" in item ? (
+                "groups" in item ? (
                   <div key={item.label}>
                     <button
                       type="button"
-                      onClick={() => setIsMobileWeAreOpen((prev) => !prev)}
-                      aria-expanded={isMobileWeAreOpen}
+                      onClick={() => setMobileMenu((prev) => (prev === item.label ? null : item.label))}
+                      aria-expanded={mobileMenu === item.label}
+                      className={`flex w-full items-center justify-between text-lg font-medium uppercase transition-colors hover:text-secondary ${
+                        isMenuActive(item.label) ? "text-secondary" : "text-gray-900"
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={`h-5 w-5 transition-transform duration-200 ${mobileMenu === item.label ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {mobileMenu === item.label && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex flex-col gap-1 py-2 pl-1">
+                            {item.groups.map((group) => (
+                              <div key={group.heading} className="mb-2">
+                                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-widest text-secondary">
+                                  {group.heading}
+                                </p>
+                                {group.items.map((sub) => (
+                                  <div key={sub.label}>
+                                    {sub.href ? (
+                                      <Link
+                                        href={sub.href}
+                                        onClick={closeMenu}
+                                        className="flex flex-col rounded-xl px-3 py-2 text-gray-800 transition-colors hover:bg-primary/60"
+                                      >
+                                        <span className="text-base font-medium uppercase">{sub.label}</span>
+                                        <span className="text-xs text-gray-500">{sub.description}</span>
+                                      </Link>
+                                    ) : (
+                                      <div className="flex flex-col rounded-xl px-3 py-2 text-gray-500">
+                                        <span className="text-base font-medium uppercase">
+                                          {sub.label}{" "}
+                                          <span className="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] normal-case">
+                                            Page coming soon
+                                          </span>
+                                        </span>
+                                        <span className="text-xs">{sub.description}</span>
+                                      </div>
+                                    )}
+                                    {sub.children && (
+                                      <div className="ml-5 flex flex-col border-l border-gray-100 pl-3">
+                                        {sub.children.map((c) => (
+                                          <Link
+                                            key={c.href}
+                                            href={c.href}
+                                            onClick={closeMenu}
+                                            className="rounded-lg px-3 py-1.5 text-sm text-gray-700 hover:bg-primary/60 hover:text-secondary"
+                                          >
+                                            {c.label}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : "dropdown" in item ? (
+                  <div key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileMenu((prev) => (prev === item.label ? null : item.label))}
+                      aria-expanded={mobileMenu === item.label}
                       className={`flex w-full items-center justify-between text-lg font-medium uppercase transition-colors hover:text-secondary ${
                         isWeAreActive ? "text-secondary" : "text-gray-900"
                       }`}
                     >
                       {item.label}
                       <ChevronDown
-                        className={`h-5 w-5 transition-transform duration-200 ${isMobileWeAreOpen ? "rotate-180" : ""}`}
+                        className={`h-5 w-5 transition-transform duration-200 ${mobileMenu === item.label ? "rotate-180" : ""}`}
                       />
                     </button>
                     <AnimatePresence initial={false}>
-                      {isMobileWeAreOpen && (
+                      {mobileMenu === item.label && (
                         <motion.div
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
