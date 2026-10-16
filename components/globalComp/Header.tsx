@@ -39,7 +39,7 @@ const weAreDropdown = [
 type ProgrammeLink = {
   label: string;
   description: string;
-  // No href means the programme has no page yet, so it is shown but not clickable.
+  // No href means the program has no page yet, so it is shown but not clickable.
   href?: string;
   children?: { label: string; href: string }[];
 };
@@ -49,8 +49,8 @@ const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
     heading: "Past",
     items: [
       {
-        label: "AI & Digital Bridge",
-        description: "Our AI and digital skills bridge programme",
+        label: "TECH STAR School",
+        description: "A past ROTAGI program",
       },
     ],
   },
@@ -59,8 +59,12 @@ const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
     items: [
       {
         label: "SHE Empower",
-        description: "Our flagship programme for girls in tech",
+        description: "Our flagship program for girls in tech",
         href: "/sheempower",
+      },
+      {
+        label: "AI & Digital Bridge",
+        description: "Our AI and digital skills bridge program",
       },
       {
         label: "Program Pathways",
@@ -81,7 +85,7 @@ const PROGRAMME_PREFIXES = ["/programs", "/sheempower"];
 
 const navItems = [
   { label: "Who We Are", dropdown: weAreDropdown },
-  { label: "Programmes", groups: programmesGroups },
+  { label: "Program", groups: programmesGroups },
   { label: "Cohort", href: "/cohort" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
   { label: "Contact", href: "/contact" },
@@ -163,7 +167,7 @@ export default function Header() {
   const isWeAreActive = weAreDropdown.some((item) => pathname.startsWith(item.href));
   const isProgrammesActive = PROGRAMME_PREFIXES.some((p) => pathname.startsWith(p));
   const isMenuActive = (label: string) =>
-    label === "Programmes" ? isProgrammesActive : isWeAreActive;
+    label === "Program" ? isProgrammesActive : isWeAreActive;
 
   const isProgramsPage = pathname === "/programs";
   const isProgramDetailPage =
