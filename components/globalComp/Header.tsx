@@ -85,11 +85,16 @@ const PROGRAMME_PREFIXES = ["/programs", "/sheempower"];
 
 const navItems = [
   { label: "Who We Are", dropdown: weAreDropdown },
-  { label: "Program", groups: programmesGroups },
+  // The Program dropdown is hidden from the nav for now, per org request.
+  // Remove `hidden: true` to bring it back.
+  { label: "Program", groups: programmesGroups, hidden: true },
   { label: "Cohort", href: "/cohort" },
+  { label: "SHE EMPOWER", href: "/sheempower" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
   { label: "Contact", href: "/contact" },
 ] as const;
+
+const visibleNavItems = navItems.filter((item) => !("hidden" in item));
 
 export default function Header() {
   const pathname = usePathname();
@@ -230,7 +235,7 @@ export default function Header() {
             className="hidden items-center gap-8 md:flex"
             aria-label="Desktop navigation"
           >
-            {navItems.map((item) =>
+            {visibleNavItems.map((item) =>
               "groups" in item ? (
                 <div key={item.label} className="relative">
                   <button
@@ -450,7 +455,7 @@ export default function Header() {
         >
           <div className="flex flex-col gap-4 p-6">
             <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
-              {navItems.map((item) =>
+              {visibleNavItems.map((item) =>
                 "groups" in item ? (
                   <div key={item.label}>
                     <button
