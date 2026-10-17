@@ -18,6 +18,7 @@ import {
   Trophy,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import CountUp from "@/components/globalComp/CountUp";
 import { audience, expectations, features } from "@/lib/sheempower";
 
 // ⚠️ INTERNAL CONCEPT PREVIEW — not linked from site nav, not announced.
@@ -207,7 +208,7 @@ export default function SheEmpowerSummitPreview() {
                 <div className="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-[#D62D88] mb-5 shadow-sm">
                   <Icon className="w-6 h-6" />
                 </div>
-                <p className="font-cal-sans text-3xl md:text-4xl text-black">{value}</p>
+                <p className="font-cal-sans text-3xl md:text-4xl text-black"><CountUp value={value} /></p>
                 <p className="mt-2 text-sm text-[#5D677C] leading-relaxed">{label}</p>
               </div>
             ))}

@@ -88,6 +88,9 @@ const navItems = [
   // The Program dropdown is hidden from the nav for now, per org request.
   // Remove `hidden: true` to bring it back.
   { label: "Program", groups: programmesGroups, hidden: true },
+  // Hidden until the org approves /our-programs. The page is live at that
+  // address for review; remove `hidden: true` to show it in the menu.
+  { label: "Activities", href: "/our-programs", hidden: true },
   { label: "Cohort", href: "/cohort" },
   { label: "SHE EMPOWER", href: "/sheempower" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
@@ -232,7 +235,7 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav
             ref={navRef}
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center gap-6 2xl:gap-8 xl:flex"
             aria-label="Desktop navigation"
           >
             {visibleNavItems.map((item) =>
@@ -413,7 +416,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop Action */}
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <Button
               variant="secondary"
               size="md"
@@ -434,7 +437,7 @@ export default function Header() {
 
           {/* Mobile Hamburger Button */}
           <button
-            className="rounded-full p-2 text-gray-900 transition-colors hover:bg-gray-100 md:hidden focus-visible:ring-2 focus-visible:ring-secondary outline-none"
+            className="rounded-full p-2 text-gray-900 transition-colors hover:bg-gray-100 xl:hidden focus-visible:ring-2 focus-visible:ring-secondary outline-none"
             onClick={toggleMenu}
             aria-label={isOpen ? "Close main menu" : "Open main menu"}
             aria-expanded={isOpen}
@@ -447,7 +450,7 @@ export default function Header() {
         {/* Mobile Menu Panel */}
         <div
           id="mobile-menu"
-          className={`fixed inset-x-0 top-[60px] z-50 overflow-y-auto bg-white shadow-xl transition-all duration-300 ease-in-out md:hidden ${
+          className={`fixed inset-x-0 top-[60px] z-50 overflow-y-auto bg-white shadow-xl transition-all duration-300 ease-in-out xl:hidden ${
             isOpen
               ? "max-h-[calc(100vh-60px)] border-b border-gray-100 opacity-100"
               : "max-h-0 opacity-0"
@@ -626,7 +629,7 @@ export default function Header() {
         {/* Mobile Overlay */}
         {isOpen && (
           <div
-            className="fixed inset-0 top-[60px] z-40 bg-black/10 backdrop-blur-[2px] md:hidden"
+            className="fixed inset-0 top-[60px] z-40 bg-black/10 backdrop-blur-[2px] xl:hidden"
             onClick={closeMenu}
           />
         )}

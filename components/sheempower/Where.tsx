@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import CountUp from "@/components/globalComp/CountUp";
 
 const stats = [
   {
@@ -73,7 +74,7 @@ We have seen the impact these moments create  and we are only just getting start
               className="rounded-[14px] bg-white border border-gray-100 px-6 py-8 text-center"
             >
               <h3 className="text-5xl text-black">
-                {item.value}
+                <CountUp value={item.value} />
               </h3>
 
               <p className="mt-2 text-sm text-[#5D677C]">{item.label}</p>

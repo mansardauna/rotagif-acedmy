@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "@/components/ui/Button";
+import CountUp from "@/components/globalComp/CountUp";
 
 const stats = [
   { num: "1000+", label: "Girls Reached" },
@@ -46,7 +47,7 @@ export default function Impact() {
               className="flex flex-col items-start md:items-center justify-center gap-2 md:gap-3.5 md:text-center"
             >
               <div className="text-secondary text-5xl md:text-7xl font-normal font-cal-sans">
-                {stat.num}
+                <CountUp value={stat.num} />
               </div>
               <div className="opacity-80 text-secondary text-sm md:text-lg font-normal font-inter">
                 {stat.label}
