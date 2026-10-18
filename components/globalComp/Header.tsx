@@ -38,59 +38,33 @@ const weAreDropdown = [
 
 type ProgrammeLink = {
   label: string;
-  description: string;
-  // No href means the program has no page yet, so it is shown but not clickable.
+  description?: string;
   href?: string;
   children?: { label: string; href: string }[];
 };
 
-const programmesGroups: { heading: string; items: ProgrammeLink[] }[] = [
+// The Program menu, as agreed by the organization: the programs it has run and
+// will run. Future partnerships and scholarship opportunities will be added here
+// once they are fully operational.
+const programmesGroups: { heading?: string; items: ProgrammeLink[] }[] = [
   {
-    heading: "Past",
     items: [
-      {
-        label: "TECH STAR School",
-        description: "A past ROTAGI program",
-      },
-    ],
-  },
-  {
-    heading: "Upcoming",
-    items: [
-      {
-        label: "SHE Empower",
-        description: "Our flagship program for girls in tech",
-        href: "/sheempower",
-      },
-      {
-        label: "AI & Digital Bridge",
-        description: "Our AI and digital skills bridge program",
-      },
-      {
-        label: "Program Pathways",
-        description: "Learning pathways for every age",
-        href: "/programs",
-        children: [
-          { label: "SHE Ignite", href: "/programs/she-ignite" },
-          { label: "SHE Blossom", href: "/programs/she-blossom" },
-          { label: "SHE Blaze", href: "/programs/she-blaze" },
-          { label: "SHE Ascend", href: "/programs/she-ascend" },
-        ],
-      },
+      { label: "Tech Star School", href: "/our-programs/tech-star-school" },
+      { label: "AI & Digital Bridge", href: "/our-programs/ai-digital-bridge" },
+      { label: "SHE Tech Skills", href: "/cohort" },
+      { label: "She Paths", href: "/programs" },
     ],
   },
 ];
 
-const PROGRAMME_PREFIXES = ["/programs", "/sheempower"];
+const PROGRAMME_PREFIXES = ["/our-programs", "/programs"];
 
 const navItems = [
   { label: "Who We Are", dropdown: weAreDropdown },
-  // The Program dropdown is hidden from the nav for now, per org request.
-  // Remove `hidden: true` to bring it back.
+  // The Program dropdown is built but hidden until the org approves the pages.
+  // To show it: remove `hidden: true` here and delete the "Cohort" item below
+  // (SHE Tech Skills in the dropdown replaces it).
   { label: "Program", groups: programmesGroups, hidden: true },
-  // Hidden until the org approves /our-programs. The page is live at that
-  // address for review; remove `hidden: true` to show it in the menu.
-  { label: "Activities", href: "/our-programs", hidden: true },
   { label: "Cohort", href: "/cohort" },
   { label: "SHE EMPOWER", href: "/sheempower" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
@@ -263,13 +237,15 @@ export default function Header() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.98 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className="absolute left-1/2 top-full z-10 mt-4 w-96 max-h-[75vh] -translate-x-1/2 overflow-y-auto rounded-3xl border border-gray-100 bg-white p-3 shadow-2xl shadow-black/10"
+                        className="absolute left-1/2 top-full z-10 mt-4 w-72 max-h-[75vh] -translate-x-1/2 overflow-y-auto rounded-3xl border border-gray-100 bg-white p-3 shadow-2xl shadow-black/10"
                       >
                         {item.groups.map((group, gi) => (
                           <div key={group.heading} className={gi > 0 ? "mt-2 border-t border-gray-100 pt-3" : ""}>
-                            <p className="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-widest text-secondary">
-                              {group.heading}
-                            </p>
+                            {group.heading && (
+                              <p className="px-3.5 pb-1 text-[11px] font-bold uppercase tracking-widest text-secondary">
+                                {group.heading}
+                              </p>
+                            )}
                             {group.items.map((sub) => {
                               const active = sub.href ? (sub.href === "/programs" ? pathname === "/programs" : pathname.startsWith(sub.href)) : false;
                               const body = (
@@ -286,7 +262,9 @@ export default function Header() {
                                       </span>
                                     )}
                                   </span>
-                                  <span className="mt-0.5 text-xs leading-snug text-gray-500">{sub.description}</span>
+                                  {sub.description && (
+                                    <span className="mt-0.5 text-xs leading-snug text-gray-500">{sub.description}</span>
+                                  )}
                                 </>
                               );
                               return (
@@ -486,9 +464,11 @@ export default function Header() {
                           <div className="flex flex-col gap-1 py-2 pl-1">
                             {item.groups.map((group) => (
                               <div key={group.heading} className="mb-2">
-                                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-widest text-secondary">
-                                  {group.heading}
-                                </p>
+                                {group.heading && (
+                                  <p className="px-3 pb-1 text-xs font-bold uppercase tracking-widest text-secondary">
+                                    {group.heading}
+                                  </p>
+                                )}
                                 {group.items.map((sub) => (
                                   <div key={sub.label}>
                                     {sub.href ? (
@@ -498,7 +478,7 @@ export default function Header() {
                                         className="flex flex-col rounded-xl px-3 py-2 text-gray-800 transition-colors hover:bg-primary/60"
                                       >
                                         <span className="text-base font-medium uppercase">{sub.label}</span>
-                                        <span className="text-xs text-gray-500">{sub.description}</span>
+                                        {sub.description && <span className="text-xs text-gray-500">{sub.description}</span>}
                                       </Link>
                                     ) : (
                                       <div className="flex flex-col rounded-xl px-3 py-2 text-gray-500">

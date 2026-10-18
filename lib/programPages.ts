@@ -1,0 +1,248 @@
+// Content for the program pages under the "Program" menu:
+//   /our-programs/tech-star-school
+//   /our-programs/ai-digital-bridge
+//
+// All wording comes from ROTAGI's own program documents ("Tech Star School
+// Program" and "AI & Digital Bridge"). Nothing here is generated filler.
+//
+// Sections that the organization still has to supply content for (the girls'
+// questions and the testimonials) are left empty below and do NOT appear on the
+// page until they are filled in. To add them, put entries in `questions.items`
+// and `voices.items` and redeploy.
+
+export type Photo = { src: string; alt: string };
+
+export type ProgramPage = {
+  slug: string;
+  /** Name shown in the Program menu. */
+  menuLabel: string;
+  /** Short name used in sentences, e.g. "Bring Tech Star to Your School". */
+  shortName?: string;
+  title: string;
+  subtitle: string;
+  heroImage: Photo;
+  intro?: string[];
+  /** Buttons shown in the hero. "school-form" opens the school request form. */
+  heroActions?: { label: string; href?: string; action?: "school-form"; style: "donate" | "outline" }[];
+  /** One large, counted number near the top. */
+  headlineStat?: { value: string; label: string; text: string };
+  photoPair?: Photo[];
+  sections: {
+    heading: string;
+    kicker?: string;
+    paragraphs?: string[];
+    listIntro?: string;
+    list?: string[];
+    /** A counted figure with a sentence that finishes it, e.g. "3" + "schools have participated...". */
+    stat?: { value: string; text: string };
+    /** A closing sentence shown in bold under the paragraphs. */
+    highlight?: string;
+  }[];
+  /** A prominent donation band, plus a floating button while scrolling. */
+  support?: { heading: string; text: string; label: string; href: string };
+  questions?: { heading: string; kicker: string; intro: string[]; items: string[] };
+  voices?: {
+    heading: string;
+    kicker: string;
+    intro: string[];
+    items: { quote: string; name: string; detail?: string }[];
+  };
+  model?: { heading: string; kicker: string; steps: { title: string; body: string }[]; closing: string };
+  gallery?: Photo[];
+  cta: {
+    heading: string;
+    body: string[];
+    primary: { label: string; href?: string; action?: "school-form" };
+    secondary?: { label: string; href: string };
+    donateLabel?: string;
+  };
+};
+
+export const PROGRAM_PAGES: ProgramPage[] = [
+  {
+    slug: "tech-star-school",
+    menuLabel: "Tech Star School",
+    shortName: "Tech Star",
+    title: "Tech Star School Program",
+    subtitle: "AI Education & Life Skills for Adolescent Girls",
+    // TODO: replace with photographs from Tech Star sessions when the team shares them.
+    heroImage: { src: "/GroupOfStudent.png", alt: "Schoolgirls and ROTAGI volunteers standing together after a session" },
+    intro: [
+      "The ROTAGI Tech Star School Program equips adolescent girls with knowledge and practical skills in Artificial Intelligence (AI), alongside essential life skills that help them learn, grow and navigate an increasingly AI-driven world.",
+      "Through regular school-based sessions, hands-on activities and guided discussions, girls explore AI and its everyday applications while developing confidence, critical thinking, communication, problem-solving and leadership skills.",
+    ],
+    heroActions: [
+      { label: "Support Tech Star", href: "/donate", style: "donate" },
+      { label: "Bring Tech Star to Your School", action: "school-form", style: "outline" },
+    ],
+    headlineStat: {
+      value: "100",
+      label: "Girls Reached",
+      text: "Girls are gaining the knowledge and confidence to explore, question and use AI responsibly.",
+    },
+    photoPair: [
+      { src: "/Threegirls.jpg", alt: "Three smiling girls with their arms around each other" },
+      { src: "/KeyBoardgirls.png", alt: "Two schoolgirls working at computers in a classroom" },
+    ],
+    sections: [
+      {
+        heading: "Tech Star: Learning AI, Building Life Skills",
+        paragraphs: [
+          "Through Tech Star, we bring AI and life skills education directly into schools, giving adolescent girls opportunities to learn through practical activities, guided exploration and mentorship.",
+          "Our trained community ambassadors help girls understand AI, explore how it can support their learning and develop essential skills for everyday life.",
+          "By combining AI education with life skills, we encourage girls to think independently, express their ideas and approach new opportunities with confidence.",
+        ],
+        highlight: "100 girls have participated in Tech Star across three schools in Akure and Abuja, Nigeria.",
+      },
+      {
+        heading: "Tech Star School Clubs",
+        kicker: "Bringing Learning into Schools",
+        paragraphs: [
+          "We establish Tech Star clubs in schools, creating spaces where girls can explore Artificial Intelligence and develop essential life skills.",
+          "Through structured sessions and interactive activities, girls learn together, ask questions and practice what they have been taught.",
+          "Working with schools and local community ambassadors, we bring learning opportunities closer to girls and support their participation in AI education.",
+        ],
+        stat: { value: "3", text: "schools have participated in Tech Star across 2 locations in Nigeria." },
+      },
+    ],
+    support: {
+      heading: "Help more girls join Tech Star",
+      text: "Your support helps us bring AI and life skills education to more girls in more schools.",
+      label: "Support Tech Star",
+      href: "/donate",
+    },
+    // Waiting on the organization (Precious). Hidden until items are added.
+    questions: {
+      heading: "Questions Our Girls Ask AI",
+      kicker: "Every Question Opens a New Possibility",
+      intro: [
+        "What happens when girls are given the opportunity to explore AI for themselves?",
+        "They ask questions, test ideas and discover new ways to learn.",
+        "From understanding how AI works to exploring how it can help with schoolwork and everyday challenges, their curiosity shapes the learning experience.",
+      ],
+      items: [],
+    },
+    // Waiting on the organization (Precious). Hidden until items are added.
+    voices: {
+      heading: "Voices From Tech Star",
+      kicker: "Learning Through Their Own Experiences",
+      intro: [
+        "Every girl has a story to tell.",
+        "Through their reflections, we hear what they have discovered, what they enjoyed and how learning about AI and life skills has influenced the way they see themselves and their opportunities.",
+        "Their experiences help us celebrate progress and improve how we deliver the program.",
+      ],
+      items: [],
+    },
+    model: {
+      heading: "Our Implementation Model",
+      kicker: "Community Led. School Based. Designed for Girls.",
+      steps: [
+        {
+          title: "We Recruit Local Community Ambassadors",
+          body: "We recruit ambassadors from the communities where we work, building local connections that support program delivery.",
+        },
+        {
+          title: "We Train Our Ambassadors",
+          body: "We equip our ambassadors with the knowledge and facilitation skills needed to represent ROTAGI and deliver AI and life skills education.",
+        },
+        {
+          title: "We Develop Our Curriculum",
+          body: "We create structured AI and life skills learning content, with practical activities and discussions designed for adolescent girls.",
+        },
+        {
+          title: "We Build Partnerships",
+          body: "We work with schools, education authorities and community stakeholders to bring Tech Star to girls within their learning environments.",
+        },
+        {
+          title: "We Deliver School-Based Training",
+          body: "Our ambassadors deliver interactive AI and life skills sessions through Tech Star school clubs, encouraging girls to learn, practice and participate.",
+        },
+        {
+          title: "We Monitor and Evaluate",
+          body: "We track participation, gather feedback and review program delivery to understand what is working and where improvements are needed.",
+        },
+      ],
+      closing: "We are working to bring Tech Star to more schools and communities across Africa.",
+    },
+    cta: {
+      heading: "Bring Tech Star to Your School",
+      body: [
+        "Every girl deserves an opportunity to learn about AI and develop the skills to navigate her future.",
+        "We welcome schools and education partners interested in bringing Tech Star to their students.",
+      ],
+      primary: { label: "Bring Tech Star to Your School", action: "school-form" },
+      secondary: { label: "Partner With ROTAGI", href: "/partner" },
+      donateLabel: "Support Tech Star",
+    },
+  },
+  {
+    slug: "ai-digital-bridge",
+    menuLabel: "AI & Digital Bridge",
+    title: "AI & Digital Bridge",
+    subtitle:
+      "Designed to bring AI literacy and digital skills to girls and young women in underserved African communities.",
+    heroImage: { src: "/programs/field-group-1.jpg", alt: "A large group of girls and young women standing together outdoors" },
+    heroActions: [
+      { label: "Support AI & Digital Bridge", href: "/donate", style: "donate" },
+      { label: "Partner With Us", href: "/partner", style: "outline" },
+    ],
+    headlineStat: {
+      value: "50",
+      label: "Girls and Young Women Reached",
+      text: "The first AI & Digital Bridge project equipped 50 girls and young women with early AI awareness and foundational digital skills.",
+    },
+    sections: [
+      {
+        heading: "About the Program",
+        paragraphs: [
+          "AI & Digital Bridge was designed to expand access to artificial intelligence and digital education for girls and young women in underserved communities. Through community based learning sessions, participants develop AI awareness, digital literacy, and responsible technology skills.",
+          "The program introduces girls to practical uses of AI, digital tools, and emerging technologies, helping them build the confidence and capabilities needed to participate in a technology driven world.",
+        ],
+      },
+      {
+        heading: "What Participants Will Learn",
+        listIntro: "Participants engage in practical sessions covering:",
+        list: [
+          "Foundational AI concepts and everyday applications",
+          "Basic computer and digital literacy",
+          "AI assisted learning and productivity tools",
+          "Safe, responsible, and ethical use of technology",
+          "Creativity, critical thinking, and problem solving",
+          "Digital communication and collaboration",
+        ],
+      },
+      {
+        heading: "Our Impact",
+        paragraphs: [
+          "Many participants gained their first practical experience using digital tools and exploring how technology can support learning, creativity, and community problem solving.",
+          "The program lays the foundation for ROTAGI's wider commitment to expanding AI literacy and digital inclusion for African girls and young women.",
+        ],
+      },
+    ],
+    support: {
+      heading: "Help more girls join AI & Digital Bridge",
+      text: "Your support helps us bring AI literacy and digital skills to more girls and young women in underserved communities.",
+      label: "Support AI & Digital Bridge",
+      href: "/donate",
+    },
+    gallery: [
+      { src: "/programs/field-lab-1.jpg", alt: "Girls working at computers in a community training room" },
+      { src: "/programs/field-certificate-1.jpg", alt: "A participant receiving her certificate from a facilitator" },
+      { src: "/programs/field-group-2.jpg", alt: "Participants holding certificates outside a community building" },
+      { src: "/programs/field-kids-session.jpg", alt: "Children gathered around a laptop during a community session" },
+      { src: "/programs/field-registration.jpg", alt: "Volunteers registering participants at a branded table" },
+      { src: "/programs/field-volunteers.jpg", alt: "Four ROTAGI volunteers smiling in front of the event backdrop" },
+    ],
+    cta: {
+      heading: "Get Involved",
+      body: [
+        "ROTAGI welcomes partners, donors, schools, and community organizations who wish to support the expansion of AI and digital education for girls in underserved communities.",
+        "Partner with us to reach the next generation of AI-ready girls.",
+      ],
+      primary: { label: "Partner With Us", href: "/partner" },
+      donateLabel: "Support AI & Digital Bridge",
+    },
+  },
+];
+
+export const getProgramPage = (slug: string) => PROGRAM_PAGES.find((p) => p.slug === slug);

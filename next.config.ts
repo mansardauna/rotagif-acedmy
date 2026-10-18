@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
     // and bookmarks working.
     return [
       { source: "/partner/inquiry", destination: "/partner#partner-form", permanent: true },
+      // The program overview pages were replaced by the Program menu. Keep any
+      // shared links working.
+      { source: "/our-programs", destination: "/programs", permanent: false },
+      { source: "/our-programs/community-bridge-project", destination: "/our-programs/ai-digital-bridge", permanent: false },
+      { source: "/our-programs/she-tech-skills", destination: "/cohort", permanent: false },
+      { source: "/our-programs/datacamp-scholarship", destination: "/programs", permanent: false },
+      { source: "/our-programs/rotagi-lms", destination: "/programs", permanent: false },
     ];
   },
   async headers() {
