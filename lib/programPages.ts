@@ -6,11 +6,30 @@
 // Program" and "AI & Digital Bridge"). Nothing here is generated filler.
 //
 // Sections that the organization still has to supply content for (the girls'
-// questions and the testimonials) are left empty below and do NOT appear on the
-// page until they are filled in. To add them, put entries in `questions.items`
-// and `voices.items` and redeploy.
+// questions) are left empty below and do NOT appear on the page until they are
+// filled in. To add them, put entries in `questions.items` and redeploy.
 
-export type Photo = { src: string; alt: string };
+export type Photo = {
+  src: string;
+  alt: string;
+  /** CSS object-position, to choose which part of a photo stays visible when it is cropped. */
+  position?: string;
+};
+
+export type ModelIcon = "recruit" | "train" | "curriculum" | "partner" | "deliver" | "monitor";
+
+export type Block = {
+  heading: string;
+  /** Pink line shown under the heading. */
+  kicker?: string;
+  paragraphs?: string[];
+  listIntro?: string;
+  list?: string[];
+  /** A highlighted line. `lead` is a number that counts up from 0. */
+  highlight?: { lead?: string; text: string };
+  photo: Photo;
+  photoSide: "left" | "right";
+};
 
 export type ProgramPage = {
   slug: string;
@@ -19,43 +38,37 @@ export type ProgramPage = {
   /** Short name used in sentences, e.g. "Bring Tech Star to Your School". */
   shortName?: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  /** Wide photo across the top of the page. */
   heroImage: Photo;
   intro?: string[];
-  /** Buttons shown in the hero. "school-form" opens the school request form. */
+  /** Portrait photo beside the introduction. */
+  cardPhoto: Photo;
+  /** Buttons under the introduction. "school-form" opens the school request form. */
   heroActions?: { label: string; href?: string; action?: "school-form"; style: "donate" | "outline" }[];
-  /** One large, counted number near the top. */
-  headlineStat?: { value: string; label: string; text: string };
-  photoPair?: Photo[];
-  sections: {
-    heading: string;
-    kicker?: string;
-    paragraphs?: string[];
-    listIntro?: string;
-    list?: string[];
-    /** A counted figure with a sentence that finishes it, e.g. "3" + "schools have participated...". */
-    stat?: { value: string; text: string };
-    /** A closing sentence shown in bold under the paragraphs. */
-    highlight?: string;
-  }[];
-  /** A prominent donation band, plus a floating button while scrolling. */
-  support?: { heading: string; text: string; label: string; href: string };
-  questions?: { heading: string; kicker: string; intro: string[]; items: string[] };
+  /** One large, counted number under the introduction. */
+  headlineStat?: { value: string; text: string };
+  blocks: Block[];
+  /** A full-width photo between sections. */
+  bandPhoto?: Photo;
+  questions?: { heading: string; kicker: string; intro: string[]; items: string[]; photo?: Photo };
   voices?: {
     heading: string;
     kicker: string;
     intro: string[];
     items: { quote: string; name: string; detail?: string }[];
+    /** A photo shown beside the quotes. */
+    photo?: Photo;
   };
-  model?: { heading: string; kicker: string; steps: { title: string; body: string }[]; closing: string };
-  gallery?: Photo[];
+  model?: { heading: string; kicker: string; steps: { title: string; body: string; icon: ModelIcon }[]; closing: string };
   cta: {
     heading: string;
     body: string[];
     primary: { label: string; href?: string; action?: "school-form" };
     secondary?: { label: string; href: string };
-    donateLabel?: string;
   };
+  /** The donate button: a floating button while scrolling, and the circle at the end of the page. */
+  support: { label: string; href: string };
 };
 
 export const PROGRAM_PAGES: ProgramPage[] = [
@@ -65,26 +78,29 @@ export const PROGRAM_PAGES: ProgramPage[] = [
     shortName: "Tech Star",
     title: "Tech Star School Program",
     subtitle: "AI Education & Life Skills for Adolescent Girls",
-    // TODO: replace with photographs from Tech Star sessions when the team shares them.
-    heroImage: { src: "/GroupOfStudent.png", alt: "Schoolgirls and ROTAGI volunteers standing together after a session" },
+    // Photographs from the Tech Star sessions in Abuja (JSS Kagini).
+    heroImage: {
+      src: "/programs/techstar/abuja-group-banner.jpg",
+      alt: "Girls in school uniform standing together beside the ROTAGI banner after a Tech Star session",
+      position: "50% 26%",
+    },
+    cardPhoto: {
+      src: "/programs/techstar/abuja-girl-digital-innovator.jpg",
+      alt: "A smiling girl holding a sign that reads I am a digital innovator",
+    },
     intro: [
       "The ROTAGI Tech Star School Program equips adolescent girls with knowledge and practical skills in Artificial Intelligence (AI), alongside essential life skills that help them learn, grow and navigate an increasingly AI-driven world.",
       "Through regular school-based sessions, hands-on activities and guided discussions, girls explore AI and its everyday applications while developing confidence, critical thinking, communication, problem-solving and leadership skills.",
     ],
+    headlineStat: {
+      value: "100",
+      text: "Girls Reached. Girls are gaining the knowledge and confidence to explore, question and use AI responsibly.",
+    },
     heroActions: [
       { label: "Support Tech Star", href: "/donate", style: "donate" },
       { label: "Bring Tech Star to Your School", action: "school-form", style: "outline" },
     ],
-    headlineStat: {
-      value: "100",
-      label: "Girls Reached",
-      text: "Girls are gaining the knowledge and confidence to explore, question and use AI responsibly.",
-    },
-    photoPair: [
-      { src: "/Threegirls.jpg", alt: "Three smiling girls with their arms around each other" },
-      { src: "/KeyBoardgirls.png", alt: "Two schoolgirls working at computers in a classroom" },
-    ],
-    sections: [
+    blocks: [
       {
         heading: "Tech Star: Learning AI, Building Life Skills",
         paragraphs: [
@@ -92,7 +108,12 @@ export const PROGRAM_PAGES: ProgramPage[] = [
           "Our trained community ambassadors help girls understand AI, explore how it can support their learning and develop essential skills for everyday life.",
           "By combining AI education with life skills, we encourage girls to think independently, express their ideas and approach new opportunities with confidence.",
         ],
-        highlight: "100 girls have participated in Tech Star across three schools in Akure and Abuja, Nigeria.",
+        highlight: { lead: "100", text: "girls have participated in Tech Star across three schools in Akure and Abuja, Nigeria." },
+        photo: {
+          src: "/programs/techstar/abuja-girl-the-future.jpg",
+          alt: "A girl in a headscarf holding a sign that reads I am the future",
+        },
+        photoSide: "left",
       },
       {
         heading: "Tech Star School Clubs",
@@ -102,15 +123,14 @@ export const PROGRAM_PAGES: ProgramPage[] = [
           "Through structured sessions and interactive activities, girls learn together, ask questions and practice what they have been taught.",
           "Working with schools and local community ambassadors, we bring learning opportunities closer to girls and support their participation in AI education.",
         ],
-        stat: { value: "3", text: "schools have participated in Tech Star across 2 locations in Nigeria." },
+        highlight: { lead: "3", text: "schools have participated in Tech Star across 2 locations in Nigeria." },
+        photo: {
+          src: "/programs/techstar/abuja-girl-fearless.jpg",
+          alt: "A smiling girl holding a sign that reads I am fearless and unstoppable",
+        },
+        photoSide: "right",
       },
     ],
-    support: {
-      heading: "Help more girls join Tech Star",
-      text: "Your support helps us bring AI and life skills education to more girls in more schools.",
-      label: "Support Tech Star",
-      href: "/donate",
-    },
     // Waiting on the organization (Precious). Hidden until items are added.
     questions: {
       heading: "Questions Our Girls Ask AI",
@@ -121,6 +141,11 @@ export const PROGRAM_PAGES: ProgramPage[] = [
         "From understanding how AI works to exploring how it can help with schoolwork and everyday challenges, their curiosity shapes the learning experience.",
       ],
       items: [],
+      photo: {
+        src: "/programs/techstar/abuja-classroom-2.jpg",
+        alt: "Girls working at their desks during a Tech Star session",
+        position: "50% 55%",
+      },
     },
     // Anonymous reflections from Tech Star student feedback forms, approved by
     // the organization for use. Credited only as "Tech Star participant".
@@ -134,40 +159,65 @@ export const PROGRAM_PAGES: ProgramPage[] = [
       ],
       items: [
         { quote: "I learned that I am actually capable of saving money when I have a clear goal.", name: "Tech Star participant" },
-        { quote: "I enjoyed creating my future vision because it helped me imagine the kind of person I want to become.", name: "Tech Star participant" },
+        {
+          quote: "I enjoyed creating my future vision because it helped me imagine the kind of person I want to become.",
+          name: "Tech Star participant",
+        },
         { quote: "I learned that I dream bigger than I thought and that I want more for my future.", name: "Tech Star participant" },
-        { quote: "I learned that listening is just as important as speaking when communicating with others.", name: "Tech Star participant" },
+        {
+          quote: "I learned that listening is just as important as speaking when communicating with others.",
+          name: "Tech Star participant",
+        },
         { quote: "I learned that I can achieve my goals if I break them into smaller steps.", name: "Tech Star participant" },
-        { quote: "I learned that it is okay to speak up for myself and express my opinions confidently while still respecting others.", name: "Tech Star participant" },
+        {
+          quote: "I learned that it is okay to speak up for myself and express my opinions confidently while still respecting others.",
+          name: "Tech Star participant",
+        },
         { quote: "I discovered that I don't want to hurt others online.", name: "Tech Star participant" },
         { quote: "I realized that I pay more attention when activities are engaging.", name: "Tech Star participant" },
       ],
+      photo: {
+        src: "/programs/techstar/abuja-classroom-1.jpg",
+        alt: "Girls writing at their desks in a Tech Star classroom session",
+        position: "42% 50%",
+      },
+    },
+    bandPhoto: {
+      src: "/programs/techstar/abuja-group-steps.jpg",
+      alt: "Girls in school uniform holding up papers on the school steps with a ROTAGI facilitator",
+      position: "50% 30%",
     },
     model: {
       heading: "Our Implementation Model",
       kicker: "Community Led. School Based. Designed for Girls.",
       steps: [
         {
+          icon: "recruit",
           title: "We Recruit Local Community Ambassadors",
           body: "We recruit ambassadors from the communities where we work, building local connections that support program delivery.",
         },
         {
+          icon: "train",
           title: "We Train Our Ambassadors",
           body: "We equip our ambassadors with the knowledge and facilitation skills needed to represent ROTAGI and deliver AI and life skills education.",
         },
         {
+          icon: "curriculum",
           title: "We Develop Our Curriculum",
           body: "We create structured AI and life skills learning content, with practical activities and discussions designed for adolescent girls.",
         },
         {
+          icon: "partner",
           title: "We Build Partnerships",
           body: "We work with schools, education authorities and community stakeholders to bring Tech Star to girls within their learning environments.",
         },
         {
+          icon: "deliver",
           title: "We Deliver School-Based Training",
           body: "Our ambassadors deliver interactive AI and life skills sessions through Tech Star school clubs, encouraging girls to learn, practice and participate.",
         },
         {
+          icon: "monitor",
           title: "We Monitor and Evaluate",
           body: "We track participation, gather feedback and review program delivery to understand what is working and where improvements are needed.",
         },
@@ -182,32 +232,37 @@ export const PROGRAM_PAGES: ProgramPage[] = [
       ],
       primary: { label: "Bring Tech Star to Your School", action: "school-form" },
       secondary: { label: "Partner With ROTAGI", href: "/partner" },
-      donateLabel: "Support Tech Star",
     },
+    support: { label: "Support Tech Star", href: "/donate" },
   },
   {
     slug: "ai-digital-bridge",
     menuLabel: "AI & Digital Bridge",
     title: "AI & Digital Bridge",
-    subtitle:
-      "Designed to bring AI literacy and digital skills to girls and young women in underserved African communities.",
-    heroImage: { src: "/programs/field-group-1.jpg", alt: "A large group of girls and young women standing together outdoors" },
+    subtitle: "Designed to bring AI literacy and digital skills to girls and young women in underserved African communities.",
+    heroImage: {
+      src: "/programs/field-group-1.jpg",
+      alt: "A large group of girls and young women standing together outdoors",
+      position: "50% 30%",
+    },
+    cardPhoto: { src: "/programs/field-lab-1.jpg", alt: "Girls working at computers in a community training room" },
+    headlineStat: {
+      value: "50",
+      text: "Girls and young women reached. The first AI & Digital Bridge project equipped 50 girls and young women with early AI awareness and foundational digital skills.",
+    },
     heroActions: [
       { label: "Support AI & Digital Bridge", href: "/donate", style: "donate" },
       { label: "Partner With Us", href: "/partner", style: "outline" },
     ],
-    headlineStat: {
-      value: "50",
-      label: "Girls and Young Women Reached",
-      text: "The first AI & Digital Bridge project equipped 50 girls and young women with early AI awareness and foundational digital skills.",
-    },
-    sections: [
+    blocks: [
       {
         heading: "About the Program",
         paragraphs: [
           "AI & Digital Bridge was designed to expand access to artificial intelligence and digital education for girls and young women in underserved communities. Through community based learning sessions, participants develop AI awareness, digital literacy, and responsible technology skills.",
           "The program introduces girls to practical uses of AI, digital tools, and emerging technologies, helping them build the confidence and capabilities needed to participate in a technology driven world.",
         ],
+        photo: { src: "/programs/field-certificate-1.jpg", alt: "A participant receiving her certificate from a facilitator" },
+        photoSide: "left",
       },
       {
         heading: "What Participants Will Learn",
@@ -220,6 +275,8 @@ export const PROGRAM_PAGES: ProgramPage[] = [
           "Creativity, critical thinking, and problem solving",
           "Digital communication and collaboration",
         ],
+        photo: { src: "/programs/field-kids-session.jpg", alt: "Children gathered around a laptop during a community session" },
+        photoSide: "right",
       },
       {
         heading: "Our Impact",
@@ -227,22 +284,16 @@ export const PROGRAM_PAGES: ProgramPage[] = [
           "Many participants gained their first practical experience using digital tools and exploring how technology can support learning, creativity, and community problem solving.",
           "The program lays the foundation for ROTAGI's wider commitment to expanding AI literacy and digital inclusion for African girls and young women.",
         ],
+        highlight: { lead: "50", text: "girls and young women equipped with early AI awareness and foundational digital skills." },
+        photo: {
+          src: "/programs/field-volunteers.jpg",
+          alt: "Four ROTAGI volunteers smiling in front of the event backdrop",
+          position: "50% 40%",
+        },
+        photoSide: "left",
       },
     ],
-    support: {
-      heading: "Help more girls join AI & Digital Bridge",
-      text: "Your support helps us bring AI literacy and digital skills to more girls and young women in underserved communities.",
-      label: "Support AI & Digital Bridge",
-      href: "/donate",
-    },
-    gallery: [
-      { src: "/programs/field-lab-1.jpg", alt: "Girls working at computers in a community training room" },
-      { src: "/programs/field-certificate-1.jpg", alt: "A participant receiving her certificate from a facilitator" },
-      { src: "/programs/field-group-2.jpg", alt: "Participants holding certificates outside a community building" },
-      { src: "/programs/field-kids-session.jpg", alt: "Children gathered around a laptop during a community session" },
-      { src: "/programs/field-registration.jpg", alt: "Volunteers registering participants at a branded table" },
-      { src: "/programs/field-volunteers.jpg", alt: "Four ROTAGI volunteers smiling in front of the event backdrop" },
-    ],
+    bandPhoto: { src: "/programs/field-group-2.jpg", alt: "Participants holding certificates outside a community building", position: "50% 45%" },
     cta: {
       heading: "Get Involved",
       body: [
@@ -250,8 +301,8 @@ export const PROGRAM_PAGES: ProgramPage[] = [
         "Partner with us to reach the next generation of AI-ready girls.",
       ],
       primary: { label: "Partner With Us", href: "/partner" },
-      donateLabel: "Support AI & Digital Bridge",
     },
+    support: { label: "Support AI & Digital Bridge", href: "/donate" },
   },
 ];
 

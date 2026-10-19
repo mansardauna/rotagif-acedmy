@@ -4,14 +4,19 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 /**
- * A donate button that stays on screen once a visitor scrolls past the top of
- * the page, so supporting the program is always one tap away.
+ * A donate button that stays on screen while a visitor reads the page, so
+ * supporting the program is always one tap away.
  */
 export default function SupportFloat({ label, href }: { label: string; href: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 480);
+    // Shown after the top of the page, and tucked away again once the closing
+    // section (which has its own round donate button) and footer are in view.
+    const onScroll = () => {
+      const distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      setVisible(window.scrollY > 480 && distanceToBottom > 1150);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
