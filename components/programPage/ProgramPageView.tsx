@@ -58,8 +58,8 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
       {page.intro && (
         <section className={`${SECTION} py-14 sm:py-16`}>
           <div className="max-w-4xl space-y-6">
-            {page.intro.map((p, i) => (
-              <p key={p} className={i === 0 ? "text-xl leading-relaxed text-gray-900 sm:text-2xl" : "text-lg leading-relaxed text-gray-600"}>
+            {page.intro.map((p) => (
+              <p key={p} className="text-lg leading-relaxed text-gray-700">
                 {p}
               </p>
             ))}
@@ -100,8 +100,8 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
         <section key={s.heading} className="border-t border-gray-100">
           <div className={`${SECTION} grid gap-8 py-14 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16`}>
             <div>
-              {s.kicker && <Kicker>{s.kicker}</Kicker>}
-              <h2 className={`font-cal-sans text-3xl text-gray-900 sm:text-4xl ${s.kicker ? "mt-3" : ""}`}>{s.heading}</h2>
+              <h2 className="font-cal-sans text-3xl text-gray-900 sm:text-4xl">{s.heading}</h2>
+              {s.kicker && <div className="mt-3"><Kicker>{s.kicker}</Kicker></div>}
             </div>
             <div className="space-y-6 text-lg leading-relaxed text-gray-700">
               {s.paragraphs?.map((p) => <p key={p}>{p}</p>)}
@@ -124,7 +124,7 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
                   <span className="min-w-0 flex-1 basis-56 text-xl leading-snug">{s.stat.text}</span>
                 </p>
               )}
-              {s.highlight && <p className="border-l-4 border-secondary pl-5 text-xl font-semibold leading-snug text-gray-900">{s.highlight}</p>}
+              {s.highlight && <p className="border-l-4 border-secondary pl-5">{s.highlight}</p>}
             </div>
           </div>
         </section>
@@ -153,8 +153,8 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
         <section className="bg-primary/50">
           <div className={`${SECTION} py-14 sm:py-20`}>
             <div className="mx-auto max-w-3xl text-center">
-              <Kicker>{questions.kicker}</Kicker>
-              <h2 className="mt-3 font-cal-sans text-3xl text-gray-900 sm:text-4xl">{questions.heading}</h2>
+              <h2 className="font-cal-sans text-3xl text-gray-900 sm:text-4xl">{questions.heading}</h2>
+              <div className="mt-3"><Kicker>{questions.kicker}</Kicker></div>
               <div className="mt-6 space-y-3 text-lg leading-relaxed text-gray-700">
                 {questions.intro.map((p) => <p key={p}>{p}</p>)}
               </div>
@@ -174,8 +174,8 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
       {voices && (
         <section className={`${SECTION} py-14 sm:py-20`}>
           <div className="max-w-3xl">
-            <Kicker>{voices.kicker}</Kicker>
-            <h2 className="mt-3 font-cal-sans text-3xl text-gray-900 sm:text-4xl">{voices.heading}</h2>
+            <h2 className="font-cal-sans text-3xl text-gray-900 sm:text-4xl">{voices.heading}</h2>
+            <div className="mt-3"><Kicker>{voices.kicker}</Kicker></div>
             <div className="mt-6 space-y-3 text-lg leading-relaxed text-gray-700">
               {voices.intro.map((p) => <p key={p}>{p}</p>)}
             </div>
@@ -199,8 +199,8 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
         <section className="border-t border-gray-100 bg-[#fdf7fa]">
           <div className={`${SECTION} py-14 sm:py-20`}>
             <div className="max-w-3xl">
-              <Kicker>{page.model.kicker}</Kicker>
-              <h2 className="mt-3 font-cal-sans text-3xl text-gray-900 sm:text-4xl">{page.model.heading}</h2>
+              <h2 className="font-cal-sans text-3xl text-gray-900 sm:text-4xl">{page.model.heading}</h2>
+              <div className="mt-3"><Kicker>{page.model.kicker}</Kicker></div>
             </div>
             <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {page.model.steps.map((step, i) => (
@@ -211,7 +211,7 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
                 </li>
               ))}
             </ol>
-            <p className="mt-10 max-w-3xl text-xl font-semibold leading-snug text-gray-900">{page.model.closing}</p>
+            <p className="mt-10 max-w-3xl text-lg leading-relaxed text-gray-700">{page.model.closing}</p>
           </div>
         </section>
       )}
