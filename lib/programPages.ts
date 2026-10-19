@@ -122,7 +122,8 @@ export const PROGRAM_PAGES: ProgramPage[] = [
       ],
       items: [],
     },
-    // Waiting on the organization (Precious). Hidden until items are added.
+    // Anonymous reflections from Tech Star student feedback forms, approved by
+    // the organization for use. Credited only as "Tech Star participant".
     voices: {
       heading: "Voices From Tech Star",
       kicker: "Learning Through Their Own Experiences",
@@ -131,7 +132,16 @@ export const PROGRAM_PAGES: ProgramPage[] = [
         "Through their reflections, we hear what they have discovered, what they enjoyed and how learning about AI and life skills has influenced the way they see themselves and their opportunities.",
         "Their experiences help us celebrate progress and improve how we deliver the program.",
       ],
-      items: [],
+      items: [
+        { quote: "I learned that I am actually capable of saving money when I have a clear goal.", name: "Tech Star participant" },
+        { quote: "I enjoyed creating my future vision because it helped me imagine the kind of person I want to become.", name: "Tech Star participant" },
+        { quote: "I learned that I dream bigger than I thought and that I want more for my future.", name: "Tech Star participant" },
+        { quote: "I learned that listening is just as important as speaking when communicating with others.", name: "Tech Star participant" },
+        { quote: "I learned that I can achieve my goals if I break them into smaller steps.", name: "Tech Star participant" },
+        { quote: "I learned that it is okay to speak up for myself and express my opinions confidently while still respecting others.", name: "Tech Star participant" },
+        { quote: "I discovered that I don't want to hurt others online.", name: "Tech Star participant" },
+        { quote: "I realized that I pay more attention when activities are engaging.", name: "Tech Star participant" },
+      ],
     },
     model: {
       heading: "Our Implementation Model",
