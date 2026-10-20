@@ -1,5 +1,6 @@
 import { BookOpenCheck, ChartColumn, GraduationCap, Handshake, School, UserPlus, type LucideIcon } from "lucide-react";
 import type { ModelIcon, ProgramPage } from "@/lib/programPages";
+import Reveal from "./Reveal";
 
 const ICONS: Record<ModelIcon, LucideIcon> = {
   recruit: UserPlus,
@@ -16,7 +17,9 @@ function StepCard({ step }: { step: Step }) {
   const Icon = ICONS[step.icon];
   return (
     <li className="flex w-full items-center gap-5 rounded-[28px] bg-white p-6 shadow-[2px_5px_12px_rgba(0,0,0,0.22)] md:w-[22rem] md:shrink-0 lg:w-[24rem]">
-      <Icon className="h-14 w-14 shrink-0 text-[#41122B]" strokeWidth={1.25} aria-hidden="true" />
+      <Reveal variant="wipe" className="shrink-0">
+        <Icon className="h-14 w-14 text-[#41122B]" strokeWidth={1.25} aria-hidden="true" />
+      </Reveal>
       <div>
         <h3 className="font-cal-sans text-base font-normal normal-case leading-snug text-gray-900">{step.title}</h3>
         <p className="mt-2 text-sm leading-snug text-gray-700">{step.body}</p>

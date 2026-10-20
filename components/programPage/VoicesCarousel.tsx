@@ -12,16 +12,24 @@ type Voice = { quote: string; name: string; detail?: string };
  */
 export default function VoicesCarousel({ items, photo }: { items: Voice[]; photo?: Photo }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const count = items.length;
 
-  const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
+  const go = useCallback(
+    (next: number, dir?: 1 | -1) => {
+      const target = ((next % count) + count) % count;
+      setDirection(dir ?? (next >= index ? 1 : -1));
+      setIndex(target);
+    },
+    [count, index],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement as HTMLElement | null;
       if (!el?.closest("[data-voices]")) return;
-      if (e.key === "ArrowLeft") go(index - 1);
-      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1, -1);
+      if (e.key === "ArrowRight") go(index + 1, 1);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -35,10 +43,10 @@ export default function VoicesCarousel({ items, photo }: { items: Voice[]; photo
 
   return (
     <div data-voices className="relative mx-auto mt-12 max-w-6xl">
-      <button type="button" onClick={() => go(index - 1)} aria-label="Previous reflection" className={`${arrow} left-0 sm:-left-2`}>
+      <button type="button" onClick={() => go(index - 1, -1)} aria-label="Previous reflection" className={`${arrow} left-0 sm:-left-2`}>
         &larr;
       </button>
-      <button type="button" onClick={() => go(index + 1)} aria-label="Next reflection" className={`${arrow} right-0 sm:-right-2`}>
+      <button type="button" onClick={() => go(index + 1, 1)} aria-label="Next reflection" className={`${arrow} right-0 sm:-right-2`}>
         &rarr;
       </button>
 
@@ -58,7 +66,12 @@ export default function VoicesCarousel({ items, photo }: { items: Voice[]; photo
           </div>
         )}
 
-        <figure key={index} className="min-w-0 animate-[voiceFade_0.4s_ease-out] text-left" aria-live="polite">
+        <figure
+          key={index}
+          style={{ animation: `${direction === 1 ? "voiceNext" : "voicePrev"} 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)` }}
+          className="min-w-0 text-left"
+          aria-live="polite"
+        >
           <span aria-hidden="true" className="block font-serif text-8xl leading-[0.7] text-[#41122B]">
             &ldquo;
           </span>
@@ -85,7 +98,7 @@ export default function VoicesCarousel({ items, photo }: { items: Voice[]; photo
         ))}
       </div>
 
-      <style>{`@keyframes voiceFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}} @media (prefers-reduced-motion: reduce){[data-voices] figure{animation:none!important}}`}</style>
+      <style>{`@keyframes voiceNext{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}} @keyframes voicePrev{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}} @media (prefers-reduced-motion: reduce){[data-voices] figure{animation:none!important}}`}</style>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import type { Photo, ProgramPage } from "@/lib/programPages";
 import SchoolRequestModal, { OpenSchoolFormButton } from "./SchoolRequestModal";
 import SupportFloat from "./SupportFloat";
 import VoicesCarousel from "./VoicesCarousel";
+import Reveal from "./Reveal";
 import ImplementationModel from "./ImplementationModel";
 import QuestionBubbles from "./QuestionBubbles";
 
@@ -35,8 +36,11 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
 
   return (
     <main className="min-h-screen bg-white pt-[70px] lg:-mt-6 lg:pt-0">
-      {/* Wide photo across the top */}
-      <Pic photo={page.heroImage} className="h-[300px] w-full sm:h-[400px] lg:h-[500px]" sizes="100vw" priority />
+      {/* The photo stays pinned under the header while the introduction card slides up over it */}
+      <div className="relative">
+        <div className="sticky top-[72px] z-0">
+          <Pic photo={page.heroImage} className="h-[300px] w-full sm:h-[400px] lg:h-[500px]" sizes="100vw" priority />
+        </div>
 
       {/* Introduction card, overlapping the photo */}
       <section className="relative z-10 -mt-10 sm:-mt-14">
@@ -86,6 +90,7 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
           </div>
         </div>
       </section>
+      </div>
 
       {/* Alternating photo and text blocks */}
       {page.blocks.map((b, i) => (
@@ -98,9 +103,11 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
               sizes="(max-width: 1024px) 80vw, 30vw"
             />
             <div>
-              <h2 className="font-cal-sans text-3xl font-normal normal-case text-gray-900 sm:text-4xl">{b.heading}</h2>
-              {b.kicker && <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{b.kicker}</p>}
-              <div className="mt-6 space-y-5 text-lg leading-relaxed text-gray-700">
+              <Reveal>
+                <h2 className="font-cal-sans text-3xl font-normal normal-case text-gray-900 sm:text-4xl">{b.heading}</h2>
+                {b.kicker && <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{b.kicker}</p>}
+              </Reveal>
+              <Reveal className="mt-6 space-y-5 text-lg leading-relaxed text-gray-700">
                 {b.paragraphs?.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -127,7 +134,7 @@ export default function ProgramPageView({ page }: { page: ProgramPage }) {
                     </span>
                   </p>
                 )}
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
