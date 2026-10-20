@@ -141,11 +141,7 @@ export const PROGRAM_PAGES: ProgramPage[] = [
         "From understanding how AI works to exploring how it can help with schoolwork and everyday challenges, their curiosity shapes the learning experience.",
       ],
       items: [],
-      photo: {
-        src: "/programs/techstar/abuja-classroom-2.jpg",
-        alt: "Girls working at their desks during a Tech Star session",
-        position: "50% 55%",
-      },
+      photo: { src: "/programs/questions-laptop.jpg", alt: "", position: "50% 85%" },
     },
     // Anonymous reflections from Tech Star student feedback forms, approved by
     // the organization for use. Credited only as "Tech Star participant".

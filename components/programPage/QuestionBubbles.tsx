@@ -47,14 +47,14 @@ export default function QuestionBubbles({ heading, kicker, intro, items, photo }
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F7C8DD] via-[#E9B8E8] to-[#B9C8F5]">
+    <section className="relative overflow-hidden bg-[#9be8dc]">
       {photo && (
         <Image
           src={photo.src}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-30 mix-blend-multiply"
+          className="object-cover"
           style={photo.position ? { objectPosition: photo.position } : undefined}
         />
       )}
