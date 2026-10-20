@@ -131,16 +131,29 @@ export const PROGRAM_PAGES: ProgramPage[] = [
         photoSide: "right",
       },
     ],
-    // Waiting on the organization (Precious). Hidden until items are added.
+    // Short, anonymous reflections from the Tech Star student feedback forms,
+    // shown as speech bubbles on the laptop background.
+    //
+    // The organization's document also has a "Questions Our Girls Ask AI" section
+    // (heading: "Questions Our Girls Ask AI", kicker: "Every Question Opens a New
+    // Possibility"). That needs the real prompts the girls typed or asked during
+    // sessions, which have not been supplied yet. When they are, replace the text
+    // below with that heading, the three intro lines from the document, and the
+    // questions as `items`.
     questions: {
-      heading: "Questions Our Girls Ask AI",
-      kicker: "Every Question Opens a New Possibility",
-      intro: [
-        "What happens when girls are given the opportunity to explore AI for themselves?",
-        "They ask questions, test ideas and discover new ways to learn.",
-        "From understanding how AI works to exploring how it can help with schoolwork and everyday challenges, their curiosity shapes the learning experience.",
+      heading: "In Their Own Words",
+      kicker: "What Our Girls Took Away",
+      intro: ["Short reflections written by girls after their Tech Star sessions."],
+      items: [
+        "I need to be more careful about what I share online.",
+        "I learned that I can be more disciplined if I focus on one thing at a time.",
+        "I learned that I am capable of making responsible financial decisions.",
+        "I identified my communication style.",
+        "I learned that I can save money when I plan properly.",
+        "I learned that I have clear dreams and ambitions for my future.",
+        "I liked the session on internet rules and staying safe online.",
+        "I learned how to say thank you and communicate well with my friends.",
       ],
-      items: [],
       photo: { src: "/programs/questions-laptop.jpg", alt: "", position: "50% 85%" },
     },
     // Anonymous reflections from Tech Star student feedback forms, approved by
