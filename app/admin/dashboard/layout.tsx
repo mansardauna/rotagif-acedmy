@@ -15,6 +15,7 @@ import {
   X,
   Users,
   UserCog,
+  UsersRound,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 
@@ -60,7 +61,7 @@ export default function AdminDashboardLayout({
 
     const contentOnlyPaths = ["/admin/dashboard/blog", "/admin/dashboard/events"];
     const cohortOnlyPaths = ["/admin/dashboard/cohort"];
-    const adminOnlyPaths = ["/admin/dashboard/team"];
+    const adminOnlyPaths = ["/admin/dashboard/team", "/admin/dashboard/users"];
 
     const onContentPage = contentOnlyPaths.some((p) => pathname.startsWith(p));
     const onCohortPage = cohortOnlyPaths.some((p) => pathname.startsWith(p));
@@ -115,6 +116,7 @@ export default function AdminDashboardLayout({
     { name: "Events", href: "/admin/dashboard/events", icon: Calendar, show: canSeeContent },
     { name: "Cohort", href: "/admin/dashboard/cohort", icon: Users, show: canSeeCohort },
     { name: "Team", href: "/admin/dashboard/team", icon: UserCog, show: isFullAdmin },
+    { name: "Users", href: "/admin/dashboard/users", icon: UsersRound, show: isFullAdmin },
   ].filter((item) => item.show);
 
   return (

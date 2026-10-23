@@ -12,6 +12,21 @@ export type AdminStats = {
 
 export type StaffRole = "content_manager" | "cohort_manager";
 
+export type AccountStatus = "active" | "disabled" | "pending";
+
+export type AccountUser = {
+  _id: string;
+  email: string;
+  emailVerified: boolean;
+  firstName: string;
+  lastName: string;
+  roles: string[];
+  status: AccountStatus;
+  country?: string;
+  createdAt: string;
+  lastLoginAt?: string;
+};
+
 export type StaffUser = {
   _id: string;
   email: string;
@@ -288,5 +303,31 @@ export const adminService = {
 
   deleteStaff: async (id: string): Promise<void> => {
     await apiFetch<ApiResponse>(`/admin/staff/${id}`, { method: "DELETE" });
+  },
+
+  // Every account in the database (learners, staff and admins) — admin only.
+  getUsers: async (params: {
+    q?: string;
+    role?: string;
+    status?: AccountStatus;
+    limit?: number;
+    offset?: number;
+  }): Promise<{ users: AccountUser[]; total: number; limit: number; offset: number }> => {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== "") query.set(key, String(value));
+    });
+    const res = await apiFetch<ApiResponse<{ users: AccountUser[]; total: number; limit: number; offset: number }>>(
+      `/admin/users?${query.toString()}`,
+    );
+    return res.data ?? { users: [], total: 0, limit: params.limit ?? 50, offset: params.offset ?? 0 };
+  },
+
+  setUserStatus: async (id: string, status: AccountStatus): Promise<AccountUser> => {
+    const res = await apiFetch<ApiResponse<{ user: AccountUser }>>(`/admin/users/${id}`, {
+      method: "PATCH",
+      body: { status },
+    });
+    return res.data!.user;
   },
 };
