@@ -103,7 +103,7 @@ export default function CohortPage() {
                     href="https://forms.office.com/r/EEBttdeyFE?origin=lprLink"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-white text-secondary hover:bg-gray-100 rounded-full px-6 md:px-8 py-3.5 md:py-4 font-semibold transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 text-[...]
+                    className="bg-white text-secondary hover:bg-gray-100 rounded-full px-6 md:px-8 py-3.5 md:py-4 font-semibold transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1"
                   >
                     Join waitlist
                   </Link>
@@ -196,7 +196,6 @@ export default function CohortPage() {
         </div>
       </section>
 
-  
     </main>
   );
 }
