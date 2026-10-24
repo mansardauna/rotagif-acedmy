@@ -27,6 +27,8 @@ export const metadata = {
   },
 };
 
+const SHOW_WAITLIST_BUTTON = false;
+
 const BENEFITS = [
   {
     title: "Guided Curriculum",
@@ -95,16 +97,18 @@ export default function CohortPage() {
                 ROTAGI SHE Tech Skills equips African girls and young women with practical virtual training in AI, digital skills, leadership, career readiness, and entrepreneurship.
               </p>
 
-              <div className="flex shrink-0 z-20 md:ml-auto w-full md:w-auto mt-2 md:mt-0">
-                <Link
-                  href="https://forms.office.com/r/EEBttdeyFE?origin=lprLink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white text-secondary hover:bg-gray-100 rounded-full px-6 md:px-8 py-3.5 md:py-4 font-semibold transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 text-center w-full md:w-auto text-sm md:text-base"
-                >
-                  Join waitlist
-                </Link>
-              </div>
+              {SHOW_WAITLIST_BUTTON && (
+                <div className="flex shrink-0 z-20 md:ml-auto w-full md:w-auto mt-2 md:mt-0">
+                  <Link
+                    href="https://forms.office.com/r/EEBttdeyFE?origin=lprLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-white text-secondary hover:bg-gray-100 rounded-full px-6 md:px-8 py-3.5 md:py-4 font-semibold transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 text-[...]
+                  >
+                    Join waitlist
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -192,7 +196,7 @@ export default function CohortPage() {
         </div>
       </section>
 
- 
+  
     </main>
   );
 }
