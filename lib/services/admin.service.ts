@@ -85,7 +85,7 @@ const ensureArray = (data: any): any[] => {
   if (Array.isArray(data)) return data;
   if (data && typeof data === 'object') {
     // Try common keys the backend might use to wrap arrays
-    const commonKeys = ['posts', 'events', 'items', 'content', 'results', 'data'];
+    const commonKeys = ['posts', 'events', 'items', 'content', 'results', 'data', 'applications'];
     for (const k of commonKeys) {
       if (Array.isArray(data[k])) return data[k];
     }
@@ -249,12 +249,30 @@ export const adminService = {
     return ensureArray(res.data);
   },
 
+  // Same list with the total, for paging. Each application's cvUrl is a signed link that
+  // expires after 15 minutes, so fetch again right before opening a CV.
+  getMentorApplicationsPaged: async (params: {
+    status?: string;
+    q?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<{ applications: MentorApplication[]; total: number }> => {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== "") query.set(key, String(value));
+    });
+    const res = await apiFetch<ApiResponse<{ applications: MentorApplication[]; total: number }>>(
+      `/admin/mentors/applications?${query.toString()}`,
+    );
+    return { applications: res.data?.applications ?? [], total: res.data?.total ?? 0 };
+  },
+
   updateMentorApplication: async (id: string, payload: { status: string; adminNotes?: string }): Promise<MentorApplication> => {
-    const res = await apiFetch<ApiResponse<MentorApplication>>(`/admin/mentors/applications/${id}`, {
+    const res = await apiFetch<ApiResponse<{ application: MentorApplication }>>(`/admin/mentors/applications/${id}`, {
       method: "PATCH",
       body: payload,
     });
-    return res.data!;
+    return res.data!.application;
   },
 
   // Dashboard Stats — org-wide, admin only.

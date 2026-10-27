@@ -16,6 +16,7 @@ import {
   Users,
   UserCog,
   UsersRound,
+  GraduationCap,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 
@@ -61,7 +62,7 @@ export default function AdminDashboardLayout({
 
     const contentOnlyPaths = ["/admin/dashboard/blog", "/admin/dashboard/events"];
     const cohortOnlyPaths = ["/admin/dashboard/cohort"];
-    const adminOnlyPaths = ["/admin/dashboard/team", "/admin/dashboard/users"];
+    const adminOnlyPaths = ["/admin/dashboard/team", "/admin/dashboard/users", "/admin/dashboard/mentors"];
 
     const onContentPage = contentOnlyPaths.some((p) => pathname.startsWith(p));
     const onCohortPage = cohortOnlyPaths.some((p) => pathname.startsWith(p));
@@ -116,6 +117,7 @@ export default function AdminDashboardLayout({
     { name: "Events", href: "/admin/dashboard/events", icon: Calendar, show: canSeeContent },
     { name: "Cohort", href: "/admin/dashboard/cohort", icon: Users, show: canSeeCohort },
     { name: "Team", href: "/admin/dashboard/team", icon: UserCog, show: isFullAdmin },
+    { name: "Mentors", href: "/admin/dashboard/mentors", icon: GraduationCap, show: isFullAdmin },
     { name: "Users", href: "/admin/dashboard/users", icon: UsersRound, show: isFullAdmin },
   ].filter((item) => item.show);
 
