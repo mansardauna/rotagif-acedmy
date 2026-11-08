@@ -6,7 +6,7 @@ export const termsData: TermsSection[] = [
     title: "Introduction",
     content: [
       "Welcome to ROTAGI. These Terms and Conditions govern your use of the ROTAGI website and all services, Programs, and resources provided through it. By using this website, you agree to these terms. If you do not agree, please do not use this website.",
-      "ROTAGI may update these terms at any time. Updated terms will be posted on this page. Continued use of the website means you accept any changes.",
+      
     ],
   },
   {
