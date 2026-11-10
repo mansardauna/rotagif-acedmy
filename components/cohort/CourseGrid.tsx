@@ -12,16 +12,6 @@ import Button from "@/components/ui/Button";
 
 const COURSES = [
   {
-    id: "artificial-intelligence",
-    title: "Artificial Intelligence Skills Training",
-    description: "Learn how to use AI tools to work faster and solve real problems.",
-    icon: Brain,
-    color: "bg-purple-50 text-purple-600",
-    image: "/cohort-images/artificial-intelligence.jpg",
-    available: true,
-    applyUrl: "https://forms.gle/9QzVoZRTnuo7jALj6",
-  },
-  {
     id: "price-for-profit",
     title: "Price for Profit",
     description: "Learn how to price your products for profit using practical business strategies.",
@@ -30,6 +20,16 @@ const COURSES = [
     image: "/cohort-images/price-for-profit.jpg",
     available: false,
     applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdvSvhBliU5R1z2DwG8MpNwbTJH05cb2sFRN5OawAKEjqVa2Q/viewform?usp=preview",
+  },
+  {
+    id: "artificial-intelligence",
+    title: "Artificial Intelligence Skills Training",
+    description: "Learn how to use AI tools to work faster and solve real problems.",
+    icon: Brain,
+    color: "bg-purple-50 text-purple-600",
+    image: "/cohort-images/artificial-intelligence.jpg",
+    available: false,
+    applyUrl: "https://forms.gle/9QzVoZRTnuo7jALj6",
   },
   {
     id: "canva-training",

@@ -68,6 +68,32 @@ export const termsData: TermsSection[] = [
 
   {
 
+    id: "parental-consent",
+
+    title: "Parental Consent for Participants Under 18",
+
+    content: [
+
+      "Participation by a girl under 18 in any ROTAGI Program or event requires prior parental or guardian consent.",
+
+      "By completing a registration on behalf of a girl under 18, the parent or guardian confirms consent to:",
+
+    ],
+
+    list: [
+
+      "The girl's participation.",
+
+      "The collection and processing of the girl's personal information as described in our Privacy Policy.",
+
+      "ROTAGI communicating with the family about the Program.",
+
+    ],
+
+  },
+
+  {
+
     id: "authorised",
 
     title: "Authorised Users and Password Confidentiality",
@@ -94,7 +120,9 @@ export const termsData: TermsSection[] = [
 
       "Participation may require registration, eligibility verification, and adherence to Program guidelines. ROTAGI reserves the right to review applications and determine participation eligibility based on Program requirements.",
 
-      "Participation in Programs does not guarantee certification, employment, or any other specific outcome unless explicitly stated.",
+      "Participation in Programs does not guarantee certification, employment, or income unless explicitly stated in writing.",
+
+      "ROTAGI works hard to deliver high quality Programs but cannot guarantee outcomes that depend on individual effort or external circumstances.",
 
     ],
 
@@ -124,7 +152,7 @@ export const termsData: TermsSection[] = [
 
     content: [
 
-      "Donations to ROTAGI support our free Programs, community events, and organisational operations. All payments are processed securely by Paystack. ROTAGI does not store your payment card details.",
+      "Donations to ROTAGI support our free Programs, community events, and organisational operations. All payments are processed securely by our payment providers, Paystack and Flutterwave. ROTAGI does not store your payment card details.",
 
       "By making a donation, you confirm that:",
 
@@ -134,7 +162,7 @@ export const termsData: TermsSection[] = [
 
       "The information you provide is accurate and complete.",
 
-      "Payments are processed through a secure third party payment provider (Paystack).",
+      "Payments are processed through a secure third party payment provider (Paystack or Flutterwave).",
 
       "Donations are voluntary and generally non refundable unless otherwise required by law.",
 
@@ -254,7 +282,7 @@ export const termsData: TermsSection[] = [
 
       "ROTAGI is committed to the safety and wellbeing of all participants, particularly African girls and young women under 18. ROTAGI operates in accordance with its Safeguarding and Child Protection Policy at all times.",
 
-      "If you have any concerns about the safety of a child connected to ROTAGI, please contact us immediately.",
+      "If you have any concerns about the safety of a child connected to ROTAGI, please contact us immediately at privacy@rotagif.com.",
 
     ],
 
