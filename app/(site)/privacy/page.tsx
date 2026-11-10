@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
               We do not collect sensitive financial information such as full card numbers or bank details.
             </p>
             <p className="text-gray-700">
-              Donations are processed entirely by our secure payment providers (PayStack).
+              Donations are processed entirely by our secure payment providers (Paystack and Flutterwave).
             </p>
           </div>
 
@@ -160,7 +160,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc ml-6 space-y-2 text-gray-700 mb-6">
               <li>Secure HTTPS connections across our website and LMS platform</li>
               <li>Access to personal data restricted to authorised ROTAGI staff only</li>
-              <li>Payments handled entirely by PayStack. ROTAGI never stores card details</li>
+              <li>Payments handled entirely by Paystack and Flutterwave. ROTAGI never stores card details</li>
               <li>Regular review of our data handling practices and systems</li>
             </ul>
             <p className="text-gray-700">
@@ -208,7 +208,7 @@ export default function PrivacyPolicy() {
                 </a>
               </p>
               <p>
-                <strong>Phone (WhatsApp):</strong> +234 803 238 8560
+                <strong>Phone (WhatsApp):</strong> +234 803 236 8560
               </p>
             </div>
           </div>
