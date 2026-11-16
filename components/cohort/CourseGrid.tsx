@@ -18,7 +18,7 @@ const COURSES = [
     icon: DollarSign,
     color: "bg-emerald-50 text-emerald-600",
     image: "/cohort-images/price-for-profit.jpg",
-    available: true,
+    available: false,
     applyUrl: "https://forms.gle/H1ykVRWtZ5ske7TS9",
   },
   {
