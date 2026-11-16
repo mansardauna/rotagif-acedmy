@@ -18,8 +18,8 @@ const COURSES = [
     icon: DollarSign,
     color: "bg-emerald-50 text-emerald-600",
     image: "/cohort-images/price-for-profit.jpg",
-    available: false,
-    applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdvSvhBliU5R1z2DwG8MpNwbTJH05cb2sFRN5OawAKEjqVa2Q/viewform?usp=preview",
+    available: true,
+    applyUrl: "https://forms.gle/H1ykVRWtZ5ske7TS9",
   },
   {
     id: "artificial-intelligence",
