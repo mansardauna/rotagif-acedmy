@@ -47,7 +47,7 @@ export default function Landing() {
           <div>
             <p className="kicker">New here?</p>
             <h2 id="how" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">See how the academy works.</h2>
-            <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed">In about a minute: how to join a course, watch your lessons, take the quiz and earn a certificate with your name on it.</p>
+            <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed">In two minutes, step by step: how to sign up, join a course, watch your lessons, take the quiz and earn a certificate with your name on it.</p>
             <Link href="/register" className="btn mt-6 !min-h-11 !rounded-full !px-7">Get your learner pass →</Link>
           </div>
           <WelcomePlayer video={welcome} className="shadow-[0_24px_60px_-20px_rgb(214_45_136/0.45)]" />

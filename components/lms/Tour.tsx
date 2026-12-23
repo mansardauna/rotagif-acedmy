@@ -1,12 +1,12 @@
 "use client";
-import { WelcomePlayer, type Welcome } from "./WelcomeVideo";
+import { WelcomePlayer, type WelcomeMedia } from "./WelcomeVideo";
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 // A first-visit spotlight tour. Each step points at an element marked data-tour="…"; a step whose element is not on
 // the page (a role without that area, a section not shown yet) is skipped. It runs once per person and role, can be
 // replayed from the account menu, and closes with Escape, "Skip tour" or a click outside.
 
-export type TourStep = { target?: string; title: string; body: string; video?: Welcome };
+export type TourStep = { target?: string; title: string; body: string; video?: WelcomeMedia };
 
 const PAD = 8;
 const seenKey = (who: string) => `rotagi-academy-tour:${who}`;

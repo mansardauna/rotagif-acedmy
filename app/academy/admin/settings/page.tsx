@@ -42,7 +42,7 @@ function WelcomeForm({ current, onSaved }: { current: Welcome | null; onSaved: (
     <section className="grid gap-5 rounded-xl border border-line p-5 sm:p-6">
       <div>
         <h2 className="text-xl">Welcome video</h2>
-        <p className="mt-1 text-[0.88rem]">A short video (60–90 seconds is best) on how the academy works: joining a course, watching, the quiz and getting a certificate. It shows on the academy landing page and as the first step of the tour for new learners.</p>
+        <p className="mt-1 text-[0.88rem]">A short video (60–90 seconds is best) on how the academy works: joining a course, watching, the quiz and getting a certificate. It shows on the academy landing page and as the first step of the tour for new learners. Until you set one here, the academy shows its own two-minute onboarding video.</p>
       </div>
       <Notice>Like lesson videos, it must be recorded and approved in the <Link href="/manage/register" className="link">content register</Link> first, with captions or a transcript. If its register entry is retired, it stops showing.</Notice>
       {note && <Notice tone={note.tone}>{note.text}</Notice>}

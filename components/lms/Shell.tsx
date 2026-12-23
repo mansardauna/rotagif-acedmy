@@ -5,7 +5,7 @@ import { to, usePathname } from "@/lib/lms/nav";
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/lms/api";
 import Tour, { tourSeen, type TourStep } from "./Tour";
-import { useWelcomeVideo, type Welcome } from "./WelcomeVideo";
+import { useWelcomeVideo, type WelcomeMedia } from "./WelcomeVideo";
 import Icon, { type IconName } from "./Icon";
 import SiteHeader from "@/components/globalComp/Header";
 import SiteFooter from "@/components/globalComp/Footer";
@@ -209,7 +209,7 @@ const AREA_STEPS: Record<string, Omit<TourStep, "target">> = {
   protect: { title: "Child protection", body: "Every concern raised on the platform comes here first. Assess, assign and record what you did." },
 };
 
-function tourSteps(name: string, areas: string[], welcome: Welcome | null): TourStep[] {
+function tourSteps(name: string, areas: string[], welcome: WelcomeMedia | null): TourStep[] {
   return [
     welcome
       ? { title: `Welcome to ROTAGI Academy, ${name}!`, body: "Watch this short video on how the academy works, then we will show you around.", video: welcome }
