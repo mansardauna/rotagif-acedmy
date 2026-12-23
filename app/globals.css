@@ -1,5 +1,6 @@
 
 @import "tailwindcss";
+@import "./academy/lms.css";
 
 :root {}
 

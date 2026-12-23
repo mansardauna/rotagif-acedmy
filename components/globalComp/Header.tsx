@@ -66,6 +66,7 @@ const navItems = [
   // (SHE Tech Skills in the dropdown replaces it).
   { label: "Program", groups: programmesGroups, hidden: true },
   { label: "Cohort", href: "/cohort" },
+  { label: "Academy", href: "/academy" },
   { label: "SHE EMPOWER", href: "/sheempower" },
   // { label: "Blog", href: "/blog" }, hidden from the nav for now, per org request
   { label: "Contact", href: "/contact" },
