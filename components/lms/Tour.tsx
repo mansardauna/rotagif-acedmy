@@ -73,7 +73,7 @@ export default function Tour({ who, steps, open, onClose }: { who: string; steps
   } else { card.left = "50%"; card.top = "50%"; card.transform = "translate(-50%, -50%)"; }
 
   return (
-    <div className="fixed inset-0 z-[2147483000]" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">
+    <div className="fixed inset-0 z-[2147483000] print:hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">
       {/* The dim layer, with a hole cut around the element in focus. */}
       <div className="absolute inset-0" onClick={finish} aria-hidden="true">
         {box ? (

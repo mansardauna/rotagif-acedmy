@@ -100,3 +100,11 @@
 /* With separate borders, row lines go on the cells. */
 .lms table:has(> thead) tbody :is(td, th) { border-bottom: 1px solid var(--color-line); }
 .lms table:has(> thead) tbody tr:last-child :is(td, th) { border-bottom: 0; }
+
+/* Certificates print alone, edge to edge on one landscape A4 page, with their colours. */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body:has(.cert) .asw-menu-btn, body:has(.cert) [class*="grecaptcha"] { display: none !important; }
+  .lms .cert { width: 297mm; height: 210mm; aspect-ratio: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
+  .lms .cert * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
