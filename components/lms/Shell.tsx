@@ -11,9 +11,12 @@ import SiteHeader from "@/components/globalComp/Header";
 import SiteFooter from "@/components/globalComp/Footer";
 import { silentSiteSignIn, skipSiteSignIn } from "@/lib/lms/site";
 
-type User = { id: string; firstName: string; lastName: string; mfaRequired: boolean; roles: string[] };
+export type User = { id: string; firstName: string; lastName: string; email?: string; username?: string; mfaRequired: boolean; mfaEnabled?: boolean; roles: string[]; linkedSite?: boolean };
 
 // The side menu is for signed-in people. Visitors, and the account screens, get the public website.
+// Settings has a "take the tour again" button; it asks the shell to start the tour.
+export const TOUR_EVENT = "rotagi-academy-tour";
+
 const PUBLIC_ONLY = ["/login", "/register", "/join", "/forgot", "/reset", "/consent", "/verify", "/terms", "/privacy"];
 // Only roles that can be given and do something. There is no separate Assessor: the course instructor marks work.
 export const ROLE_NAMES: Record<string, string> = { admin: "Administrator", publisher: "Course Approver", author: "Instructor", safeguarding: "Child Protection Officer", viewer: "Report Viewer", learner: "Learner" };
@@ -53,6 +56,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       setUser((prev) => (prev === undefined || (e instanceof ApiError && e.status === 401) ? null : prev));
     });
   }, [path]);
+  useEffect(() => {
+    const replay = () => setTouring(true);
+    window.addEventListener(TOUR_EVENT, replay);
+    return () => window.removeEventListener(TOUR_EVENT, replay);
+  }, []);
   useEffect(() => {
     const close = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpenAt(null); setMenu(false); } };
     window.addEventListener("keydown", close);
@@ -100,7 +108,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     ...(has("safeguarding") ? [{ key: "protect", label: "Concerns", title: "Child protection", icon: "inbox" as const, items: [it("/child-protection", "Concerns", ["/child-protection/"])] }] : []),
   ];
   const support: Section[] = [
-    ...(!user.mfaRequired && user.roles.some((r) => r !== "learner") ? [{ key: "security", label: "Security", title: "Sign-in security", icon: "shield" as const, items: [it("/security", "Sign-in security")] }] : []),
+    // Everyone's own settings. Staff also find their two-step sign-in here.
+    { key: "settings", label: "Settings", title: "Settings", icon: "gear", items: [
+      it("/settings", "Your settings"), it("/notifications", "Email settings"),
+      ...(!user.mfaRequired && user.roles.some((r) => r !== "learner") ? [it("/security", "Sign-in security")] : []),
+    ] },
     { key: "concern", label: "Report", title: "Report a concern", icon: "flag", items: [it("/concern", "Report a concern")] },
   ];
   const matches = (i: NavItem) => path === i.href || i.also.some((p) => path.startsWith(p));
@@ -149,8 +161,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   <button type="button" className="mt-3 flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-plum hover:bg-blush" onClick={() => { setMenu(false); setTouring(true); }}>
                     <Icon name="play" size={16} />Take the tour again
                   </button>
-                  <Link href="/notifications" onClick={() => setMenu(false)} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-plum hover:bg-blush">
-                    <Icon name="mail" size={16} />Email settings
+                  <Link href="/settings" onClick={() => setMenu(false)} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-plum hover:bg-blush">
+                    <Icon name="gear" size={16} />Settings
                   </Link>
                   <button className="mt-1 flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border border-line bg-white text-sm font-semibold text-plum hover:border-brand/40 hover:bg-blush" onClick={() => { skipSiteSignIn(); api("/auth/logout", "POST", {}).then(() => location.assign(to("/login"))); }}>
                     <Icon name="exit" size={18} />Sign out
@@ -206,6 +218,7 @@ function tourSteps(name: string, areas: string[], welcome: Welcome | null): Tour
     { target: "progress", title: "Your progress at a glance", body: "These charts show how much of each course you have done. They fill up as you finish lessons." },
     { target: "badges", title: "Streaks and badges", body: "Learn at least once a week to grow your streak, and earn a badge for each pathway stage you finish." },
     { target: "rail-concern", title: "Worried about something?", body: "Report a concern at any time. Only child protection officers can read it." },
+    { target: "rail-settings", title: "Your settings", body: "Change your name, password, emails and data saver here. You can also take this tour again from Settings." },
     { target: "account", title: "Your account", body: "Sign out here, or take this tour again whenever you like." },
   ];
 }

@@ -24,7 +24,7 @@ export async function silentSiteSignIn<U>(): Promise<U | null> {
   }
 }
 
-export type SiteProfile = { needsProfile: true; firstName: string; lastName: string; email: string; ageBracket: string | null };
+export type SiteProfile = { needsProfile: true; firstName: string; lastName: string; email: string; ageBracket: string | null; birthDateKnown?: boolean };
 
 // The button on the sign-in page. A first visit comes back with what the academy still needs to know.
 export async function siteSignIn<U>(extra: Record<string, unknown> = {}): Promise<SignedIn<U> | SiteProfile> {

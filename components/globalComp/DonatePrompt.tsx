@@ -9,7 +9,7 @@ import Button from "@/components/ui/Button";
 
 const SESSION_KEY = "donate-prompt-seen";
 // Internal tools and the donate flow itself shouldn't get a "please donate" nudge.
-const EXCLUDED_PREFIXES = ["/admin", "/cohort/portal", "/donate", "/academy"];
+const EXCLUDED_PREFIXES = ["/admin", "/cohort/portal", "/donate", "/academy", "/login", "/signup"];
 
 const DonatePrompt = () => {
   const pathname = usePathname();

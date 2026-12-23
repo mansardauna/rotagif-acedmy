@@ -65,19 +65,36 @@ content register first, and it disappears if that entry is retired.
 
 ## Sign-in: one account for rotagif.com and the academy
 
-Someone signed in on rotagif.com (its token is in `localStorage.accessToken`) does not need a second account:
+rotagif.com's own **`/login`** and **`/signup`** are the academy's sign-in and sign-up pages, in the academy's design
+(`app/(academy-auth)`, `components/lms/auth`). `/academy/login` and `/academy/register` redirect to them. Main-site
+staff still use `/admin/login`.
 
-- `/academy/login` and `/academy/register` show **Continue with your rotagif.com account**. Without a rotagif.com sign-in
-  it goes to `/login?next=/academy/login?site=1`, and `LoginForm` comes straight back afterwards.
-- The academy server asks the main API's `GET /auth/me` (in `ROTAGIF-Backend-codebase`, branch
-  `feature/academy-shared-sign-in`) who the token belongs to. The academy never reads or stores the token itself.
-- A first visit goes to `/academy/join` for a date of birth and the terms; under 18 asks for a parent or guardian, the
-  same consent as registering directly. Name and verified email come from rotagif.com.
+- **`/login`** tries the academy account first, then a rotagif.com account with the same email and password (the main
+  API's `POST /auth/login`, which no longer needs a programme for learners). A rotagif.com learner is then signed in to
+  the academy through the main API's `GET /auth/me` (main backend branch `feature/academy-shared-sign-in`); main-site
+  staff go to `/admin/dashboard`. The academy never stores the rotagif.com token itself.
+- **`/signup`** creates an academy learner account and asks for a pathway.
+- If this browser is already signed in on rotagif.com, both pages show **Continue with your rotagif.com account**. A
+  first visit goes to `/academy/join`, which only asks for a date of birth when rotagif.com does not have one.
 - After that, opening any academy page signs them in quietly. Signing out of the academy stops this for the rest of the
-  browser session.
-- Staff accounts never sign in this way; they keep their academy password and two-step code.
+  browser session. Academy staff never sign in through rotagif.com; they keep their password and two-step code.
 
-Academy-only accounts (including children with a username) still sign in with the form as before.
+## Age rules, everywhere
+
+The same rules apply on every way in, and the servers always check them (the forms only say so sooner):
+
+- At least 10 years old: sign-up, rotagif.com sign-in and `/academy/join` refuse anyone younger.
+- Under 18: a parent or guardian must consent before the account opens.
+- Pathways: She Ignite 10–12, She Blossom 13–15, She Blaze 16–18, She Ascend 19–40. Sign-up refuses a pathway that does
+  not match the date of birth (`lib/lms/age.ts` here, `server/src/lib/age.js` in the LMS).
+- Courses: joining a course outside its age range is refused, with its ages in the message.
+- The main backend's own `POST /auth/register` and programme enrolment already refuse the wrong age group.
+
+## Settings
+
+Every role has **Settings** in the rail (and in the account menu): name, password (changing it signs out other
+devices), emails, data saver, the tour, and two-step sign-in for staff. Administrators also keep **Admin → Academy
+settings** for the welcome video.
 
 ## Light data, badges, QR and emails
 

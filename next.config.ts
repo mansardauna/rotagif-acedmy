@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       { source: "/our-programs/she-tech-skills", destination: "/cohort", permanent: false },
       { source: "/our-programs/datacamp-scholarship", destination: "/programs", permanent: false },
       { source: "/our-programs/rotagi-lms", destination: "/academy", permanent: false },
+      // The academy's sign-in and sign-up pages are rotagif.com's own /login and /signup.
+      { source: "/academy/login", destination: "/login", permanent: false },
+      { source: "/academy/register", destination: "/signup", permanent: false },
       // The academy was briefly at /learn.
       { source: "/learn", destination: "/academy", permanent: false },
       { source: "/learn/:path*", destination: "/academy/:path*", permanent: false },
