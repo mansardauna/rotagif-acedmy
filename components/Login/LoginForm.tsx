@@ -119,6 +119,13 @@ export default function LoginForm() {
         // Store the program slug to help global navigation find the dashboard later
         localStorage.setItem("lastProgramSlug", selectedProgram.slug);
 
+        // Came from ROTAGI Academy's "Sign in with your rotagif.com account": go straight back there.
+        const next = searchParams.get("next");
+        if (next && /^\/academy(\/|\?|$)/.test(next)) {
+          window.location.assign(next);
+          return;
+        }
+
         setIsSuccessModalOpen(true);
       } else {
         setErrorMessage(

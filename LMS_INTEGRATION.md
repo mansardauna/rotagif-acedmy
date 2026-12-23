@@ -43,6 +43,8 @@ The LMS server (see its README):
 |---|---|---|
 | `WEB_ORIGIN` | `https://www.rotagif.com` | This site's origin. The LMS refuses changes from any other origin |
 | `WEB_BASE_PATH` | `/academy` | Puts `/academy` into links in emails (password reset, guardian consent, certificate checks) |
+| `SITE_API_URL` | `https://<main API host>` | The main rotagif.com API. Turns on one shared sign-in (below). Empty turns it off |
+| `REMINDERS` | `on` (default) or `off` | The weekly "your next lesson is waiting" email |
 
 ## Run it locally
 
@@ -61,7 +63,29 @@ replayable from the account menu. An administrator can set a short welcome video
 it shows on the academy landing page and as the tour's first step. Like lesson videos, it must be approved in the
 content register first, and it disappears if that entry is retired.
 
-## Sign-in
+## Sign-in: one account for rotagif.com and the academy
 
-For now LMS accounts are separate from main-site accounts: people sign in at `/academy/login`. One shared sign-in
-(the LMS accepting the main backend's login) is the natural next step.
+Someone signed in on rotagif.com (its token is in `localStorage.accessToken`) does not need a second account:
+
+- `/academy/login` and `/academy/register` show **Continue with your rotagif.com account**. Without a rotagif.com sign-in
+  it goes to `/login?next=/academy/login?site=1`, and `LoginForm` comes straight back afterwards.
+- The academy server asks the main API's `GET /auth/me` (in `ROTAGIF-Backend-codebase`, branch
+  `feature/academy-shared-sign-in`) who the token belongs to. The academy never reads or stores the token itself.
+- A first visit goes to `/academy/join` for a date of birth and the terms; under 18 asks for a parent or guardian, the
+  same consent as registering directly. Name and verified email come from rotagif.com.
+- After that, opening any academy page signs them in quietly. Signing out of the academy stops this for the rest of the
+  browser session.
+- Staff accounts never sign in this way; they keep their academy password and two-step code.
+
+Academy-only accounts (including children with a username) still sign in with the form as before.
+
+## Light data, badges, QR and emails
+
+- **Data saver** (on each lesson; on by default when the phone asks to save data or is on 2G): videos wait for a tap,
+  the transcript opens by itself, and **Download lesson text** saves the lesson as a `.txt`. Audio files an instructor
+  lists as resources (`.mp3`, `.m4a`, …) play in the page. YouTube's embedded player cannot be forced to play sound
+  only or a lower quality, so these are the light options.
+- **Streak and badges** on the learner dashboard: a weekly streak and ten badges, one for each pathway stage.
+- **QR code** on each certificate, opening its public check page (drawn in the page, so it prints sharp).
+- **Emails** for reviewed work, extra quiz attempts, certificates and weekly reminders. Learners choose at
+  `/academy/notifications` (account menu → Email settings).

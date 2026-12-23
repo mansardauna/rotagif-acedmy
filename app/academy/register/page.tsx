@@ -4,6 +4,7 @@ import Link from "@/components/lms/Link";
 import { useState } from "react";
 import { api } from "@/lib/lms/api";
 import { Field, Notice, Split } from "@/components/lms/ui";
+import SiteSignIn from "@/components/lms/SiteSignIn";
 
 const isChild = (date: string) => {
   if (!date) return false;
@@ -45,6 +46,7 @@ export default function Register() {
     <form onSubmit={submit} className="grid max-w-md gap-5">
       <h1 className="text-3xl font-semibold">Create a learner account</h1>
       {error && <Notice tone="error">{error}</Notice>}
+      <SiteSignIn />
       <Field label="First name" name="firstName" required />
       <Field label="Last name" name="lastName" required />
       <Field label="Date of birth" name="birthDate" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} required />

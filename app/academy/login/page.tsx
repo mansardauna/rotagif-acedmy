@@ -4,6 +4,7 @@ import Link from "@/components/lms/Link";
 import { useState } from "react";
 import { api, ApiError } from "@/lib/lms/api";
 import { Field, Notice, Split } from "@/components/lms/ui";
+import SiteSignIn from "@/components/lms/SiteSignIn";
 
 export default function Login() {
   const [error, setError] = useState("");
@@ -32,6 +33,7 @@ export default function Login() {
     <form onSubmit={submit} className="grid max-w-sm gap-5">
       <h1 className="text-3xl font-semibold">Sign in</h1>
       {error && <Notice tone="error">{error}</Notice>}
+      <SiteSignIn />
       <Field label="Email or username" name="login" autoComplete="username" required />
       <Field label="Password" name="password" type="password" autoComplete="current-password" required />
       {needCode && <Field label="Authenticator code" name="code" inputMode="numeric" autoComplete="one-time-code" required />}

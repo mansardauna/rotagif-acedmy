@@ -7,6 +7,7 @@ import { Playfair_Display } from "next/font/google";
 import { useApi } from "@/lib/lms/api";
 import { Loading } from "@/components/lms/ui";
 import Icon from "@/components/lms/Icon";
+import QrCode from "@/components/lms/QrCode";
 
 // A classic serif for the learner's name: it reads as an award, and stays clear for every kind of name.
 const serif = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], display: "swap" });
@@ -78,6 +79,14 @@ function CertificateSheet({ cert, code }: { cert: Cert; code: string }) {
       {(["left-[2.2cqw] top-[2.2cqw]", "right-[2.2cqw] top-[2.2cqw] rotate-90", "bottom-[2.2cqw] right-[2.2cqw] rotate-180", "bottom-[2.2cqw] left-[2.2cqw] -rotate-90"] as const).map((at) => (
         <Corner key={at} className={`absolute size-[7cqw] ${at}`} />
       ))}
+
+      {/* Scanning it opens the public check page for this certificate */}
+      <div className="absolute right-[9.6cqw] top-[6cqw] grid justify-items-center gap-[0.5cqw]">
+        <span className="rounded-[0.5cqw] bg-white p-[0.6cqw] shadow-[0_0_0_0.1cqw_rgb(214_45_136/0.3)]">
+          <QrCode value={cert.verifyUrl} label="QR code that opens the page to check this certificate" className="size-[7.4cqw]" />
+        </span>
+        <span className="text-[0.72cqw] font-semibold uppercase tracking-[0.18em] text-ink/70">Scan to check</span>
+      </div>
 
       <div className="relative flex h-full flex-col items-center px-[11cqw] pb-[6.5cqw] pt-[6.2cqw] text-center">
         <div className="flex items-center gap-[1.2cqw]">

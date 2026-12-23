@@ -12,6 +12,37 @@ import Assignment, { type Submission } from "@/components/lms/Assignment";
 import type { Task } from "@/lib/lms/studio";
 import PageHead from "@/components/lms/PageHead";
 import Outline, { type OutlineLesson } from "@/components/lms/Outline";
+import Icon from "@/components/lms/Icon";
+import { downloadLesson, useDataSaver } from "@/lib/lms/dataSaver";
+
+// Data saver: the video waits for a tap instead of loading by itself (a YouTube player alone is about 1 MB).
+// YouTube's embedded player cannot be forced to play sound only or a lower quality, so the light options are the
+// transcript, audio files the instructor adds, and the downloadable text.
+function LightVideo({ onLoad }: { onLoad: () => void }) {
+  return (
+    <div className="grid aspect-video w-full place-items-center rounded-xl border border-dashed border-brand/40 bg-blush p-6 text-center">
+      <div className="grid justify-items-center gap-3">
+        <Icon name="play" size={28} />
+        <p className="max-w-sm text-sm text-ink/85">Data saver is on, so this video has not loaded. Read the transcript below, or load the video when you are on Wi-Fi.</p>
+        <button className="btn-quiet" onClick={onLoad}>Load the video (uses data)</button>
+      </div>
+    </div>
+  );
+}
+
+function SaverBar({ on, setOn, onDownload }: { on: boolean; setOn: (v: boolean) => void; onDownload: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3" data-tour="data-saver">
+      <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-plum">
+        <input type="checkbox" role="switch" checked={on} onChange={(e) => setOn(e.target.checked)} className="peer sr-only" />
+        <span aria-hidden="true" className="relative h-6 w-11 rounded-full bg-line transition peer-checked:bg-brand peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
+        Data saver
+        <span className="font-normal text-ink/70">{on ? "Videos wait until you tap them" : "Videos load with the page"}</span>
+      </label>
+      <button className="btn-quiet !min-h-9 !px-3.5 !text-[0.82rem]" onClick={onDownload}>Download lesson text</button>
+    </div>
+  );
+}
 
 type Lesson = {
   courseSlug: string; courseTitle: string; nextLessonId: string | null;
@@ -35,6 +66,8 @@ export default function LessonPage() {
   const { data, error, reload } = useApi<Lesson>(`/learn/lessons/${id}`);
   const [userId, setUserId] = useState("");
   const [note, setNote] = useState("");
+  const [saver, setSaver] = useDataSaver();
+  const [videoWanted, setVideoWanted] = useState(false);
 
   useEffect(() => {
     api<{ user: { id: string } }>("/auth/me").then((r) => setUserId(r.user.id)).catch(() => {});
@@ -62,10 +95,12 @@ export default function LessonPage() {
       <PageHead title={content.title} crumbs={[{ href: "/dashboard", label: "Dashboard" }, { href: `/courses/${data.courseSlug}`, label: data.courseTitle }]} />
       <div className="page grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <article className="panel grid min-w-0 gap-6">
-          {content.youtubeId && userId && (
+          <SaverBar on={saver} setOn={setSaver} onDownload={() => downloadLesson({ ...content, course: data.courseTitle })} />
+          {content.youtubeId && userId && saver && !videoWanted && <LightVideo onLoad={() => setVideoWanted(true)} />}
+          {content.youtubeId && userId && (!saver || videoWanted) && (
             <Video youtubeId={content.youtubeId} start={progress.positionSeconds} onPosition={(s) => saveProgress(userId, id, { positionSeconds: s }).catch(() => {})} />
           )}
-          <LessonMaterial content={content} />
+          <LessonMaterial content={content} transcriptOpen={saver} />
           {note && <Notice>{note}</Notice>}
           {progress.contentViewed ? <Notice>You have finished the lesson material.</Notice> : <button className="btn justify-self-start" onClick={finished} disabled={!userId}>I have finished this lesson</button>}
           {content.quiz && <Quiz lessonId={id} quiz={content.quiz} passed={progress.quizPassed} attemptsUsed={progress.attemptsUsed} onDone={reload} />}

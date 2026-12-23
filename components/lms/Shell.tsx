@@ -9,16 +9,17 @@ import { useWelcomeVideo, type Welcome } from "./WelcomeVideo";
 import Icon, { type IconName } from "./Icon";
 import SiteHeader from "@/components/globalComp/Header";
 import SiteFooter from "@/components/globalComp/Footer";
+import { silentSiteSignIn, skipSiteSignIn } from "@/lib/lms/site";
 
 type User = { id: string; firstName: string; lastName: string; mfaRequired: boolean; roles: string[] };
 
 // The side menu is for signed-in people. Visitors, and the account screens, get the public website.
-const PUBLIC_ONLY = ["/login", "/register", "/forgot", "/reset", "/consent", "/verify", "/terms", "/privacy"];
+const PUBLIC_ONLY = ["/login", "/register", "/join", "/forgot", "/reset", "/consent", "/verify", "/terms", "/privacy"];
 // Only roles that can be given and do something. There is no separate Assessor: the course instructor marks work.
 export const ROLE_NAMES: Record<string, string> = { admin: "Administrator", publisher: "Course Approver", author: "Instructor", safeguarding: "Child Protection Officer", viewer: "Report Viewer", learner: "Learner" };
 
 // Sign-in pages with the pink side panel, which carries its own logo.
-const SPLIT = ["/login", "/register"];
+const SPLIT = ["/login", "/register", "/join"];
 
 type NavItem = { href: string; label: string; also: string[] };
 type Section = { key: string; label: string; title: string; icon: IconName; items: NavItem[] };
@@ -45,7 +46,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const open = openAt === path;
 
   useEffect(() => {
-    api<{ user: User }>("/auth/me").then((r) => setUser(r.user)).catch((e) => setUser((prev) => (prev === undefined || (e instanceof ApiError && e.status === 401) ? null : prev)));
+    api<{ user: User }>("/auth/me").then((r) => setUser(r.user)).catch(async (e) => {
+      // Signed in on rotagif.com but not here yet: use that sign-in, if this person already has an academy account.
+      const shared = e instanceof ApiError && e.status === 401 && !PUBLIC_ONLY.includes(path) ? await silentSiteSignIn<User>() : null;
+      if (shared) return setUser(shared);
+      setUser((prev) => (prev === undefined || (e instanceof ApiError && e.status === 401) ? null : prev));
+    });
   }, [path]);
   useEffect(() => {
     const close = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpenAt(null); setMenu(false); } };
@@ -143,7 +149,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   <button type="button" className="mt-3 flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-plum hover:bg-blush" onClick={() => { setMenu(false); setTouring(true); }}>
                     <Icon name="play" size={16} />Take the tour again
                   </button>
-                  <button className="mt-1 flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border border-line bg-white text-sm font-semibold text-plum hover:border-brand/40 hover:bg-blush" onClick={() => api("/auth/logout", "POST", {}).then(() => location.assign(to("/login")))}>
+                  <Link href="/notifications" onClick={() => setMenu(false)} className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-sm font-medium text-plum hover:bg-blush">
+                    <Icon name="mail" size={16} />Email settings
+                  </Link>
+                  <button className="mt-1 flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border border-line bg-white text-sm font-semibold text-plum hover:border-brand/40 hover:bg-blush" onClick={() => { skipSiteSignIn(); api("/auth/logout", "POST", {}).then(() => location.assign(to("/login"))); }}>
                     <Icon name="exit" size={18} />Sign out
                   </button>
                 </div>
@@ -195,6 +204,7 @@ function tourSteps(name: string, areas: string[], welcome: Welcome | null): Tour
       : { title: `Welcome to ROTAGI Academy, ${name}!`, body: "Here is a quick look around so you always know where things are. It takes under a minute." },
     ...areas.filter((a) => AREA_STEPS[a]).map((a) => ({ target: `rail-${a}`, ...AREA_STEPS[a] })),
     { target: "progress", title: "Your progress at a glance", body: "These charts show how much of each course you have done. They fill up as you finish lessons." },
+    { target: "badges", title: "Streaks and badges", body: "Learn at least once a week to grow your streak, and earn a badge for each pathway stage you finish." },
     { target: "rail-concern", title: "Worried about something?", body: "Report a concern at any time. Only child protection officers can read it." },
     { target: "account", title: "Your account", body: "Sign out here, or take this tour again whenever you like." },
   ];

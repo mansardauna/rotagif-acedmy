@@ -9,6 +9,7 @@ import Progress, { ProgressRing } from "@/components/lms/Progress";
 import Icon from "@/components/lms/Icon";
 import CourseCard from "@/components/lms/CourseCard";
 import { BarChart, Donut } from "@/components/lms/Charts";
+import Achievements from "@/components/lms/Achievements";
 import RoleHome, { type Overview } from "@/components/lms/RoleHome";
 import { ROLE_NAMES, useViewer } from "@/components/lms/Shell";
 
@@ -106,6 +107,8 @@ function LearnerDashboard() {
           </div>
         </section>
       )}
+
+      <Achievements />
 
       {current && (
         <section aria-labelledby="resume">
