@@ -2,8 +2,14 @@
 
 ROTAGIF is a dedicated platform designed to equip African girls and women with AI literacy, digital skills, and leadership confidence. This web application serves as the primary hub for program discovery, community events, and an integrated Learning Management System (LMS) for registered students.
 
+## 🧪 For testers
+
+The site includes **ROTAGI Academy** (`/academy`) and the **cohort portal** (`/cohort`), each with role-based
+dashboards. On a test deployment the sign-in pages show **demo accounts for every role**, with one-click sign-in.
+See **[TESTING.md](./TESTING.md)** for the accounts, what each role can see, and how to turn the demo accounts on.
+
 ## 🚀 Technical Stack
-ll
+
 - **Framework**: [Next.js 16+](https://nextjs.org/) (App Router)
 - **Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
@@ -51,10 +57,8 @@ npm install
 ```
 
 ### Environment Setup
-Create a `.env.local` file in the root directory:
-```env
-NEXT_PUBLIC_API_URL=https://your-api-endpoint.com
-```
+Copy `.env.example` to `.env.local` and fill it in. It lists every setting, including the academy and cohort APIs and
+the demo accounts for testers.
 
 ### Development
 ```bash

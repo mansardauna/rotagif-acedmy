@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { COHORT_DEMO_PASSWORD, SITE_DEMO_ADMIN } from "@/lib/demo";
 import { useAdmin } from "@/context/AdminContext";
 import { programs } from "@/data/programs";
 import { Field, Loading, Notice } from "./ui";
@@ -41,12 +42,11 @@ export default function LegacyGate({ children }: { children: React.ReactNode }) 
       <Field label="Email" name="email" type="email" autoComplete="username" required />
       <Field label="Password" name="password" type="password" autoComplete="current-password" required />
       <button className="btn justify-self-start" disabled={busy}>Sign in</button>
-      {DEV_PASSWORD && (
-        <button type="button" className="pill justify-self-start" disabled={busy} onClick={() => submit({ email: "testadmin@example.test", password: DEV_PASSWORD })}>Local test: website admin</button>
+      {COHORT_DEMO_PASSWORD && (
+        <button type="button" className="pill justify-self-start" disabled={busy} onClick={() => submit({ email: SITE_DEMO_ADMIN, password: COHORT_DEMO_PASSWORD })}>Demo: sign in as website admin</button>
       )}
     </form>
   );
 }
 
 // Local development only, as on the cohort sign-in page: the made-up admin created by the local main API launcher.
-const DEV_PASSWORD = process.env.NODE_ENV === "development" ? process.env.NEXT_PUBLIC_COHORT_DEV_PASSWORD ?? "" : "";

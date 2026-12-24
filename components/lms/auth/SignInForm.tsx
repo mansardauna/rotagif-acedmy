@@ -1,5 +1,7 @@
 "use client";
 import NextLink from "next/link";
+import DemoAccounts from "@/components/ui/DemoAccounts";
+import { LMS_DEMO_PASSWORD } from "@/lib/demo";
 import { useState } from "react";
 import { to } from "@/lib/lms/nav";
 import Link from "@/components/lms/Link";
@@ -96,31 +98,14 @@ export default function SignInForm() {
           <Link href="/terms" className="hover:text-brand-dark">Terms</Link>
           <Link href="/privacy" className="hover:text-brand-dark">Privacy</Link>
         </p>
-        {DEV_PASSWORD && <TestAccounts busy={busy} onPick={(login) => signIn({ login, password: DEV_PASSWORD })} />}
+        {LMS_DEMO_PASSWORD && <DemoAccounts accounts={TEST_ACCOUNTS} password={LMS_DEMO_PASSWORD} busy={busy} onPick={(login) => signIn({ login, password: LMS_DEMO_PASSWORD })} />}
       </form>
     </Split>
   );
 }
 
-// Local development only: one-click sign-in as each seeded test account (server/src/seed.js in the LMS repo).
-// Shows only under `next dev` and only when NEXT_PUBLIC_LMS_DEV_PASSWORD is set in the untracked .env.local,
-// so it never appears on the live site.
-const DEV_PASSWORD = process.env.NODE_ENV === "development" ? process.env.NEXT_PUBLIC_LMS_DEV_PASSWORD ?? "" : "";
+// Demo accounts for testers: the seeded test accounts, shown when lib/demo.ts turns demo sign-in on.
 const TEST_ACCOUNTS = [
   ["testlearner", "Learner"], ["testinstructor", "Instructor"], ["testapprover", "Course Approver"],
   ["testadmin", "Administrator"], ["testsafeguard", "Child Protection"], ["testviewer", "Report Viewer"],
 ] as const;
-
-function TestAccounts({ busy, onPick }: { busy: boolean; onPick: (login: string) => void }) {
-  return (
-    <fieldset className="grid gap-3 rounded-xl border border-dashed border-brand/40 bg-blush p-4">
-      <legend className="px-1 text-xs font-semibold uppercase tracking-[0.12em] text-brand-dark">Local test accounts</legend>
-      <p className="text-xs text-ink/80">Development only. Sign in as any role in one click.</p>
-      <div className="flex flex-wrap gap-2">
-        {TEST_ACCOUNTS.map(([login, role]) => (
-          <button key={login} type="button" disabled={busy} onClick={() => onPick(login)} className="pill">{role}</button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
