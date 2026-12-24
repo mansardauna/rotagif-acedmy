@@ -1,7 +1,7 @@
 "use client";
 import NextLink from "next/link";
 import DemoAccounts from "@/components/ui/DemoAccounts";
-import { LMS_DEMO_PASSWORD } from "@/lib/demo";
+import { LMS_DEMO_PASSWORD } from "@/lib/demoLogins";
 import { useState } from "react";
 import { to } from "@/lib/lms/nav";
 import Link from "@/components/lms/Link";
@@ -104,7 +104,7 @@ export default function SignInForm() {
   );
 }
 
-// Demo accounts for testers: the seeded test accounts, shown when lib/demo.ts turns demo sign-in on.
+// Demo accounts for testers: the seeded test accounts, shown when lib/demoLogins.ts turns demo sign-in on.
 const TEST_ACCOUNTS = [
   ["testlearner", "Learner"], ["testinstructor", "Instructor"], ["testapprover", "Course Approver"],
   ["testadmin", "Administrator"], ["testsafeguard", "Child Protection"], ["testviewer", "Report Viewer"],

@@ -1,7 +1,7 @@
 "use client";
 import { go } from "@/lib/cohort/nav";
 import DemoAccounts from "@/components/ui/DemoAccounts";
-import { COHORT_DEMO_PASSWORD } from "@/lib/demo";
+import { COHORT_DEMO_PASSWORD } from "@/lib/demoLogins";
 import Link from "@/components/cohort/Link";
 import { useState } from "react";
 import { api, ApiError } from "@/lib/cohort/api";
@@ -45,7 +45,7 @@ export default function Login() {
   );
 }
 
-// Demo accounts for testers: the seeded test accounts, shown when lib/demo.ts turns demo sign-in on.
+// Demo accounts for testers: the seeded test accounts, shown when lib/demoLogins.ts turns demo sign-in on.
 const TEST_ACCOUNTS = [
   ["testlearner", "Participant"], ["testadmin", "Administrator"], ["testmanager", "Programme Manager"],
   ["testfacilitator", "Facilitator"], ["testeditor", "Content Editor"], ["testviewer", "Report Viewer"],

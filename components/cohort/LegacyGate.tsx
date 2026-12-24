@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { COHORT_DEMO_PASSWORD, SITE_DEMO_ADMIN } from "@/lib/demo";
+import { COHORT_DEMO_PASSWORD, SITE_DEMO_ADMIN } from "@/lib/demoLogins";
 import { useAdmin } from "@/context/AdminContext";
 import { programs } from "@/data/programs";
 import { Field, Loading, Notice } from "./ui";

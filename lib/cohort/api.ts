@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { DEMO_DATA, demoRequest } from "@/lib/demo";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string, public body: Record<string, unknown> = {}) {
@@ -8,6 +9,12 @@ export class ApiError extends Error {
 }
 
 export async function api<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
+  if (DEMO_DATA) {
+    const res = await demoRequest("cohort", path, method, body);
+    const data = (res.body ?? {}) as Record<string, string>;
+    if (res.status >= 400) throw new ApiError(res.status, data.message || "Something went wrong", data);
+    return data as T;
+  }
   const res = await fetch(`/cohort-api${path}`, {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
