@@ -5,6 +5,7 @@ import { useApi } from "@/lib/cohort/api";
 import { day, money } from "@/lib/cohort/format";
 import { Loading } from "@/components/cohort/ui";
 import { useViewer } from "@/components/cohort/Shell";
+import CourseGrid from "@/components/cohort/CourseGrid";
 
 export type PublicCohort = {
   slug: string; programme: string; name: string; summary: string; startsOn: string; endsOn: string; timezone: string;
@@ -117,6 +118,10 @@ export default function Home() {
         )}
         {data && data.cohorts.length > 0 && open.length === 0 && <p className="mt-6 text-sm">No cohort is taking applications right now. Please check back soon.</p>}
       </section>
+
+      {/* Every ROTAGI course, with which ones are taking applications and where to apply. Kept up to date by the
+          content team in components/cohort/CourseGrid.tsx, alongside the cohorts the portal runs above. */}
+      <div className="cohort-catalogue mt-10"><CourseGrid /></div>
 
       <section className="wrap py-20" aria-labelledby="how">
         <p className="kicker">How it works</p>
