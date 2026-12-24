@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Search, ShieldCheck, ShieldOff, ChevronLeft, ChevronRight } from "lucide-react";
@@ -171,9 +172,7 @@ export default function UsersPage() {
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-10 text-center text-gray-400">
-                    Loading...
-                  </td>
+                  <td colSpan={7} className="p-0"><Preloader /></td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>

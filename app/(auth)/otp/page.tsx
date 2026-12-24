@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import ConfirmOtpCode from '@/components/otp/Otp';
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -16,7 +17,7 @@ const OtpContent = () => {
 
 const OtpPage = () => {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<Preloader variant="page" />}>
       <OtpContent />
     </Suspense>
   );

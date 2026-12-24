@@ -1,20 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import WelcomeSection from "@/components/dashboard/Welcome";
-import LearningSection from "@/components/dashboard/LearningSection";
-import { useDashboardAuth } from "@/hooks/useDashboard";
-import Searchbar from "@/components/dashboard/Searchbar";
-
-export default function DashboardPage() {
-  const { userInfo } = useDashboardAuth();
-  
-  return (
-    <div className="space-y-6 py-4">
-      <WelcomeSection fullName={userInfo?.fullName || ""} />
-       <div className="md:hidden">
-        <Searchbar />
-      </div>
-      <LearningSection />
-    </div>
-  );
+// Learning now happens in ROTAGI Learning (the LMS) under /academy. This page used to show placeholder cards.
+export default function Page() {
+  redirect("/academy/dashboard");
 }

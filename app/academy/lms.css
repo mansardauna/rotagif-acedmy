@@ -1,0 +1,110 @@
+/* ROTAGI Learning (the LMS) inside rotagif.com.
+   Every rule is scoped to .lms, set by the academy shell (components/lms/Shell.tsx) on its own content, so nothing here reaches the main site.
+   Fonts are the site's own Cal Sans and DM Sans (loaded in app/layout.tsx). */
+@theme {
+  --color-brand: #d62d88;
+  --color-brand-dark: #b0206f;
+  --color-pale: #fbe9f3;
+  --color-blush: #fdf4f9;
+  --color-ink: #4b4f58;
+  --color-plum: #171320;
+  --color-line: #e7e8ec;
+  --color-mist: #f7f7f9;
+}
+@theme inline {
+  --font-display: var(--font-cal-sans), var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.lms { color: var(--color-ink); background: #fff; font-family: var(--font-dm-sans), system-ui, sans-serif; font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+/* Cal Sans has one weight: never fake a bold. In the base layer so utilities still win. */
+@layer base {
+  /* Undo the main site's heading and paragraph sizes (and its capitalised headings): inside the LMS
+     they inherit, as in plain Tailwind, and each page sets sizes with utilities. */
+  .lms :is(h1, h2, h3, h4, h5) { font-size: inherit; line-height: inherit; text-transform: none; }
+  .lms :is(p, small) { font-size: inherit; line-height: inherit; font-weight: inherit; }
+  .lms :is(h1, h2, h3) { font-family: var(--font-cal-sans), var(--font-dm-sans), sans-serif; color: var(--color-plum); letter-spacing: -0.005em; text-wrap: balance; font-weight: 400; font-synthesis-weight: none; }
+}
+/* var(--font-cal-sans) is read here, not through a theme variable: the site sets it on <body>. */
+.lms .font-display { font-family: var(--font-cal-sans), var(--font-dm-sans), sans-serif; font-synthesis-weight: none; }
+.lms :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+.lms ::selection { background: var(--color-pale); color: var(--color-plum); }
+
+@layer components {
+  /* Same width as the main website header, so academy pages line up with it. */
+  .lms .wrap { @apply mx-auto w-full max-w-11/12 px-4 md:px-10; }
+  .lms .page { @apply mx-auto w-full max-w-[71rem] px-5 py-8 sm:px-12 xl:px-16; }
+  .lms .narrow { @apply mx-auto w-full max-w-2xl px-5 py-10 sm:px-8; }
+  .lms .panel { @apply rounded-xl border border-line bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/0.04)] sm:p-6; }
+  .lms .title { @apply text-[1.35rem] leading-tight sm:text-[1.5rem]; }
+  .lms .kicker { @apply font-sans text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-dark; }
+  .lms .btn { @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgb(176_32_111/0.25)] transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50; }
+  .lms .btn-quiet { @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-1.5 text-sm font-semibold text-plum transition-colors hover:border-brand/40 hover:bg-blush disabled:opacity-50; }
+  .lms .link { @apply font-semibold text-brand-dark underline decoration-brand/30 decoration-2 underline-offset-4 hover:decoration-brand; }
+  .lms .field { @apply mt-1.5 block min-h-10 w-full rounded-lg border border-line bg-white px-3 py-2 text-[0.95rem] font-normal text-plum shadow-[0_1px_2px_rgb(16_24_40/0.04)] placeholder:text-ink/50 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10; }
+  .lms .card { @apply rounded-xl border border-brand/20 bg-blush p-5 sm:p-6; }
+  .lms .chip { @apply inline-flex items-center rounded-full bg-pale px-2.5 py-0.5 text-xs font-semibold text-brand-dark; }
+  .lms .meta { @apply inline-flex items-center gap-1.5 text-[0.8rem] text-ink/80; }
+  .lms .rail-link { @apply flex flex-col items-center gap-1.5 px-1 py-3 text-center text-[0.66rem] font-medium leading-none text-ink transition-colors hover:bg-mist hover:text-plum aria-[current=page]:bg-pale aria-[current=page]:text-brand-dark; }
+  .lms .side-link { @apply flex min-h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium text-ink transition-colors hover:bg-mist hover:text-plum aria-[current=page]:bg-pale aria-[current=page]:font-semibold aria-[current=page]:text-brand-dark; }
+  .lms .pill { @apply inline-flex min-h-9 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-plum transition-colors hover:border-brand/40 aria-pressed:border-plum aria-pressed:bg-plum aria-pressed:text-white; }
+}
+
+/* Thin pink strap: a nod to the lanyards ROTAGI girls wear at sessions */
+.lms .ribbon { background: var(--color-brand); color: #fff; overflow: hidden; white-space: nowrap; font: 600 9px/20px var(--font-dm-sans), sans-serif; letter-spacing: 0.32em; text-transform: uppercase; user-select: none; }
+.lms .stitch { border-block: 1px dashed rgb(255 255 255 / 0.4); }
+
+/* Gradient promo banner */
+.lms .banner { background: linear-gradient(100deg, #8f1657 0%, var(--color-brand) 45%, #f08ac0 100%); }
+
+/* Participant badge */
+.lms .badge { position: relative; background: #fff; border: 1px solid var(--color-line); border-radius: 14px; box-shadow: 0 1px 2px rgb(16 24 40 / 0.04); }
+.lms .badge::before { content: ""; position: absolute; top: 12px; left: 50%; width: 44px; height: 8px; translate: -50% 0; border-radius: 99px; background: var(--color-line); }
+.lms .strap { width: 22px; margin-inline: auto; background: var(--color-brand); border-inline: 2px solid rgb(255 255 255 / 0.5); }
+
+/* Course route: lessons as stops along a line */
+.lms .route { position: relative; }
+.lms .route::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 2px; background: var(--color-line); }
+.lms .stop { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding-block: 0.6rem; }
+.lms .knot { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2px solid var(--color-brand); font: 600 0.8rem var(--font-dm-sans), sans-serif; color: var(--color-plum); }
+.lms .knot svg { width: 16px; height: 16px; }
+.lms .knot[data-state="done"] { background: var(--color-brand); color: #fff; }
+.lms .knot[data-state="locked"] { border-color: var(--color-line); background: var(--color-mist); color: rgb(75 79 88 / 0.6); }
+
+/* Course card art: soft grey stage with a pink motif, drawn for ROTAGI */
+.lms .cover { position: relative; display: flex; align-items: flex-end; height: 9.5rem; padding: 0.9rem 1rem; overflow: hidden; background: radial-gradient(120% 90% at 85% 10%, #fde3f0 0%, transparent 55%), linear-gradient(180deg, #fafafb, #f2f2f5); border-bottom: 1px solid var(--color-line); }
+.lms .cover::before, .lms .cover::after { content: ""; position: absolute; border-radius: 22px; transform: rotate(-12deg); }
+.lms .cover::before { right: 14%; top: 18%; width: 84px; height: 84px; background: linear-gradient(145deg, #f7a8d0, var(--color-brand)); box-shadow: 0 18px 30px -12px rgb(214 45 136 / 0.55); }
+.lms .cover::after { right: 30%; top: 34%; width: 64px; height: 64px; background: rgb(255 255 255 / 0.75); border: 1px solid rgb(214 45 136 / 0.2); backdrop-filter: blur(4px); }
+.lms .cover > span { position: relative; z-index: 1; background: #fff; color: var(--color-plum); border: 1px solid var(--color-line); border-radius: 6px; padding: 0.1rem 0.5rem; font-size: 0.72rem; font-weight: 500; }
+
+@media print { .lms .ribbon { print-color-adjust: exact; } }
+
+/* The site's accessibility button sits bottom-left, on top of the rail's account button: move it just past the rail. */
+@media (min-width: 1024px) {
+  body:has(.lms-app) .asw-menu-btn { left: 96px !important; }
+}
+
+/* The academy landing marquee (uses the site's "marquee" keyframes from globals.css). */
+.lms .marquee-band-track { animation: marquee 40s linear infinite; will-change: transform; }
+.lms .marquee-band:hover .marquee-band-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lms .marquee-band-track { animation: none; } }
+
+/* Academy tables: a pink header row with rounded top corners, so lists read clearly. */
+.lms table:has(> thead) { border-collapse: separate; border-spacing: 0; }
+.lms thead { border-bottom: 0 !important; }
+.lms thead th { background: var(--color-brand); color: #fff; font-weight: 600; letter-spacing: 0.06em; }
+.lms thead th:first-child { border-top-left-radius: 0.75rem; }
+.lms thead th:last-child { border-top-right-radius: 0.75rem; }
+.lms tbody tr:nth-child(even) :is(td, th) { background: var(--color-blush); }
+.lms tbody tr:hover :is(td, th) { background: var(--color-pale); }
+/* With separate borders, row lines go on the cells. */
+.lms table:has(> thead) tbody :is(td, th) { border-bottom: 1px solid var(--color-line); }
+.lms table:has(> thead) tbody tr:last-child :is(td, th) { border-bottom: 0; }
+
+/* Certificates print alone, edge to edge on one landscape A4 page, with their colours. */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body:has(.cert) .asw-menu-btn, body:has(.cert) [class*="grecaptcha"] { display: none !important; }
+  .lms .cert { width: 297mm; height: 210mm; aspect-ratio: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
+  .lms .cert * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

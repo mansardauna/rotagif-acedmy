@@ -1,0 +1,20 @@
+<svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- ROTAGI Academy stage illustration: pale pink disc, #E949A3 fills, black rounded outlines, as in the site's own icons. -->
+<defs><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#000" flood-opacity="0.06"/></filter></defs>
+<circle cx="120" cy="84" r="58" fill="#FABFD3" filter="url(#shadow)"/>
+<g stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 138H180"/>
+<path d="M112 98C112 110 116 117 120 126C124 117 128 110 128 98Z" fill="#EB3F2B"/>
+<path d="M116 98C116 105 118 110 120 115C122 110 124 105 124 98Z" fill="#FFD3E6" stroke-width="2"/>
+<path d="M104 80L91 99L104 96Z" fill="#F8E0ED"/>
+<path d="M136 80L149 99L136 96Z" fill="#F8E0ED"/>
+<path d="M120 32C134 45 138 64 136 92H104C102 64 106 45 120 32Z" fill="#E949A3"/>
+<path d="M104 92H136V99H104Z" fill="#fff"/>
+<circle cx="120" cy="62" r="8.5" fill="#fff"/>
+<path d="M78 40V52M72 46H84"/>
+<path d="M164 35V45M159 40H169"/>
+<path d="M172 102V110M168 106H176"/>
+<circle cx="70" cy="104" r="2.5" fill="#000" stroke="none"/>
+<circle cx="160" cy="74" r="2.5" fill="#000" stroke="none"/>
+</g>
+</svg>

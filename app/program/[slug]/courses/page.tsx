@@ -1,12 +1,6 @@
-import React from 'react'
+import { redirect } from "next/navigation";
 
-const CoursesPage = () => {
-  return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold">Courses</h1>
-      <p className="text-gray-500 mt-2">Your program courses will appear here.</p>
-    </div>
-  )
+// Learning now happens in ROTAGI Learning (the LMS) under /academy. This page used to show placeholder cards.
+export default function Page() {
+  redirect("/academy");
 }
-
-export default CoursesPage

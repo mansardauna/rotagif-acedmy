@@ -1,0 +1,47 @@
+/* ROTAGI Cohorts: the cohort portal's own look, on top of the academy styles (app/academy/lms.css).
+   Scoped to .cohort-ui, set by components/cohort/Shell.tsx, so nothing here reaches the academy or the main site.
+   A light sidebar with grouped links, a slim top bar with the page name, and calm centred pages on a soft tinted ground. */
+.cohort-ui { --cohort-ground: #fbf8f9; background: var(--cohort-ground); }
+.cohort-ui .cohort-top { background: color-mix(in srgb, var(--cohort-ground) 88%, transparent); backdrop-filter: blur(6px); }
+
+@layer components {
+  .cohort-ui .side-label { @apply px-2.5 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink/70; }
+  .cohort-ui .side-link { @apply flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13.5px] text-plum/90 transition-colors hover:bg-mist hover:text-plum; }
+  .cohort-ui .side-link[aria-current="page"] { @apply bg-pale font-semibold text-brand-dark; }
+  .cohort-ui .side-btn { @apply grid size-8 place-items-center rounded-md text-ink hover:bg-mist hover:text-plum; }
+
+  /* Pages: centred, with room to breathe, like a document. */
+  .cohort-ui .page { @apply mx-auto w-full max-w-[60rem] px-5 py-8 sm:px-8 lg:py-10; }
+  .cohort-ui .page-head + .page { @apply pt-5; }
+  .cohort-ui .panel { @apply rounded-[14px] border border-[#efe7eb] bg-white p-5 shadow-[0_1px_2px_rgb(23_19_32/0.03)] sm:p-6; }
+  .cohort-ui .title { @apply text-[1.55rem] leading-tight sm:text-[1.75rem]; }
+  .cohort-ui .kicker { @apply tracking-[0.16em]; }
+
+  /* Questions that open in place (help, FAQs). */
+  .cohort-ui .faq { @apply overflow-hidden rounded-[14px] border border-[#efe7eb] bg-white; }
+  .cohort-ui .faq > details + details { @apply border-t border-line; }
+  .cohort-ui .faq summary { @apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 text-[13.5px] font-semibold text-plum hover:bg-blush; }
+  .cohort-ui .faq summary::-webkit-details-marker { display: none; }
+  .cohort-ui .faq summary svg { @apply transition-transform; }
+  .cohort-ui .faq details[open] summary svg { @apply rotate-180; }
+  .cohort-ui .faq details > div { @apply whitespace-pre-line px-5 pb-4 text-[13.5px]; }
+
+  /* Checklists (project checkpoints, getting ready). */
+  .cohort-ui .check { @apply grid size-[18px] shrink-0 place-items-center rounded border-[1.5px] border-plum/30 bg-white text-white; }
+  .cohort-ui .check[data-done="true"] { @apply border-brand bg-brand; }
+
+  /* Horizontal bar rows (map and report tallies). */
+  .cohort-ui .bar-row { @apply relative flex items-center justify-between gap-3 overflow-hidden rounded-md px-2.5 py-1.5 text-[13px]; }
+  .cohort-ui .bar-row > i { @apply absolute inset-y-0 left-0 rounded-md bg-pale; }
+  .cohort-ui .bar-row > span { @apply relative; }
+}
+
+/* The site's accessibility button sits bottom-left, where the sidebar keeps the account menu:
+   inside the signed-in cohort portal it moves to the bottom-right corner. */
+body:has(.cohort-ui #sidebar) .asw-menu-btn { left: auto !important; right: 20px !important; }
+
+/* The earlier portals' editor (components/admin/CohortProgramEditor.tsx) in the cohort colours. */
+.cohort-ui .legacy-cms .bg-primary { background: var(--color-brand); }
+
+/* While a modal or the tour is open, the floating accessibility button steps aside so it never covers their buttons. */
+body:has([data-cohort-modal], [aria-labelledby="tour-title"]) .asw-menu-btn { display: none !important; }
