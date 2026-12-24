@@ -136,6 +136,12 @@ turned on), Map, Resources, Certificate and Help. Staff see only the groups thei
 Help articles and "Earlier cohort portals": the old shared-PIN CMS (`components/admin/CohortProgramEditor.tsx`), which needs
 the main rotagif.com admin sign-in because its data lives on the main API.
 
+First visit: a spotlight tour (the academy's `components/lms/Tour.tsx`, steps in `components/cohort/tour.ts`) runs once
+per person and role, starting with the narrated video `public/cohort/onboarding.mp4`; it can be replayed from the account
+menu. On phones and tablets it points at the menu button and shows as a sheet. After the tour, a learner with set-up steps
+left sees the "Get ready" modal (`components/cohort/GetReady.tsx`) once per browser session; the overview card reopens it.
+The video was made from the real screens with Remotion and ElevenLabs (premade voice Bella), like the academy's.
+
 The learner map draws OpenStreetMap tiles with Leaflet (allowed in the CSP's `img-src`). Only adults who chose to share
 their city are counted, and a city with one person shows only in its state's count.
 

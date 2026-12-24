@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 
 import React, { useEffect, useState } from "react";
 import { UserPlus, Trash2, ShieldCheck, ShieldOff, Eye, EyeOff } from "lucide-react";
@@ -197,9 +198,7 @@ export default function TeamPage() {
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-gray-400">
-                    Loading...
-                  </td>
+                  <td colSpan={5} className="p-0"><Preloader /></td>
                 </tr>
               ) : staff.length === 0 ? (
                 <tr>

@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "./academy/lms.css";
 @import "./cohort/cohort.css";
+@import "./preloader.css";
 
 :root {}
 

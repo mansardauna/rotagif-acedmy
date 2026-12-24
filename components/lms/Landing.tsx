@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Image from "next/image";
 import Link from "@/components/lms/Link";
 import { useApi } from "@/lib/lms/api";
@@ -79,7 +80,7 @@ export default function Landing() {
           <div><p className="kicker">Open now</p><h2 id="open" className="mt-2 text-3xl sm:text-4xl">Start learning today</h2></div>
           <Link href="/register" className="text-sm font-semibold text-brand-dark hover:underline">Create an account →</Link>
         </div>
-        {!data && (error ? <div className="mt-4"><Notice tone="error">{error.message}</Notice></div> : <p role="status" className="mt-4">Loading…</p>)}
+        {!data && (error ? <div className="mt-4"><Notice tone="error">{error.message}</Notice></div> : <Preloader label="Loading courses" />)}
         {data && !data.courses.length && <p className="mt-4">No courses are published yet.</p>}
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {data?.courses.map((c, i) => (

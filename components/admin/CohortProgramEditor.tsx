@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 
 import { useState, useEffect } from "react";
 import { notFound } from "next/navigation";
@@ -184,7 +185,7 @@ function SettingsTab({ program }: { program: string }) {
     }
   };
 
-  if (loading) return <p className="text-gray-400">Loading settings…</p>;
+  if (loading) return <Preloader label="Loading settings" />;
 
   return (
     <div className="max-w-2xl">

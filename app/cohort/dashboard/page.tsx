@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import { goInstead } from "@/lib/cohort/nav";
 import Link from "@/components/cohort/Link";
 import { useEffect, useState } from "react";
@@ -22,7 +23,7 @@ export default function Dashboard() {
       else setCohorts(r.cohorts);
     });
   }, [viewer]);
-  if (!cohorts) return <p role="status" className="kicker p-8">Loading…</p>;
+  if (!cohorts) return <Preloader label="Finding your cohorts" />;
   return (
     <div className="page grid gap-6">
       <h1 className="title">My cohorts</h1>

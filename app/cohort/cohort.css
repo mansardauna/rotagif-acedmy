@@ -42,3 +42,6 @@ body:has(.cohort-ui #sidebar) .asw-menu-btn { left: auto !important; right: 20px
 
 /* The earlier portals' editor (components/admin/CohortProgramEditor.tsx) in the cohort colours. */
 .cohort-ui .legacy-cms .bg-primary { background: var(--color-brand); }
+
+/* While a modal or the tour is open, the floating accessibility button steps aside so it never covers their buttons. */
+body:has([data-cohort-modal], [aria-labelledby="tour-title"]) .asw-menu-btn { display: none !important; }

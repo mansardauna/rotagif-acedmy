@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Link from "@/components/lms/Link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -56,7 +57,7 @@ function CourseContent({ slug, currentId }: { slug: string; currentId: string })
   return (
     <aside className="panel content-start xl:sticky xl:top-5" aria-labelledby="content">
       <h2 id="content" className="mb-4 font-sans text-base !font-semibold">Course content</h2>
-      {data ? <Outline lessons={data.lessons} currentId={currentId} /> : <p role="status">Loading…</p>}
+      {data ? <Outline lessons={data.lessons} currentId={currentId} /> : <Preloader label="Loading the lessons" className="!min-h-0 !py-6" />}
     </aside>
   );
 }

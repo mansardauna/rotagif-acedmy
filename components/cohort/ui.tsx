@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Image from "next/image";
 import Link from "@/components/cohort/Link";
 import { useId, useState } from "react";
@@ -18,7 +19,7 @@ export function Loading({ error = null }: { error?: ApiError | null }) {
       {error ? (
         <Notice tone="error">{error.message} {error.status === 401 && <Link href="/login" className="link">Sign in</Link>}</Notice>
       ) : (
-        <p role="status" className="kicker">Loading…</p>
+        <Preloader />
       )}
     </div>
   );
@@ -85,9 +86,9 @@ export function Pill({ state, children }: { state: string; children?: React.Reac
 
 export function Stat({ label, value, note }: { label: string; value: React.ReactNode; note?: React.ReactNode }) {
   return (
-    <div className="panel">
-      <p className="kicker">{label}</p>
-      <p className="mt-1 font-display text-3xl text-plum">{value}</p>
+    <div className="panel min-w-0 max-sm:!p-4">
+      <p className="kicker break-words">{label}</p>
+      <p className="mt-1 font-display text-2xl text-plum sm:text-3xl">{value}</p>
       {note && <p className="mt-1 text-sm">{note}</p>}
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Image from "next/image";
 import Link from "@/components/lms/Link";
 import { useId, useState } from "react";
@@ -18,7 +19,7 @@ export function Loading({ error }: { error: ApiError | null }) {
       {error ? (
         <Notice tone="error">{error.message} {error.status === 401 && <Link href="/login" className="link">Sign in</Link>}</Notice>
       ) : (
-        <p role="status" className="kicker">Loading…</p>
+        <Preloader />
       )}
     </div>
   );

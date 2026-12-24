@@ -31,7 +31,7 @@ export default function Attendance() {
     <>
       <PageHead title="Attendance" />
       <div className="page grid gap-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat label="Attendance rate" value={f.rate == null ? "—" : `${f.rate}%`} note={`${f.attended} of ${f.denominator} counted sessions`} />
           <Stat label="Present / late" value={`${f.present} / ${f.late}`} />
           <Stat label="Absent" value={f.absent} note={f.excused ? `${f.excused} excused (not counted)` : undefined} />

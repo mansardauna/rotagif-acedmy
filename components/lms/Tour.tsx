@@ -64,8 +64,13 @@ export default function Tour({ who, steps, open, onClose }: { who: string; steps
   const last = at === shown.length - 1;
 
   // Place the card beside the highlighted element: to its right for the side rail, else below or above it.
-  const card: React.CSSProperties = { width: step.video ? "min(40rem, calc(100vw - 2rem))" : "min(22rem, calc(100vw - 2rem))" };
-  if (box) {
+  const card: React.CSSProperties = { width: step.video ? "min(40rem, calc(100vw - 2rem))" : "min(22rem, calc(100vw - 2rem))", maxHeight: "calc(100dvh - 1.5rem)", overflowY: "auto" };
+  const narrow = window.innerWidth < 640;
+  if (narrow) {
+    // Phones: a full-width sheet at the bottom, or at the top when the highlighted element is in the lower half.
+    Object.assign(card, { left: 12, right: 12, width: "auto" });
+    if (box && box.top + box.height / 2 > window.innerHeight / 2) card.top = 12; else card.bottom = 12;
+  } else if (box) {
     const vw = window.innerWidth, vh = window.innerHeight;
     if (box.right + 380 < vw && box.width < 120) { card.left = box.right + PAD + 12; card.top = Math.min(Math.max(16, box.top - 8), vh - 240); }
     else if (box.bottom + 240 < vh) { card.top = box.bottom + PAD + 12; card.left = Math.min(Math.max(16, box.left), vw - 368); }

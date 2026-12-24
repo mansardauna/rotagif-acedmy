@@ -4,6 +4,11 @@ import { useCohortApi, type Figures, type Session } from "@/lib/cohort/learn";
 import { day, when } from "@/lib/cohort/format";
 import Icon from "@/components/cohort/Icon";
 import { Loading, Notice, Pill, Stat } from "@/components/cohort/ui";
+import { useEffect, useState } from "react";
+import GetReady from "@/components/cohort/GetReady";
+import { useViewer } from "@/components/cohort/Shell";
+import { tourSeen } from "@/components/lms/Tour";
+import { TOUR_DONE, tourWho } from "@/components/cohort/tour";
 
 type Overview = {
   firstName: string;
@@ -20,6 +25,18 @@ type Overview = {
 // The overview answers: what is next, what must I do, how am I doing, did I miss anything, where is help.
 export default function Overview() {
   const { cohortId, data, error } = useCohortApi<Overview>("/overview");
+  const viewer = useViewer();
+  const [readyOpen, setReadyOpen] = useState(false);
+  const left = data?.ready.filter((r) => !r.done).length ?? 0;
+  // Opens by itself while steps are left: once per browser session, and never on top of the first-visit tour.
+  useEffect(() => {
+    if (!viewer || left === 0) return;
+    const key = `cohort-ready-shown:${cohortId}`;
+    const show = () => { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); setReadyOpen(true); };
+    const t = tourSeen(tourWho(viewer, "learner")) ? setTimeout(show, 600) : undefined;
+    window.addEventListener(TOUR_DONE, show);
+    return () => { clearTimeout(t); window.removeEventListener(TOUR_DONE, show); };
+  }, [viewer, left, cohortId]);
   if (!data) return <Loading error={error} />;
   const { cohort, nextSession: next, progress } = data;
   const readyLeft = data.ready.filter((r) => !r.done);
@@ -57,24 +74,20 @@ export default function Overview() {
       </div>
 
       {readyLeft.length > 0 && (
-        <section className="panel">
-          <h2 className="text-xl">Get ready</h2>
-          <p className="text-sm">{data.ready.length - readyLeft.length} of {data.ready.length} done</p>
-          <div className="mt-3 h-2 rounded-full bg-pale"><div className="h-2 rounded-full bg-brand" style={{ width: `${((data.ready.length - readyLeft.length) / data.ready.length) * 100}%` }} /></div>
-          <ul className="mt-4 grid gap-2">
-            {data.ready.map((r) => (
-              <li key={r.key} className="flex items-center gap-3">
-                <span className={`grid size-7 place-items-center rounded-full ${r.done ? "bg-brand text-white" : "border-2 border-plum/25"}`}>{r.done && <Icon name="check" size={16} />}</span>
-                {r.done || !r.href ? <span className={r.done ? "text-ink/60 line-through" : ""}>{r.label}</span> : <Link href={r.href} className="link">{r.label}</Link>}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <button type="button" onClick={() => setReadyOpen(true)} className="panel flex w-full flex-wrap items-center gap-4 text-left hover:border-brand/40">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-pale text-brand-dark"><Icon name="rocket" size={20} /></span>
+          <span className="min-w-0 flex-1">
+            <b className="block font-semibold text-plum">Get ready: {data.ready.length - readyLeft.length} of {data.ready.length} done</b>
+            <span className="mt-1.5 block h-1.5 max-w-xs rounded-full bg-pale"><span className="block h-1.5 rounded-full bg-brand" style={{ width: `${((data.ready.length - readyLeft.length) / data.ready.length) * 100}%` }} /></span>
+          </span>
+          <span className="btn-quiet !min-h-9 !py-1 text-sm">Continue →</span>
+        </button>
       )}
+      <GetReady cohort={cohort.name} steps={data.ready} open={readyOpen} onClose={() => setReadyOpen(false)} />
 
       <section aria-labelledby="how" className="grid gap-4">
         <h2 id="how" className="text-xl">How you are doing</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat label="Overall" value={`${progress.overall}%`} note={<Link href={`/learn/${cohortId}/progress`} className="link">How this is worked out</Link>} />
           <Stat label="Attendance" value={progress.attendance.rate == null ? "—" : `${progress.attendance.rate}%`} note={`${progress.attendance.attended} of ${progress.attendance.denominator} confirmed sessions`} />
           <Stat label="Tasks accepted" value={`${progress.tasks.accepted}/${progress.tasks.required}`} note={progress.tasks.overdue ? `${progress.tasks.overdue} overdue` : "Nothing overdue"} />

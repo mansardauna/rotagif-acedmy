@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Link from "@/components/lms/Link";
 import { useState } from "react";
 import { useApi } from "@/lib/lms/api";
@@ -49,7 +50,7 @@ function Catalogue() {
           ))}
         </div>
 
-        {!shown && (error ? <Notice tone="error">{error.message}</Notice> : <p role="status">Loading…</p>)}
+        {!shown && (error ? <Notice tone="error">{error.message}</Notice> : <Preloader label="Loading courses" />)}
         {shown && !shown.length && <p className="panel">{data!.courses.length ? "No courses match." : "No courses are published yet."}</p>}
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {shown?.map((c) => (

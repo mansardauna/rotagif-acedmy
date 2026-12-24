@@ -1,4 +1,5 @@
 "use client";
+import Preloader from "@/components/ui/Preloader";
 import Image from "next/image";
 import Link from "@/components/lms/Link";
 import { to, usePathname } from "@/lib/lms/nav";
@@ -78,7 +79,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const publicOnly = PUBLIC_ONLY.some((p) => path === p || path.startsWith(`${p}/`));
   if (publicOnly || user === null) return <Viewer.Provider value={user ?? null}><Website path={path}>{children}</Website></Viewer.Provider>;
   // Wait for the sign-in check, so a signed-in person never sees the public site flash by, or the reverse.
-  if (!user) return <div className="lms"><p role="status" className="kicker grid min-h-screen place-items-center">Loading…</p></div>;
+  if (!user) return <Preloader variant="page" label="Opening the academy" />;
 
   const has = (role: string) => !user.mfaRequired && user.roles.includes(role);
   // Each role gets its own part of the menu, named for the job.

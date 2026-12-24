@@ -32,7 +32,7 @@ export default function LearnerMap() {
         <p className="mt-1.5 text-sm">See where learners across every ROTAGI cohort are, and who is learning near you.</p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat label="Learners on the map" value={totals.people.toLocaleString()} />
         <Stat label="Cities" value={totals.cities.toLocaleString()} />
         <Stat label="States" value={totals.states.toLocaleString()} />
