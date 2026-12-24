@@ -106,3 +106,29 @@ settings** for the welcome video.
 - **QR code** on each certificate, opening its public check page (drawn in the page, so it prints sharp).
 - **Emails** for reviewed work, extra quiz attempts, certificates and weekly reminders. Learners choose at
   `/academy/notifications` (account menu → Email settings).
+
+## Cohorts: the cohort portal under /cohort
+
+The live training cohorts (ROTAGIF/rotagi-cohort-portal: applications, acceptance fees, sessions, attendance, tasks,
+projects, showcase and certificates) run inside rotagif.com under `/cohort`, the same way as the academy:
+
+- Pages are in `app/cohort`, components in `components/cohort`, helpers in `lib/cohort`. Paths are written from the
+  root of the portal; `lib/cohort/paths.ts` (`to()`) and `components/cohort/Link.tsx` put them under `/cohort`.
+- The pages call `/cohort-api/*`, which `next.config.ts` passes to `COHORT_API_URL` (default `http://127.0.0.1:4200`),
+  so the portal's `portal_sid` cookie is first-party. It does not clash with the academy's `lms_sid`.
+- The design is the academy's (`app/academy/lms.css`, scoped to `.lms`): the narrow rail with tabs above the page,
+  pink table headers, and the split sign-in page at `/cohort/login`. Only the `/cohort` landing page has the website's
+  header and footer.
+- The portal API needs `WEB_ORIGIN` set to this site's origin and `WEB_BASE_PATH=/cohort`.
+- The old shared-PIN portal (`/cohort/portal/...`) redirects to `/cohort/login`. The main dashboard's cohort tools
+  (`/admin/dashboard/cohort`) are kept for now, because past cohorts' attendance and certificates live there.
+
+| Setting | Where | Example |
+| --- | --- | --- |
+| `COHORT_API_URL` | this site | `http://cohort-api:4200` |
+| `WEB_ORIGIN` | cohort portal API | `https://rotagif.com` |
+| `WEB_BASE_PATH` | cohort portal API | `/cohort` |
+
+Run it locally: in `rotagi-cohort-portal`, `WEB_ORIGIN=http://localhost:3000 WEB_BASE_PATH=/cohort npm run dev:api`,
+then `npm run dev` here and open http://localhost:3000/cohort.
+

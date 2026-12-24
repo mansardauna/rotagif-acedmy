@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 // The LMS API (ROTAGI Learning). The academy pages under /academy call /lms-api/*, which is passed
 // through to it here, so the browser only ever talks to this site and the LMS sign-in cookie stays first-party.
 const lmsApi = (process.env.LMS_API_URL || "http://127.0.0.1:4100").replace(/\/+$/, "");
+// The cohort portal API (ROTAGI Cohorts): the pages under /cohort call /cohort-api/*, passed through the same way.
+const cohortApi = (process.env.COHORT_API_URL || "http://127.0.0.1:4200").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   env: {
@@ -55,10 +57,16 @@ const nextConfig: NextConfig = {
       // The academy was briefly at /learn.
       { source: "/learn", destination: "/academy", permanent: false },
       { source: "/learn/:path*", destination: "/academy/:path*", permanent: false },
+      // The old shared-PIN cohort portal was replaced by the cohort portal at /cohort.
+      { source: "/cohort/portal", destination: "/cohort/login", permanent: false },
+      { source: "/cohort/portal/:path*", destination: "/cohort/login", permanent: false },
     ];
   },
   async rewrites() {
-    return [{ source: "/lms-api/:path*", destination: `${lmsApi}/api/:path*` }];
+    return [
+      { source: "/lms-api/:path*", destination: `${lmsApi}/api/:path*` },
+      { source: "/cohort-api/:path*", destination: `${cohortApi}/api/:path*` },
+    ];
   },
   async headers() {
     // Restoring unsafe-eval globally for debugging development issues.
