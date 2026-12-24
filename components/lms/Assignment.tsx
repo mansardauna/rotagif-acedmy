@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { DEMO_DATA, demoDownload } from "@/lib/demo";
 import type { Task } from "@/lib/lms/studio";
 import { useAction } from "@/lib/lms/studio";
 import { fileSize, type WorkStatus } from "@/lib/lms/work";
@@ -48,7 +49,7 @@ export default function Assignment({ lessonId, task, submissions, accepted, onDo
             <li key={s.id} className="card grid gap-2">
               <p className="flex flex-wrap items-center justify-between gap-2"><b className="text-plum">Sent {when(s.sentAt)}</b><WorkPill status={s.status} /></p>
               {s.text && <p className="whitespace-pre-wrap break-words text-sm">{s.text}</p>}
-              {s.file && <a className="link justify-self-start break-all text-sm" href={`/lms-api/learn/submissions/${s.id}/file`}>{s.file.name} ({fileSize(s.file.size)})</a>}
+              {s.file && <a className="link justify-self-start break-all text-sm" href={`/lms-api/learn/submissions/${s.id}/file`} onClick={DEMO_DATA ? (e) => { e.preventDefault(); demoDownload("lms", `/learn/submissions/${s.id}/file`); } : undefined}>{s.file.name} ({fileSize(s.file.size)})</a>}
               {s.feedback && <p className="whitespace-pre-wrap break-words rounded-lg bg-white p-3"><b className="block text-sm text-plum">Instructor&apos;s feedback</b>{s.feedback}</p>}
             </li>
           ))}

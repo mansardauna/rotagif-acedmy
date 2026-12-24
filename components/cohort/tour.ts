@@ -35,7 +35,6 @@ export function staffSteps(name: string, roleName: string): TourStep[] {
     { target: "nav-payments", title: "Payments", body: "Acceptance fees, waivers, refunds and the reconciliation export." },
     { target: "nav-reports", title: "Reports", body: "Applicants, enrolments, attendance and completions, with the counting rules beside each figure." },
     { target: "nav-concerns", title: "Concerns", body: "Safeguarding reports come only to you. Triage, record actions and escalate here." },
-    { target: "nav-legacy", title: "Earlier cohort portals", body: "The old shared-PIN portals, kept so past learners can still get their attendance and certificates." },
     { target: "account", title: "Your account", body: "Sign-in security, email reminders, take this tour again, or sign out." },
   ];
 }

@@ -6,7 +6,6 @@ import Link from "@/components/lms/Link";
 import { api } from "@/lib/lms/api";
 import { ADULT_AGE, PATHWAYS, ageOn, ageProblem, pathwayFor, today } from "@/lib/lms/age";
 import { Field, Notice, Split } from "@/components/lms/ui";
-import SiteSignIn from "@/components/lms/SiteSignIn";
 
 // rotagif.com/signup: a learner account for ROTAGI Academy. The age rules are checked here as the date of birth is
 // typed, so nobody fills in the whole form only to be told no, and checked again by the server.
@@ -69,7 +68,6 @@ export default function SignUpForm() {
       <form onSubmit={submit} className="grid max-w-md gap-5">
         <h1 className="text-3xl font-semibold">Create a learner account</h1>
         {error && <Notice tone="error">{error}</Notice>}
-        <SiteSignIn />
         <Field label="First name" name="firstName" autoComplete="given-name" required />
         <Field label="Last name" name="lastName" autoComplete="family-name" required />
         <div className="grid gap-2">

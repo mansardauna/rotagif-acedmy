@@ -2,6 +2,7 @@
 import Link from "@/components/lms/Link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { DEMO_DATA, demoDownload } from "@/lib/demo";
 import { useApi } from "@/lib/lms/api";
 import { day } from "@/lib/lms/progress-view";
 import { useAction } from "@/lib/lms/studio";
@@ -46,7 +47,7 @@ export default function Review() {
           {data.text && <p className="whitespace-pre-wrap break-words">{data.text}</p>}
           {data.file && (
             <>
-              <a className="btn-quiet justify-self-start break-all" href={`/lms-api/author/submissions/${data.id}/file`}>Download {data.file.name} ({fileSize(data.file.size)})</a>
+              <a className="btn-quiet justify-self-start break-all" href={`/lms-api/author/submissions/${data.id}/file`} onClick={DEMO_DATA ? (e) => { e.preventDefault(); demoDownload("lms", `/author/submissions/${data.id}/file`); } : undefined}>Download {data.file.name} ({fileSize(data.file.size)})</a>
               <p className="text-sm">Files are not yet scanned for viruses. Open only what you expect.</p>
             </>
           )}

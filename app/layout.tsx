@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { DM_Sans, Cal_Sans, Inter, Epilogue } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/globalComp/Header";
-import Footer from "@/components/globalComp/Footer";
 import Providers from "./Provider";
-import CookieConsent from "@/components/globalComp/CookieConsent";
-import DonatePrompt from "@/components/globalComp/DonatePrompt";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,9 +35,9 @@ const calSans = Cal_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rotagif.com"),
-  title: "ROTAGI Empowering African Girl Innovators",
+  title: "ROTAGI Academy and Cohorts",
   description:
-    "Equipping African girls and women with AI literacy, digital skills, and leadership confidence.",
+    "Free courses and live cohorts in AI, digital and enterprise skills for African girls and young women.",
   openGraph: {
     title: "ROTAGI Empowering African Girl Innovators",
     description: "Equipping African girls and women with AI literacy, digital skills, and leadership confidence.",
@@ -65,8 +61,8 @@ export const metadata: Metadata = {
     images: ["/hero-new.jpg"],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
 };
 
@@ -82,8 +78,6 @@ export default function RootLayout({
       >
         <Providers>
           {children}
-          <CookieConsent />
-          <DonatePrompt />
         </Providers>
         <Script
           src="https://cdn.jsdelivr.net/npm/sienna-accessibility/dist/sienna-accessibility.umd.js" 

@@ -2,6 +2,7 @@
 import { go } from "@/lib/cohort/nav";
 import { useState } from "react";
 import { useAction, useApi } from "@/lib/cohort/api";
+import { DEMO_DATA, demoDownload } from "@/lib/demo";
 import { day, label, money, when } from "@/lib/cohort/format";
 import PageHead from "@/components/cohort/PageHead";
 import { Loading, Notice, Pill } from "@/components/cohort/ui";
@@ -42,7 +43,7 @@ export default function Finance() {
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <p>Paid in this view: <b>{money(totals.amount, currency)}</b>, provider fees {money(totals.fees, currency)}, net <b>{money(totals.amount - totals.fees, currency)}</b>.</p>
-          <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); go(`/cohort-api/finance/payments.csv?${new URLSearchParams({ ...filters, reason })}`); }}>
+          <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); const path = `/finance/payments.csv?${new URLSearchParams({ ...filters, reason })}`; if (DEMO_DATA) demoDownload("cohort", path); else go(`/cohort-api${path}`); }}>
             <label className="text-sm font-semibold text-plum">Why are you exporting?<input className="field" value={reason} onChange={(e) => setReason(e.target.value)} minLength={5} required placeholder="Monthly reconciliation" /></label>
             <button className="btn-quiet">Download CSV</button>
           </form>

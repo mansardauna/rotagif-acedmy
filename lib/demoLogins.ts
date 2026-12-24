@@ -11,5 +11,3 @@ const ON = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_DEM
 export const LMS_DEMO_PASSWORD = DEMO_DATA ? DEMO_PASSWORD : ON ? process.env.NEXT_PUBLIC_LMS_DEV_PASSWORD ?? "" : "";
 export const COHORT_DEMO_PASSWORD = DEMO_DATA ? DEMO_PASSWORD : ON ? process.env.NEXT_PUBLIC_COHORT_DEV_PASSWORD ?? "" : "";
 
-// The website admin used by "Earlier cohort portals" (the main rotagif.com API), when that API has one.
-export const SITE_DEMO_ADMIN = process.env.NEXT_PUBLIC_DEMO_SITE_ADMIN ?? "testadmin@example.test";

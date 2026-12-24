@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { api } from "@/lib/cohort/api";
+import { DEMO_DATA, demoDownload } from "@/lib/demo";
 import { useCohortApi, type Session } from "@/lib/cohort/learn";
 import { when } from "@/lib/cohort/format";
 import Icon from "@/components/cohort/Icon";
@@ -51,7 +52,9 @@ export default function Sessions() {
   return (
     <>
       <PageHead title="Sessions" note={`Times are shown in ${data.timezone.replace("_", " ")} time.`}>
-        <a href={`/cohort-api/learn/${cohortId}/sessions.ics`} className="btn-quiet" download><Icon name="calendar" />Add all to my calendar</a>
+        {DEMO_DATA
+          ? <button className="btn-quiet" onClick={() => demoDownload("cohort", `/learn/${cohortId}/sessions.ics`)}><Icon name="calendar" />Add all to my calendar</button>
+          : <a href={`/cohort-api/learn/${cohortId}/sessions.ics`} className="btn-quiet" download><Icon name="calendar" />Add all to my calendar</a>}
       </PageHead>
       <div className="page grid gap-8">
         <section><h2 className="text-xl">Coming up</h2>{upcoming.length ? <ul className="mt-3 grid gap-4">{upcoming.map(card)}</ul> : <p className="mt-2">No more sessions are scheduled.</p>}</section>

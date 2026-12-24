@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import ProjectView from "./ProjectView";
+import { DEMO_DATA } from "@/lib/demo";
 
 type PublicProject = { title: string; displayName: string; problem: string; programme: string; imageUrls: string[] };
 
@@ -9,6 +10,8 @@ type PublicProject = { title: string; displayName: string; problem: string; prog
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const fallback: Metadata = { title: "Showcase · ROTAGI Cohorts" };
+  // The built-in demo data lives in the visitor's browser, so there is no API to ask on the server.
+  if (DEMO_DATA) return fallback;
   try {
     const api = (process.env.COHORT_API_URL || "http://127.0.0.1:4200").replace(/\/+$/, "");
     const res = await fetch(`${api}/api/showcase/${encodeURIComponent(slug)}`, { cache: "no-store" });

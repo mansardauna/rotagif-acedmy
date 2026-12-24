@@ -2,6 +2,7 @@
 import { go } from "@/lib/cohort/nav";
 import { useState } from "react";
 import { useApi } from "@/lib/cohort/api";
+import { DEMO_DATA, demoDownload } from "@/lib/demo";
 import { day, label } from "@/lib/cohort/format";
 import PageHead from "@/components/cohort/PageHead";
 import { Loading } from "@/components/cohort/ui";
@@ -28,7 +29,7 @@ export default function Reports() {
           <label className="text-sm font-semibold text-plum">Status<select className="field" value={filters.status ?? ""} onChange={(e) => set("status", e.target.value)}><option value="">All</option>{["draft", "open", "running", "closed"].map((s) => <option key={s} value={s}>{label(s)}</option>)}</select></label>
           <label className="text-sm font-semibold text-plum">Starting from<input type="date" className="field" value={filters.from ?? ""} onChange={(e) => set("from", e.target.value)} /></label>
           <label className="text-sm font-semibold text-plum">to<input type="date" className="field" value={filters.to ?? ""} onChange={(e) => set("to", e.target.value)} /></label>
-          <form className="ml-auto flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); go(`/cohort-api/reports/export.csv?${new URLSearchParams({ ...filters, reason })}`); }}>
+          <form className="ml-auto flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); const path = `/reports/export.csv?${new URLSearchParams({ ...filters, reason })}`; if (DEMO_DATA) demoDownload("cohort", path); else go(`/cohort-api${path}`); }}>
             <label className="text-sm font-semibold text-plum">Why are you exporting?<input className="field" value={reason} onChange={(e) => setReason(e.target.value)} minLength={5} required placeholder="Board report" /></label>
             <button className="btn-quiet">Download CSV</button>
           </form>

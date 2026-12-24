@@ -1,87 +1,53 @@
-# ROTAGIF - Empowering African Girl Innovators
+# ROTAGI Academy and Cohorts (demo)
 
-ROTAGIF is a dedicated platform designed to equip African girls and women with AI literacy, digital skills, and leadership confidence. This web application serves as the primary hub for program discovery, community events, and an integrated Learning Management System (LMS) for registered students.
+**ROTAGI Academy** (`/academy`, self-paced courses) and the **ROTAGI cohort portal** (`/cohort`, live training
+cohorts), for African girls and young women. This copy runs **with no backend**: every page works on built-in sample
+data held in the visitor's own browser, so testers can sign in as any role and try every feature.
 
 ## 🧪 For testers
 
-The site includes **ROTAGI Academy** (`/academy`) and the **cohort portal** (`/cohort`), each with role-based
-dashboards. On a test deployment the sign-in pages show **demo accounts for every role**, with one-click sign-in.
-See **[TESTING.md](./TESTING.md)** for the accounts, what each role can see, and how to turn the demo accounts on.
+Open the site, pick the academy or the cohort portal, and use **Sign in with a demo account**. Each sign-in page
+lists every role with one-click sign-in. See **[TESTING.md](./TESTING.md)** for the accounts and what each role sees.
 
-## 🚀 Technical Stack
+Anything you change is saved only in your browser. **Reset demo data** on the home page starts again.
 
-- **Framework**: [Next.js 16+](https://nextjs.org/) (App Router)
-- **Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **State Management**: [TanStack React Query](https://tanstack.com/query/latest) & React Context API
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Forms**: [React Hook Form](https://react-hook-form.com/) with Zod/HookForm resolvers
-- **Networking**: Axios & Native Fetch API
-- **Icons**: [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
-- **Components**: Headless UI, Swiper (for carousels)
+## 🛠️ Run it
 
-## 📂 Project Structure
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm run start
+```
+
+Nothing needs setting up. Deploy it anywhere that runs Next.js (for example Vercel) with no environment variables.
+
+## How the demo data works
+
+- `lib/demo/core.ts`: a small in-browser "server" (Express-like routes) and a store kept in `localStorage`.
+- `lib/demo/lms/*`: the academy's API, mirrored from `rotagi-programme-lms/server`, with its seed data in `seed.ts`.
+- `lib/demo/cohort/*`: the cohort portal's API, mirrored from `rotagi-cohort-portal/server`, with its seed data in `seed.ts`.
+- `lib/lms/api.ts` and `lib/cohort/api.ts` send every request there. Files the real APIs would make (calendar,
+  CSV exports, uploads) are made in the browser.
+
+No emails are sent and payments use a simulated provider. Links that would arrive by email are listed in TESTING.md.
+
+To use the real APIs instead, set `NEXT_PUBLIC_DATA=live` and the settings in `.env.example`
+(see [LMS_INTEGRATION.md](./LMS_INTEGRATION.md)).
+
+## 🚀 Stack
+
+Next.js 16 (App Router), React 19, Tailwind CSS 4, Lucide icons.
+
+## Project structure
 
 ```text
-├── app/                  # Next.js App Router (Layouts, Pages, Groups)
-│   ├── (auth)/           # Legacy learner auth routes (Login, Signup, Reset)
-│   ├── (site)/           # Public marketing and info pages (Header/Footer)
-│   ├── admin/            # Internal CMS/admin dashboard (own layout)
-│   ├── program/[slug]/   # Legacy per-program learner dashboard (separate from the cohort portal)
-│   └── mentor/           # Standalone mentor landing page
-├── components/           # UI Components organized by feature/domain
-│   ├── globalComp/       # Site-wide components (Header, Footer, CTA)
-│   ├── ui/               # Core atomic components (Button, Modal)
-│   └── [feature]/        # Feature-specific components (blog, programs)
-├── context/              # React Context providers (ProgramContext, Auth)
-├── lib/                  # Core services, API layer, and static data
-│   ├── api.ts            # Centralized Fetch/API utility
-│   ├── programs.ts       # Program data and helpers
-│   └── token.service.ts  # JWT and session management
-├── public/               # Static assets (images, icons, fonts)
-├── styles/               # Global CSS and Tailwind configurations
-└── types/                # TypeScript interfaces and type definitions
+app/
+  page.tsx              # Entry page: links to the academy and the cohort portal
+  (academy-auth)/       # /login and /signup for the academy
+  academy/              # ROTAGI Academy
+  cohort/               # Cohort portal
+components/lms, components/cohort   # Each part's components
+lib/lms, lib/cohort                 # Each part's API client, paths and helpers
+lib/demo                            # The built-in demo data and API
+public/                             # Images, the onboarding videos
 ```
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- Node.js 18.x or higher
-- npm, yarn, or pnpm
-
-### Installation
-```bash
-git clone https://github.com/Rotagif-Devs/Rotagi-website.git
-cd Rotagi-website
-npm install
-```
-
-### Environment Setup
-Copy `.env.example` to `.env.local` and fill it in. It lists every setting, including the academy and cohort APIs and
-the demo accounts for testers.
-
-### Development
-```bash
-npm run dev
-```
-Navigate to [http://localhost:3000](http://localhost:3000) to view the application.
-
-### Build
-```bash
-npm run build
-npm run start
-```
-
-## 🔐 Core Features
-
-- **Program Discovery**: Tiered learning pathways based on age and skill level.
-- **Dynamic Events**: Keep track of workshops and summits with detailed agendas and speakers.
-- **Secure Dashboard**: Private area for students to track progress and chose programs.
-- **Authentication Flow**: Full identity management with secure token handling and OTP support.
-- **Digital Donations**: Integrated support for mission funding.
-
-## 📄 Documentation for Developers
-
-- **[FRONTEND_DOCUMENTATION.md](./FRONTEND_DOCUMENTATION.md)** — the complete technical reference: full route map, the data/services layer, the two separate auth systems, the cohort portal system, the donation flow, styling conventions, CSP. Start here for anything beyond a quick overview.
-- **[DEVELOPER_GUIDE.md](./DEVELOPER_GUIDE.md)** — shorter day-to-day conventions (coding standards, styling, component structure, contribution checklist) for someone actively writing code.
-- **`HANDOVER.md`** in the backend repo ([ROTAGIF/ROTAGIF-Backend-codebase](https://github.com/ROTAGIF/ROTAGIF-Backend-codebase)) — organization context, both repos, hosting, third-party services, and where credentials live. Read this first if you're new to the project entirely.

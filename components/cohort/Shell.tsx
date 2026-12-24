@@ -144,7 +144,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       key: "admin", label: "Administration", items: [
         it("/admin/users", "Accounts", "people"),
         it("/admin/audit", "Audit log", "archive"),
-        it("/admin/legacy", "Earlier cohort portals", "folder", { tour: "nav-legacy" }),
       ],
     }] : []),
   ];

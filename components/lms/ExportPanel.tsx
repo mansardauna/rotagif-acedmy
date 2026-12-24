@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { DEMO_DATA, demoRequest } from "@/lib/demo";
+import { saveFile } from "@/lib/demo/core";
 import { Field, Notice } from "./ui";
 
 export type Filters = { from: string; to: string; courseId: string; band: string };
@@ -14,6 +16,13 @@ export default function ExportPanel({ filters, lines, onDone }: { filters: Filte
     const reason = new FormData(e.currentTarget).get("reason");
     setBusy(true); setProblem("");
     try {
+      if (DEMO_DATA) {
+        // The built-in demo makes the CSV in the browser.
+        const res = await demoRequest("lms", "/reports/export", "POST", { ...filters, kind, reason });
+        if (res.status >= 400 || !res.file) throw new Error((res.body as { message?: string }).message || "Could not make the file");
+        saveFile(res.file);
+        return onDone();
+      }
       const res = await fetch("/lms-api/reports/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...filters, kind, reason }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || "Could not make the file");
       const link = document.createElement("a");
