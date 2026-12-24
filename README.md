@@ -3,7 +3,7 @@
 ROTAGIF is a dedicated platform designed to equip African girls and women with AI literacy, digital skills, and leadership confidence. This web application serves as the primary hub for program discovery, community events, and an integrated Learning Management System (LMS) for registered students.
 
 ## 🚀 Technical Stack
-
+ll
 - **Framework**: [Next.js 16+](https://nextjs.org/) (App Router)
 - **Library**: [React 19](https://react.dev/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
