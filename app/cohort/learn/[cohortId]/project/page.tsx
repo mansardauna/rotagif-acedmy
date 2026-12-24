@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/cohort/api";
 import { useCohortApi } from "@/lib/cohort/learn";
 import { formData, label, when } from "@/lib/cohort/format";
-import PageHead from "@/components/cohort/PageHead";
+import Icon from "@/components/cohort/Icon";
 import { Field, Loading, Notice, Pill } from "@/components/cohort/ui";
 
 type Milestone = { title: string; status: "todo" | "doing" | "done" };
@@ -24,12 +24,19 @@ const SHOWCASE_SAYS: Record<string, string> = {
   declined: "Your page was not published.",
 };
 
+// Suggested checkpoints for a new project. They are only saved when the learner saves or ticks one.
+const STARTER: Milestone[] = [
+  "Write down the problem and who has it", "Talk to two people who have the problem", "Sketch your first idea",
+  "Build a first version", "Test it with someone and improve it", "Hand it in for review",
+].map((title) => ({ title, status: "todo" }));
+
 export default function ProjectPage() {
   const { cohortId, data, error } = useCohortApi<{ project: Project }>("/project");
   const [p, setP] = useState<Project | null>(null);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [say, setSay] = useState<{ text: string; bad?: boolean } | null>(null);
-  useEffect(() => { if (data) { setP(data.project); setMilestones(data.project.milestones); } }, [data]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- copy the loaded project into editable state
+  useEffect(() => { if (data) { setP(data.project); setMilestones(data.project.milestones.length ? data.project.milestones : STARTER); } }, [data]);
   if (!p) return <Loading error={error} />;
 
   const base = `/learn/${cohortId}/project`;
@@ -44,10 +51,21 @@ export default function ProjectPage() {
     run(() => api(base, "PUT", { title: f.title, problem: f.problem, description: f.description, milestones: milestones.filter((m) => m.title.trim()), version: p.version }), "Saved.");
   };
   const post = (path: string, ok: string, body: unknown = {}) => run(() => api(`${base}${path}`, "POST", body), ok);
+  // Ticking a checkpoint saves straight away, like a checklist.
+  const tick = (i: number) => {
+    const next = milestones.map((m, j) => (j === i ? { ...m, status: m.status === "done" ? "todo" : "done" } as Milestone : m));
+    setMilestones(next);
+    run(() => api(base, "PUT", { title: p.title, problem: p.problem, description: p.description, milestones: next.filter((m) => m.title.trim()), version: p.version }), "Checkpoint saved.");
+  };
+  const done = milestones.filter((m) => m.status === "done").length;
 
   return (
     <>
-      <PageHead title="My project" note={<>Status <Pill state={p.review === "draft" ? "pending" : p.review}>{label(p.review)}</Pill></>} />
+      <header className="page page-head !pb-0">
+        <p className="kicker">My project</p>
+        <h1 className="title mt-2">{p.title || "Name your project"}</h1>
+        <p className="mt-2 flex items-center gap-2 text-sm">Status <Pill state={p.review === "draft" ? "pending" : p.review}>{label(p.review)}</Pill></p>
+      </header>
       <div className="page grid gap-6 lg:grid-cols-[3fr_2fr]">
         <div className="grid content-start gap-6">
           {say && <Notice tone={say.bad ? "error" : "info"}>{say.text}</Notice>}
@@ -58,7 +76,7 @@ export default function ProjectPage() {
             </section>
           )}
           <form onSubmit={save} className="panel grid gap-4">
-            <h2 className="text-xl">About your project</h2>
+            <h2 className="text-base font-semibold">About your project</h2>
             <fieldset disabled={!editable} className="grid gap-4">
               <Field label="Title" name="title" defaultValue={p.title} maxLength={120} />
               <label className="text-sm font-semibold text-plum">What problem does it solve, and for whom?<textarea name="problem" className="field min-h-24" defaultValue={p.problem} /></label>
@@ -86,7 +104,7 @@ export default function ProjectPage() {
           </form>
 
           <section className="panel grid gap-4">
-            <h2 className="text-xl">Progress updates</h2>
+            <h2 className="text-base font-semibold">Progress updates</h2>
             <form onSubmit={(e) => { e.preventDefault(); const form = e.currentTarget; const f = formData(e); post("/updates", "Update added.", { note: f.note, links: f.link ? [f.link] : [] }).then(() => form.reset()); }} className="grid gap-3">
               <label className="text-sm font-semibold text-plum">What did you do this week?<textarea name="note" className="field min-h-20" minLength={3} required /></label>
               <Field label="Link (optional)" name="link" type="url" placeholder="https://" />
@@ -97,8 +115,27 @@ export default function ProjectPage() {
         </div>
 
         <div className="grid content-start gap-6">
+          <section className="panel">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-base font-semibold">Checkpoints</h2>
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/70">{done} of {milestones.length}</span>
+            </div>
+            {milestones.length === 0 ? <p className="mt-2 text-sm">Add milestones on the left to track your build step by step.</p> : (
+              <ul className="mt-3 grid gap-3">
+                {milestones.map((m, i) => m.title.trim() && (
+                  <li key={i}>
+                    <button type="button" disabled={!editable} onClick={() => tick(i)} className="flex items-start gap-3 text-left disabled:cursor-default">
+                      <span className="check mt-0.5" data-done={m.status === "done"} aria-hidden="true">{m.status === "done" && <Icon name="check" size={12} />}</span>
+                      <span className={m.status === "done" ? "text-ink/60 line-through" : "text-plum"}>{m.title}{m.status === "doing" && <span className="ml-2 text-xs text-brand-dark">In progress</span>}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-4 text-xs text-ink/80">Checkpoints help you and your facilitator see progress. Your project counts towards completion once it is handed in and approved.</p>
+          </section>
           <section className="panel grid gap-3">
-            <h2 className="text-xl">Evidence</h2>
+            <h2 className="text-base font-semibold">Evidence</h2>
             <p className="text-sm">Files stay private in the ROTAGI Google Drive folder you were given. Add a link to each file here; only you and staff can see them.</p>
             <ul className="grid gap-2">{p.evidence.map((e, i) => <li key={i}><a href={e.url} className="link" target="_blank" rel="noopener noreferrer">{e.label}</a></li>)}</ul>
             <form onSubmit={(e) => { e.preventDefault(); const form = e.currentTarget; post("/evidence", "Evidence added.", formData(e)).then(() => form.reset()); }} className="grid gap-3">
@@ -120,7 +157,7 @@ function Showcase({ p, onRequest, onWithdraw }: { p: Project; onRequest: (body: 
   const canAsk = p.review === "approved" && !["in_review", "guardian_pending", "published"].includes(status);
   return (
     <section className="panel grid gap-3">
-      <h2 className="text-xl">Public showcase</h2>
+      <h2 className="text-base font-semibold">Public showcase</h2>
       <p>{SHOWCASE_SAYS[status] ?? label(status)}</p>
       {p.showcase.url && <Link href={p.showcase.url} className="link">See your public page</Link>}
       {["in_review", "guardian_pending", "published"].includes(status) && <button className="btn-quiet justify-self-start" onClick={onWithdraw}>Take it down</button>}

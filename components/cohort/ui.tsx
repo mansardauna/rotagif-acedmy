@@ -12,7 +12,7 @@ export function Notice({ children, tone = "info" }: { children: React.ReactNode;
   );
 }
 
-export function Loading({ error }: { error: ApiError | null }) {
+export function Loading({ error = null }: { error?: ApiError | null }) {
   return (
     <div className="narrow">
       {error ? (

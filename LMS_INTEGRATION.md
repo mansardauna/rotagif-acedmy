@@ -129,6 +129,19 @@ projects, showcase and certificates) run inside rotagif.com under `/cohort`, the
 | `WEB_ORIGIN` | cohort portal API | `https://rotagif.com` |
 | `WEB_BASE_PATH` | cohort portal API | `/cohort` |
 
+The layout follows the SheBuilds Learning Edition reference named in the cohort PRD, in ROTAGI colours (`app/cohort/cohort.css`):
+a sidebar with grouped links and the account card at the bottom, a slim top bar with the page name, a page search (Ctrl K)
+and centred pages. Learners get Overview, My training, Sessions, Attendance, Progress and tasks, My project, Community (when
+turned on), Map, Resources, Certificate and Help. Staff see only the groups their roles allow. Administrators also get
+Help articles and "Earlier cohort portals": the old shared-PIN CMS (`components/admin/CohortProgramEditor.tsx`), which needs
+the main rotagif.com admin sign-in because its data lives on the main API.
+
+The learner map draws OpenStreetMap tiles with Leaflet (allowed in the CSP's `img-src`). Only adults who chose to share
+their city are counted, and a city with one person shows only in its state's count.
+
+Local test sign-in: with `NEXT_PUBLIC_COHORT_DEV_PASSWORD` in the untracked `.env.local` (the value from the portal's
+`server/src/seed.js`), `/cohort/login` shows one-click buttons for every seeded role under `next dev` only.
+
 Run it locally: in `rotagi-cohort-portal`, `WEB_ORIGIN=http://localhost:3000 WEB_BASE_PATH=/cohort npm run dev:api`,
 then `npm run dev` here and open http://localhost:3000/cohort.
 

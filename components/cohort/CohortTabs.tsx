@@ -21,21 +21,54 @@ const Td = ({ children, className = "" }: { children?: React.ReactNode; classNam
 type AppRow = { id: string; reference: string; name: string; status: string; child: boolean; possibleDuplicate: boolean; waiverWaiting: boolean; submittedAt: string };
 const APP_FILTERS = [["", "All"], ["submitted", "New"], ["shortlisted", "Shortlisted"], ["info_requested", "Info requested"], ["waitlisted", "Waiting list"], ["offered", "Offered"], ["waiver", "Waivers to decide"], ["accepted", "Confirmed"], ["enrolled", "Enrolled"], ["declined", "Declined"]];
 
+const BULK_MOVES = [["shortlisted", "Shortlist"], ["waitlisted", "Put on the waiting list"], ["offered", "Offer a place"], ["declined", "Decline"]];
+
 export function Applications({ id }: { id: string }) {
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const query = new URLSearchParams(Object.entries({ status, q }).filter(([, v]) => v)).toString();
-  const { data, error } = useApi<{ applications: AppRow[] }>(`/manage/cohorts/${id}/applications${query ? `?${query}` : ""}`);
+  const { data, error, reload } = useApi<{ applications: AppRow[] }>(`/manage/cohorts/${id}/applications${query ? `?${query}` : ""}`);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [result, setResult] = useState<{ text: string; bad?: boolean } | null>(null);
+  const { run, busy, problem } = useAction();
+  const toggle = (a: string) => setPicked((p) => (p.includes(a) ? p.filter((x) => x !== a) : [...p, a]));
+  // Bulk decisions (PRD AD-02): each one still goes through the same checks, emails and audit as a single decision.
+  async function bulk(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const to = String(f.get("to"));
+    const name = BULK_MOVES.find(([v]) => v === to)?.[1] ?? to;
+    if (!confirm(`${name}: ${picked.length} application${picked.length === 1 ? "" : "s"}? Applicants are emailed where that decision sends one.`)) return;
+    const r = await run<{ done: string[]; failed: { id: string; error: string }[] }>(`/manage/cohorts/${id}/applications/bulk-decide`, "POST", { ids: picked, to, note: f.get("note") || undefined });
+    if (!r) return;
+    const names = (ids: string[]) => ids.map((x) => data?.applications.find((a) => a.id === x)?.name ?? x);
+    setResult(r.failed.length
+      ? { bad: true, text: `${r.done.length} done. Not changed: ${r.failed.map((x) => `${names([x.id])[0]} (${x.error})`).join("; ")}` }
+      : { text: `${r.done.length} done.` });
+    setPicked([]); reload();
+  }
   return (
     <div className="grid gap-4">
+      {result && <Notice tone={result.bad ? "error" : "info"}>{result.text}</Notice>}
+      {problem && <Notice tone="error">{problem}</Notice>}
+      {picked.length > 0 && (
+        <form onSubmit={bulk} className="panel flex flex-wrap items-end gap-3 !py-4">
+          <p className="self-center font-semibold text-plum">{picked.length} selected</p>
+          <label className="text-sm font-semibold text-plum">Decision<select name="to" className="field">{BULK_MOVES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+          <label className="flex-1 text-sm font-semibold text-plum">Note to applicants (optional)<input name="note" className="field" /></label>
+          <button className="btn" disabled={busy}>Apply</button>
+          <button type="button" className="btn-quiet" onClick={() => setPicked([])}>Clear</button>
+        </form>
+      )}
       <div className="flex flex-wrap items-end gap-4">
         <label className="text-sm font-semibold text-plum">Show<select className="field" value={status} onChange={(e) => setStatus(e.target.value)}>{APP_FILTERS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
         <Field label="Search name, email or reference" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {!data ? <Loading error={error} /> : (
-        <Table head={["Reference", "Applicant", "Sent", "Status", "Flags"]}>
+        <Table head={["", "Reference", "Applicant", "Sent", "Status", "Flags"]}>
           {data.applications.map((a) => (
             <Row key={a.id}>
+              <Td><input type="checkbox" aria-label={`Select ${a.name}`} checked={picked.includes(a.id)} onChange={() => toggle(a.id)} /></Td>
               <Td><Link href={`/manage/applications/${a.id}`} className="link">{a.reference}</Link></Td>
               <Td className="font-semibold text-plum">{a.name}</Td>
               <Td>{day(a.submittedAt)}</Td>
@@ -171,7 +204,11 @@ export function Learners({ id }: { id: string }) {
 }
 
 // ---------- Tasks and hand-ins (PRD AS) ----------
-type TaskRow = { id: string; title: string; instructions: string; dueAt: string | null; answerType: string; required: boolean; published: boolean; submissions: Record<string, number> };
+type TaskRow = { id: string; title: string; instructions: string; dueAt: string | null; answerType: string; required: boolean; published: boolean; maxScore?: number | null; rubric?: { criterion: string; points: number }[]; submissions: Record<string, number> };
+// One rubric row per line, "What is checked | points".
+function parseRubric(text: string) {
+  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => { const [criterion, points] = l.split("|").map((x) => x.trim()); return { criterion, points: Number(points) || 0 }; });
+}
 
 export function Tasks({ id }: { id: string }) {
   const { data, error, reload } = useApi<{ tasks: TaskRow[] }>(`/teach/cohorts/${id}/tasks`);
@@ -180,7 +217,7 @@ export function Tasks({ id }: { id: string }) {
   const { run, problem, busy } = useAction();
   const [adding, setAdding] = useState(false);
   if (!data) return <Loading error={error} />;
-  const body = (t: Partial<TaskRow>) => ({ title: t.title, instructions: t.instructions, dueAt: t.dueAt ?? null, answerType: t.answerType, required: t.required, published: t.published });
+  const body = (t: Partial<TaskRow>) => ({ title: t.title, instructions: t.instructions, dueAt: t.dueAt ?? null, answerType: t.answerType, required: t.required, published: t.published, maxScore: t.maxScore ?? null, rubric: t.rubric ?? [] });
   return (
     <div className="grid gap-6">
       {problem && <Notice tone="error">{problem}</Notice>}
@@ -202,13 +239,18 @@ export function Tasks({ id }: { id: string }) {
           <form className="panel grid gap-4 sm:grid-cols-2" onSubmit={(e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
-            run(`/teach/cohorts/${id}/tasks`, "POST", { title: f.get("title"), instructions: f.get("instructions"), dueAt: toIso(String(f.get("dueAt") ?? "")), answerType: f.get("answerType"), required: f.get("required") === "on", published: f.get("published") === "on" })
+            const rubric = parseRubric(String(f.get("rubric") ?? ""));
+            const typedMax = f.get("maxScore") ? Number(f.get("maxScore")) : null;
+            const maxScore = rubric.length ? rubric.reduce((a, r) => a + r.points, 0) : typedMax;
+            run(`/teach/cohorts/${id}/tasks`, "POST", { title: f.get("title"), instructions: f.get("instructions"), dueAt: toIso(String(f.get("dueAt") ?? "")), answerType: f.get("answerType"), required: f.get("required") === "on", published: f.get("published") === "on", maxScore, rubric })
               .then((ok) => { if (ok) { setAdding(false); reload(); } });
           }}>
             <Field label="Title" name="title" required />
             <Field label="Due (optional)" name="dueAt" type="datetime-local" />
             <label className="text-sm font-semibold text-plum sm:col-span-2">Instructions<textarea name="instructions" className="field min-h-28" /></label>
             <label className="text-sm font-semibold text-plum">Learners answer with<select name="answerType" className="field" defaultValue="text_or_link"><option value="text_or_link">Text or a link</option><option value="text">Text</option><option value="link">A link</option></select></label>
+            <Field label="Out of (optional score)" name="maxScore" type="number" min={1} max={1000} />
+            <label className="text-sm font-semibold text-plum sm:col-span-2">Rubric (optional, one row per line: what is checked | points)<textarea name="rubric" className="field min-h-20" placeholder={"Explains who the user is | 4\nShows at least two interview quotes | 6"} /></label>
             <div className="grid gap-2 self-end"><label className="flex gap-2 text-sm"><input type="checkbox" name="required" defaultChecked />Required for the certificate</label><label className="flex gap-2 text-sm"><input type="checkbox" name="published" />Show to learners now</label></div>
             <button className="btn justify-self-start" disabled={busy}>Add task</button>
           </form>
@@ -216,7 +258,7 @@ export function Tasks({ id }: { id: string }) {
         <Table head={["Task", "Due", "Hand-ins", "Shown to learners"]}>
           {data.tasks.map((t) => (
             <Row key={t.id}>
-              <Td className="font-semibold text-plum">{t.title}{!t.required && <span className="block text-xs font-normal">optional</span>}</Td>
+              <Td className="font-semibold text-plum">{t.title}{!t.required && <span className="block text-xs font-normal">optional</span>}{t.maxScore != null && <span className="block text-xs font-normal">Scored out of {t.maxScore}{t.rubric?.length ? `, ${t.rubric.length}-row rubric` : ""}</span>}</Td>
               <Td>{t.dueAt ? when(t.dueAt) : "—"}</Td>
               <Td>{Object.entries(t.submissions).map(([k, v]) => `${v} ${k}`).join(", ") || "—"}</Td>
               <Td><button className="link" disabled={busy} onClick={() => run(`/teach/tasks/${t.id}`, "PUT", body({ ...t, published: !t.published })).then(reload)}>{t.published ? "Shown: hide" : "Hidden: show"}</button></Td>
@@ -349,6 +391,49 @@ export function Certificates({ id }: { id: string }) {
           </Row>
         ))}
         {data.learners.length === 0 && <Row><Td>No one is enrolled.</Td></Row>}
+      </Table>
+    </div>
+  );
+}
+
+// ---------- Community moderation (PRD CM-01, SA-01) ----------
+type ModPost = { id: string; author: string; staff: boolean; text: string; at: string; status: string; hiddenReason?: string; reports: { reason: string; at: string }[]; replies?: ModPost[]; parentId?: string | null };
+
+export function Community({ id }: { id: string }) {
+  const { data, error, reload } = useApi<{ posts: ModPost[] }>(`/teach/cohorts/${id}/community`);
+  const { run, problem, busy } = useAction();
+  const [show, setShow] = useState("attention");
+  if (!data) return <Loading error={error} />;
+  const flat = data.posts.flatMap((p) => [p, ...(p.replies ?? [])]);
+  const needs = (p: ModPost) => p.status === "pending" || p.status === "hidden" || p.reports.length > 0;
+  const list = show === "attention" ? flat.filter(needs) : flat;
+  const act = (p: ModPost, action: string) => {
+    const reason = action === "hide" ? prompt("Why is it hidden? (kept in the audit log)") ?? "" : undefined;
+    if (action === "hide" && !reason) return;
+    run(`/teach/community/${p.id}/moderate`, "POST", { action, ...(reason && { reason }) }).then(reload);
+  };
+  return (
+    <div className="grid gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="max-w-2xl text-sm">Posts by learners under 18 wait here until someone approves them. Three reports hide a post until it is looked at. There are no private messages.</p>
+        <label className="text-sm font-semibold text-plum">Show<select className="field" value={show} onChange={(e) => setShow(e.target.value)}><option value="attention">Needs a look</option><option value="all">Everything</option></select></label>
+      </div>
+      {problem && <Notice tone="error">{problem}</Notice>}
+      <Table head={["Post", "By", "Status", "Reports", ""]}>
+        {list.map((p) => (
+          <Row key={p.id}>
+            <Td className="max-w-md whitespace-pre-line">{p.text}{p.parentId && <span className="block text-xs">(a reply)</span>}</Td>
+            <Td>{p.author}{p.staff && " (staff)"}<span className="block text-xs">{when(p.at)}</span></Td>
+            <Td><Pill state={p.status === "visible" ? "accepted" : p.status === "hidden" ? "declined" : "pending"}>{p.status === "visible" ? "Visible" : p.status === "hidden" ? "Hidden" : "Waiting"}</Pill>{p.hiddenReason && <span className="block text-xs">{p.hiddenReason}</span>}</Td>
+            <Td>{p.reports.length ? p.reports.map((r, n) => <span key={n} className="block text-xs">{r.reason}</span>) : "—"}</Td>
+            <Td><div className="flex flex-wrap gap-2">
+              {p.status === "pending" && <button className="link" disabled={busy} onClick={() => act(p, "approve")}>Approve</button>}
+              {p.status !== "hidden" && <button className="link" disabled={busy} onClick={() => act(p, "hide")}>Hide</button>}
+              {p.status === "hidden" && <button className="link" disabled={busy} onClick={() => act(p, "restore")}>Restore</button>}
+            </div></Td>
+          </Row>
+        ))}
+        {list.length === 0 && <Row><Td>Nothing needs a look.</Td></Row>}
       </Table>
     </div>
   );

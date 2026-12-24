@@ -8,7 +8,7 @@ import { Field, Loading, Notice, Pill } from "./ui";
 type Ticket = { id: string; subject: string; status: string; messages: { text: string; staff: boolean; at: string }[]; updatedAt: string };
 
 // The learner's own help requests. Safety worries go to the separate concern form.
-export default function HelpDesk({ cohortId }: { cohortId?: string }) {
+export default function HelpDesk({ cohortId, compact = false }: { cohortId?: string; compact?: boolean }) {
   const { data, error, reload } = useApi<{ tickets: Ticket[] }>("/help/tickets");
   const [problem, setProblem] = useState("");
   const [sent, setSent] = useState(false);
@@ -29,11 +29,11 @@ export default function HelpDesk({ cohortId }: { cohortId?: string }) {
   }
 
   return (
-    <div className="page grid gap-6 lg:grid-cols-[2fr_3fr]">
+    <div className={compact ? "grid gap-6" : "page grid gap-6 lg:grid-cols-[2fr_3fr]"}>
       <div className="grid content-start gap-6">
-        <Notice><b>Worried about your safety or someone else&apos;s?</b> Do not use this form. <Link href="/concern" className="link">Report a concern</Link> goes straight to our Child Protection Officer.</Notice>
+        {!compact && <Notice><b>Worried about your safety or someone else&apos;s?</b> Do not use this form. <Link href="/concern" className="link">Report a concern</Link> goes straight to our Child Protection Officer.</Notice>}
         <form onSubmit={ask} className="panel grid gap-4">
-          <h2 className="text-xl">Ask for help</h2>
+          {!compact && <h2 className="text-xl">Ask for help</h2>}
           {sent && <Notice>Sent. We reply here, and by email if you have one.</Notice>}
           <Field label="What is it about?" name="subject" minLength={3} required />
           <label className="text-sm font-semibold text-plum">Tell us more<textarea name="text" className="field min-h-28" minLength={5} required /></label>
@@ -42,8 +42,8 @@ export default function HelpDesk({ cohortId }: { cohortId?: string }) {
         </form>
       </div>
       <section className="grid content-start gap-4">
-        <h2 className="text-xl">Your requests</h2>
-        {data.tickets.length === 0 && <p>None yet.</p>}
+        {(!compact || data.tickets.length > 0) && <h2 className="text-xl">Your requests</h2>}
+        {!compact && data.tickets.length === 0 && <p>None yet.</p>}
         {data.tickets.map((t) => (
           <details key={t.id} className="panel" open={t.status === "answered"}>
             <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2"><b className="text-plum">{t.subject}</b><Pill state={t.status === "answered" ? "accepted" : "pending"}>{label(t.status)}</Pill></summary>

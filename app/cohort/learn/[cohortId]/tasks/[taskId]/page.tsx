@@ -8,8 +8,8 @@ import PageHead from "@/components/cohort/PageHead";
 import { Loading, Notice, Pill } from "@/components/cohort/ui";
 
 type Task = {
-  task: { id: string; title: string; instructions: string; dueAt: string | null; answerType: "text" | "link" | "text_or_link"; required: boolean };
-  submission: { status: string; attempts: { text: string; link: string; at: string }[]; reviews: { outcome: string; feedback: string; at: string }[] } | null;
+  task: { id: string; title: string; instructions: string; dueAt: string | null; answerType: "text" | "link" | "text_or_link"; required: boolean; maxScore?: number | null; rubric?: { criterion: string; points: number }[] };
+  submission: { status: string; attempts: { text: string; link: string; at: string }[]; reviews: { outcome: string; feedback: string; at: string; score?: number | null; rubricScores?: number[] }[] } | null;
 };
 
 export default function TaskPage() {
@@ -36,7 +36,13 @@ export default function TaskPage() {
       <PageHead title={task.title} crumbs={[{ href: `/learn/${cohortId}/progress`, label: "Progress" }]} note={<>{task.dueAt ? `Due ${when(task.dueAt)}` : "No deadline"}{!task.required && " · optional"} {sub && <Pill state={sub.status} />}</>} />
       <div className="page grid gap-6 lg:grid-cols-[3fr_2fr]">
         <div className="grid content-start gap-6">
-          <section className="panel"><h2 className="text-xl">Instructions</h2><p className="mt-2 whitespace-pre-line">{task.instructions}</p></section>
+          <section className="panel"><h2 className="text-xl">Instructions</h2><p className="mt-2 whitespace-pre-line">{task.instructions}</p>
+            {(task.rubric?.length ?? 0) > 0 && (
+              <div className="mt-4"><p className="text-sm font-semibold text-plum">How it is marked</p>
+                <ul className="mt-1 grid gap-1 text-sm">{task.rubric!.map((r, n) => <li key={n} className="flex justify-between gap-3"><span>{r.criterion}</span><span>{r.points} points</span></li>)}</ul>
+              </div>
+            )}
+          </section>
           {canHandIn ? (
             <form onSubmit={submit} className="panel grid gap-4">
               <h2 className="text-xl">{sub ? "Hand in again" : "Hand in"}</h2>
@@ -50,7 +56,9 @@ export default function TaskPage() {
         <section className="panel grid content-start gap-3">
           <h2 className="text-xl">Feedback</h2>
           {!sub?.reviews.length ? <p>No feedback yet.</p> : sub.reviews.slice().reverse().map((r, i) => (
-            <div key={i} className="card"><p className="text-xs font-semibold">{when(r.at)} <Pill state={r.outcome} /></p><p className="mt-1 whitespace-pre-line">{r.feedback}</p></div>
+            <div key={i} className="card"><p className="text-xs font-semibold">{when(r.at)} <Pill state={r.outcome} />{r.score != null && <> · Score {r.score}{task.maxScore != null && ` / ${task.maxScore}`}</>}</p>
+              {r.rubricScores && task.rubric && r.rubricScores.length === task.rubric.length && <ul className="mt-1 grid gap-0.5 text-xs">{task.rubric.map((c, n) => <li key={n} className="flex justify-between gap-3"><span>{c.criterion}</span><span>{r.rubricScores![n]} / {c.points}</span></li>)}</ul>}
+              <p className="mt-1 whitespace-pre-line">{r.feedback}</p></div>
           ))}
           <Link href={`/learn/${cohortId}/help`} className="link">Stuck? Ask for help</Link>
         </section>
