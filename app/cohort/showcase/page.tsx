@@ -19,9 +19,9 @@ export default function Showcase() {
   }, [data, q, programme]);
   return (
     <div className="wrap py-12">
-      <p className="kicker">Showcase</p>
+      <p className="kicker">Project showcase</p>
       <h1 className="text-4xl">What our learners built</h1>
-      <p className="mt-2 max-w-2xl">Every page here was chosen by its maker, checked by ROTAGI staff and, for under-18s, agreed by a parent or guardian. Makers can take their page down at any time.</p>
+      <p className="mt-2 max-w-2xl">Discover approved learner projects. Every page here was chosen by its maker, checked by ROTAGI staff and, for under-18s, agreed by a parent or guardian. Makers can take their page down at any time.</p>
       {!data ? <Loading error={error} /> : data.projects.length === 0 ? <p className="mt-8">No projects are published yet.</p> : (
         <>
           <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -55,7 +55,7 @@ export function Split({ heading, note, logo = true, children }: { heading: strin
         {logo && (
           <Link href="/" className="relative mb-12 inline-flex items-center gap-2.5 lg:mb-20">
             <span className="grid size-10 place-items-center rounded-lg bg-white"><Image src="/cohort/logo.png" alt="" width={28} height={30} priority /></span>
-            <span className="font-display text-lg leading-none">ROTAGI<span className="block pt-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-white/80">Cohorts</span></span>
+            <span className="font-display text-lg leading-none">ROTAGI Academy<span className="block pt-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-white/80">SHE Tech Skills</span></span>
           </Link>
         )}
         <p className="relative font-display text-4xl leading-[1] !text-white sm:text-6xl">{heading}</p>

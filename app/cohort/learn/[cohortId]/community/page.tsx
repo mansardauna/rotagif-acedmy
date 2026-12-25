@@ -51,10 +51,11 @@ export default function Community() {
     <div className="page grid max-w-[46rem]! gap-6">
       <header>
         <p className="kicker">Community</p>
-        <h1 className="title mt-2">Ask your cohort</h1>
+        <h1 className="title mt-2">Learning community</h1>
         <p className="mt-1.5 text-sm">Questions and tips for everyone in your cohort. Staff read every post. Be kind, and never share your phone number, address or school. There are no private messages here. If someone makes you uncomfortable, <Link href="/concern" className="link">report a concern</Link>.</p>
       </header>
       {say && <Notice tone={say.bad ? "error" : "info"}>{say.text}</Notice>}
+      <h2 className="text-xl">Cohort discussion</h2>
       <form onSubmit={(e) => post(e)} className="panel grid gap-3">
         <label className="text-sm font-semibold text-plum">Start a question or share a tip<textarea name="text" className="field min-h-24" minLength={1} maxLength={2000} required /></label>
         <button className="btn justify-self-start">Post</button>

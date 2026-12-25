@@ -40,7 +40,7 @@ export default function Sessions() {
         <div className="flex flex-wrap gap-2">
           {live && s.joinUrl && <a href={s.joinUrl} target="_blank" rel="noopener noreferrer" className="btn"><Icon name="play" />Join now</a>}
           {!live && s.joinUrl && start > now && <a href={s.joinUrl} target="_blank" rel="noopener noreferrer" className="btn-quiet">Join link</a>}
-          {live && s.attendanceRequired && !s.attendance && <button className="btn-quiet" onClick={() => checkIn(s)}><Icon name="check" />I am here</button>}
+          {live && s.attendanceRequired && !s.attendance && <button className="btn-quiet" onClick={() => checkIn(s)}><Icon name="check" />Check in</button>}
           {s.recordingUrl && <a href={s.recordingUrl} target="_blank" rel="noopener noreferrer" className="btn-quiet"><Icon name="play" />Recording</a>}
           {s.materials.map((m) => <a key={m.url} href={m.url} target="_blank" rel="noopener noreferrer" className="btn-quiet">{m.label}</a>)}
         </div>
@@ -51,7 +51,7 @@ export default function Sessions() {
 
   return (
     <>
-      <PageHead title="Sessions" note={`Times are shown in ${data.timezone.replace("_", " ")} time.`}>
+      <PageHead title="Live sessions" note={`Times are shown in ${data.timezone.replace("_", " ")} time.`}>
         {DEMO_DATA
           ? <button className="btn-quiet" onClick={() => demoDownload("cohort", `/learn/${cohortId}/sessions.ics`)}><Icon name="calendar" />Add all to my calendar</button>
           : <a href={`/cohort-api/learn/${cohortId}/sessions.ics`} className="btn-quiet" download><Icon name="calendar" />Add all to my calendar</a>}

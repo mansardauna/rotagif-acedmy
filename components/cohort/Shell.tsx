@@ -9,7 +9,7 @@ import Icon, { type IconName } from "./Icon";
 import SiteHeader from "@/components/globalComp/Header";
 import SiteFooter from "@/components/globalComp/Footer";
 import Tour, { tourSeen } from "@/components/lms/Tour";
-import { learnerSteps, staffSteps, TOUR_DONE, tourWho } from "./tour";
+import { learnerSteps, staffSteps, TOUR_DONE, TOUR_START, tourWho } from "./tour";
 
 type User = { firstName: string; lastName: string; username?: string; email?: string; mfaRequired: boolean; roles: string[] };
 type MyCohort = { id: string; name: string; programme: string; communityEnabled?: boolean };
@@ -19,12 +19,12 @@ const PUBLIC = ["/", "/cohorts", "/application", "/pay", "/activate", "/showcase
 // Sign-in pages with the pink side panel, which carries its own logo.
 const SPLIT = ["/login", "/activate"];
 export const ROLE_NAMES: Record<string, string> = {
-  admin: "Administrator",
+  admin: "Admin",
   manager: "Programme Manager",
   facilitator: "Facilitator",
   editor: "Content Editor",
   viewer: "Report Viewer",
-  safeguarding: "Child Protection Officer",
+  safeguarding: "Child Protection",
   finance: "Finance",
   learner: "Participant",
 };
@@ -38,7 +38,7 @@ export const useViewer = () => useContext(Viewer);
 export const Brand = () => (
   <Link href="/" className="flex items-center gap-2">
     <Image src="/cohort/logo.png" alt="" width={24} height={26} priority />
-    <span className="font-display text-[1.02rem] leading-none text-plum">ROTAGI <span className="text-brand">Cohorts</span></span>
+    <span className="font-display text-[1.02rem] leading-none text-plum">ROTAGI Academy <span className="text-brand">SHE Tech Skills</span></span>
   </Link>
 );
 
@@ -79,8 +79,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       if (e.key === "Escape") { setOpenAt(null); setMenu(false); setSearching(false); }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearching((v) => !v); }
     };
+    const startTour = () => { setOpenAt(null); setTouring(true); };
     window.addEventListener("keydown", keys);
-    return () => { window.removeEventListener("keydown", keys); media.removeEventListener("change", sync); };
+    window.addEventListener(TOUR_START, startTour);
+    return () => { window.removeEventListener("keydown", keys); window.removeEventListener(TOUR_START, startTour); media.removeEventListener("change", sync); };
   }, []);
   // First visit for this person and role: the spotlight tour starts by itself, once.
   const whoForTour = user ? tourWho(user, Object.keys(ROLE_NAMES).find((r) => user.roles.includes(r)) ?? "learner") : "";
@@ -110,20 +112,22 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const groups: Group[] = [
     ...(cohort ? [{
       key: "learn", label: cohort.programme, items: [
-        it(base, "Overview", "home", { exact: true, tour: "nav-overview" }),
-        it(`${base}/training`, "My training", "book"),
+        // Named and ordered as in the approved SHE Tech Skills prototype.
+        it(base, "Dashboard", "home", { exact: true, tour: "nav-overview" }),
         it(`${base}/sessions`, "Sessions", "calendar", { tour: "nav-sessions" }),
         it(`${base}/attendance`, "Attendance", "tick", { tour: "nav-attendance" }),
-        it(`${base}/progress`, "Progress and tasks", "chart", { also: [`${base}/tasks/`], tour: "nav-progress" }),
-        it(`${base}/project`, "My project", "rocket", { tour: "nav-project" }),
+        it(`${base}/progress`, "Tasks", "chart", { also: [`${base}/tasks/`], tour: "nav-progress" }),
+        it(`${base}/project`, "Capstone", "rocket", { tour: "nav-project" }),
         ...(cohort.communityEnabled ? [it(`${base}/community`, "Community", "chat")] : []),
-        it(`${base}/map`, "Map", "pin"),
+        it(`${base}/certificate`, "Certificates", "award"),
+        it(`${base}/training`, "Learning content", "book"),
         it(`${base}/resources`, "Resources", "folder"),
-        it(`${base}/certificate`, "Certificate", "award"),
-        it(`${base}/help`, "Help", "help", { tour: "nav-help" }),
+        it(`${base}/map`, "Learners’ map", "pin"),
+        it(`${base}/help`, "Support", "help", { tour: "nav-help" }),
+        it("/settings", "Settings", "bell"),
       ],
     }] : []),
-    ...(user.roles.includes("learner") && !cohort ? [{ key: "mine", label: "Learning", items: [it("/dashboard", "My cohorts", "home")] }] : []),
+    ...(user.roles.includes("learner") && !cohort ? [{ key: "mine", label: "Learning", items: [it("/dashboard", "Dashboard", "home")] }] : []),
     ...(user.mfaRequired ? [{ key: "locked", label: `${roleName} tools`, items: [it("/security", "Set up two-step sign-in", "lock")] }] : []),
     ...(has("admin", "manager", "facilitator", "editor") ? [{
       key: "programme", label: "Programme", items: [
@@ -148,9 +152,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     }] : []),
   ];
   const support: Group = {
-    key: "support", label: "Support", items: [
+    key: "support", label: "More", items: [
       it("/concern", "Report a concern", "flag"),
-      it("/showcase", "Project showcase", "star"),
+      it("/#faq", "FAQs", "help"),
+      it("/showcase", "Showcase", "star"),
       ...(isStaff && !user.mfaRequired ? [it("/security", "Sign-in security", "lock")] : []),
     ],
   };
@@ -168,9 +173,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
       <aside id="sidebar" className={`fixed inset-y-0 left-0 z-40 flex w-[248px] flex-col border-r border-line bg-white print:hidden ${open ? "" : "max-lg:hidden"} ${collapsed ? "lg:hidden" : ""}`}>
         <div className="flex h-12 items-center justify-between gap-2 px-3">
-          <Link href="/dashboard" className="flex items-center gap-2" aria-label="ROTAGI Cohorts home">
+          <Link href="/dashboard" className="flex items-center gap-2" aria-label="SHE Tech Skills home">
             <Image src="/cohort/logo.png" alt="" width={22} height={24} priority />
-            <span className="font-display text-[1rem] leading-none text-plum">ROTAGI <span className="text-brand">Cohorts</span></span>
+            <span className="font-display text-[1rem] leading-none text-plum">SHE <span className="text-brand">Tech Skills</span></span>
           </Link>
           <span className="flex items-center">
             <button type="button" className="side-btn" data-tour={wide ? "search" : undefined} aria-label="Search pages" title="Search (Ctrl K)" onClick={() => setSearching(true)}><Icon name="search" size={16} /></button>
@@ -217,8 +222,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   </label>
                 )}
                 {isStaff && <Link href="/security" onClick={() => setMenu(false)} className="side-link"><Icon name="lock" size={16} />Sign-in security</Link>}
-                <Link href="/dashboard" onClick={() => setMenu(false)} className="side-link"><Icon name="home" size={16} />My dashboard</Link>
-                <Link href="/settings" onClick={() => setMenu(false)} className="side-link"><Icon name="bell" size={16} />Email reminders</Link>
+                <Link href="/dashboard" onClick={() => setMenu(false)} className="side-link"><Icon name="home" size={16} />Dashboard</Link>
+                <Link href="/settings" onClick={() => setMenu(false)} className="side-link"><Icon name="bell" size={16} />Settings</Link>
                 <button className="side-link w-full" onClick={() => { setMenu(false); setOpenAt(null); setTouring(true); }}><Icon name="play" size={16} />Take the tour again</button>
                 <button className="side-link w-full" onClick={() => api("/auth/logout", "POST", {}).then(() => location.assign(to("/login")))}>
                   <Icon name="exit" size={16} />Sign out
@@ -234,7 +239,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         {collapsed && <button type="button" className="side-btn max-lg:hidden" aria-label="Show the sidebar" title="Show the sidebar" onClick={toggleCollapsed}><Icon name="panel" size={16} /></button>}
         <p className="min-w-0 truncate text-[13px] font-semibold text-plum">
           {best && best.g.key !== "learn" && <span className="font-normal text-ink/70">{best.g.label} / </span>}
-          {best?.i.label ?? "ROTAGI Cohorts"}
+          {best?.i.label ?? "SHE Tech Skills"}
         </p>
         <button type="button" className="side-btn ml-auto lg:hidden" data-tour={wide ? undefined : "search"} aria-label="Search pages" onClick={() => setSearching(true)}><Icon name="search" size={16} /></button>
       </header>
@@ -296,7 +301,7 @@ function Website({ path, signedIn, children }: { path: string; signedIn: boolean
         <SiteHeader />
         <main id="main" className="lms flex min-h-screen flex-col bg-white pt-20 lg:pt-24">
           {children}
-          <p className="wrap mt-16 border-t border-line py-5 text-sm">Worried about something? <Link href="/concern" className="link">Report a concern</Link></p>
+          <SupportLine />
         </main>
         <SiteFooter />
       </>
@@ -309,16 +314,30 @@ function Website({ path, signedIn, children }: { path: string; signedIn: boolean
         <div className="border-b border-line bg-white print:hidden">
           <div className="wrap flex flex-wrap items-center justify-between gap-4 py-3">
             <Brand />
-            <div className="flex items-center gap-5 text-sm font-semibold">
+            <div className="flex flex-wrap items-center gap-5 text-sm font-semibold">
+              <Link href="/#tracks" className="text-plum hover:text-brand-dark">Learning tracks</Link>
               <Link href="/showcase" className="text-plum hover:text-brand-dark">Showcase</Link>
-              {signedIn ? <Link href="/dashboard" className="btn !min-h-9 !py-1">My dashboard</Link> : <Link href="/login" className="text-brand-dark hover:underline">Sign in</Link>}
-              <Link href="/" className="text-brand-dark hover:underline">← Cohorts home</Link>
+              {signedIn ? <Link href="/dashboard" className="btn !min-h-9 !py-1">Dashboard</Link> : <>
+                <Link href="/login" className="text-brand-dark hover:underline">Sign in</Link>
+                <Link href="/#cohorts" className="btn !min-h-9 !py-1">Apply</Link>
+              </>}
             </div>
           </div>
         </div>
       )}
       <div className="flex flex-1 flex-col">{children}</div>
-      {!split && <p className="wrap mt-16 border-t border-line py-5 text-sm print:hidden">Worried about something? <Link href="/concern" className="link">Report a concern</Link></p>}
+      {!split && <SupportLine />}
     </main>
+  );
+}
+
+// The footer line under every public page, as in the prototype: Report a concern and FAQs.
+function SupportLine() {
+  return (
+    <p className="wrap mt-16 flex flex-wrap gap-x-6 gap-y-2 border-t border-line py-5 text-sm print:hidden">
+      <span className="font-semibold text-plum">Reaching Out to African Girls Initiative</span>
+      <Link href="/concern" className="link">Report a concern</Link>
+      <Link href="/#faq" className="link">FAQs</Link>
+    </p>
   );
 }

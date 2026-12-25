@@ -10,7 +10,7 @@ export default function Resend() {
   const [problem, setProblem] = useState("");
   return (
     <form className="narrow grid gap-5" onSubmit={(e) => { e.preventDefault(); api<{ message: string }>("/applications/resend", "POST", formData(e)).then((r) => setSaid(r.message)).catch((err) => setProblem(err.message)); }}>
-      <h1 className="title">Find your application</h1>
+      <h1 className="title">Track your application</h1>
       <p>Enter your application reference (it starts RTG-) and the email on the application. We will email the link again.</p>
       {said ? <Notice>{said}</Notice> : (
         <>

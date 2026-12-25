@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/cohort/Link";
 
-export const metadata: Metadata = { title: "Privacy notice (draft) · ROTAGI Cohorts" };
+export const metadata: Metadata = { title: "Privacy notice (draft) · SHE Tech Skills" };
 
 // DRAFT wording for ROTAGI to review and approve. It describes what the portal does today; it makes no
 // legal claims, and every item marked "ROTAGI to confirm" needs a decision from the organisation.

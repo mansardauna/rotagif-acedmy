@@ -29,7 +29,7 @@ export default function Attendance() {
 
   return (
     <>
-      <PageHead title="Attendance" />
+      <PageHead title="Attendance" note="If you think a session was recorded wrongly, or you missed it for a good reason, send an attendance appeal from the table below." />
       <div className="page grid gap-6">
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat label="Attendance rate" value={f.rate == null ? "—" : `${f.rate}%`} note={`${f.attended} of ${f.denominator} counted sessions`} />
@@ -41,7 +41,7 @@ export default function Attendance() {
         {problem && <Notice tone="error">{problem}</Notice>}
         <div className="panel overflow-x-auto p-0 sm:p-0">
           <table className="w-full min-w-[36rem] text-left">
-            <thead className="bg-pale/50 text-sm text-plum"><tr><th className="p-3">Session</th><th className="p-3">Date</th><th className="p-3">Status</th><th className="p-3">Explanation</th></tr></thead>
+            <thead className="bg-pale/50 text-sm text-plum"><tr><th className="p-3">Session</th><th className="p-3">Date</th><th className="p-3">Status</th><th className="p-3">Attendance appeal</th></tr></thead>
             <tbody>
               {data.sessions.map((s) => (
                 <tr key={s.id} className="border-t border-plum/10 align-top">
@@ -53,13 +53,13 @@ export default function Attendance() {
                   </td>
                   <td className="p-3 text-sm">
                     {s.appeal ? (
-                      <p>{s.appeal.outcome ? <>{label(s.appeal.outcome)}{s.appeal.note && `: ${s.appeal.note}`}</> : "Sent, waiting for a decision"}</p>
+                      <p>{s.appeal.outcome ? <>{label(s.appeal.outcome)}{s.appeal.note && `: ${s.appeal.note}`}</> : "Appeal sent, waiting for a decision"}</p>
                     ) : s.canAppeal && (open === s.id ? (
                       <form onSubmit={(e) => appeal(e, s.id)} className="grid gap-2">
                         <label className="font-semibold text-plum">What happened?<textarea name="reason" className="field min-h-20" minLength={10} required /></label>
-                        <div className="flex gap-2"><button className="btn">Send</button><button type="button" className="btn-quiet" onClick={() => setOpen(null)}>Cancel</button></div>
+                        <div className="flex gap-2"><button className="btn">Submit appeal</button><button type="button" className="btn-quiet" onClick={() => setOpen(null)}>Cancel</button></div>
                       </form>
-                    ) : <button className="link" onClick={() => setOpen(s.id)}>Explain or dispute</button>)}
+                    ) : <button className="link" onClick={() => setOpen(s.id)}>Send an attendance appeal</button>)}
                   </td>
                 </tr>
               ))}

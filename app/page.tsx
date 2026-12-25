@@ -4,17 +4,17 @@ import Header from "@/components/globalComp/Header";
 import Footer from "@/components/globalComp/Footer";
 import ResetDemo from "@/components/ui/ResetDemo";
 
-// The entry page: this copy of the site holds ROTAGI Academy and the cohort portal, running on demo data.
+// The entry page: ROTAGI Academy and its two programmes, Pathways and SHE Tech Skills, running on demo data.
 const PARTS = [
   {
-    href: "/academy", kicker: "Self-paced", title: "ROTAGI Academy", image: "/home-hero.jpg",
+    href: "/academy", kicker: "Self-paced", title: "Pathways", image: "/home-hero.jpg",
     text: "Free online courses with video lessons, quizzes, badges and certificates, with dashboards for learners, instructors, approvers and administrators.",
-    signIn: "/login", cta: "Open the academy",
+    signIn: "/login", cta: "Open Pathways",
   },
   {
-    href: "/cohort", kicker: "Live training", title: "Cohort portal", image: "/cohort-hero.png",
-    text: "Live cohorts with a facilitator: applications, sessions and attendance, tasks, projects, community, payments, reports and safeguarding.",
-    signIn: "/cohort/login", cta: "Open the cohort portal",
+    href: "/cohort", kicker: "Cohorts", title: "SHE Tech Skills", image: "/cohort-hero.png",
+    text: "Instructor-led cohorts: applications, sessions and attendance, tasks, projects, community, payments, reports and safeguarding.",
+    signIn: "/cohort/login", cta: "Open SHE Tech Skills",
   },
 ];
 
@@ -27,7 +27,7 @@ export default function Home() {
           <p className="w-fit rounded-full bg-pink-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-pink-800">Demo · sample data</p>
           <h1 className="mt-5 max-w-4xl font-cal-sans text-5xl uppercase leading-[1.05] text-gray-900 sm:text-7xl">Learn. Build.<br /><span className="text-secondary">Get certified.</span></h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">
-            ROTAGI Academy and the ROTAGI cohort portal, for African girls and young women. Everything here runs on sample
+            ROTAGI Academy, for African girls and young women: Pathways (self-paced) and SHE Tech Skills (cohorts). Everything here runs on sample
             data in your own browser, so you can sign in as any role and try every feature.
           </p>
         </section>

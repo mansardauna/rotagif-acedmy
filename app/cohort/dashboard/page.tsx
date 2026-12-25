@@ -26,7 +26,11 @@ export default function Dashboard() {
   if (!cohorts) return <Preloader label="Finding your cohorts" />;
   return (
     <div className="page grid gap-6">
-      <h1 className="title">My cohorts</h1>
+      <header>
+        <p className="kicker">Participant workspace</p>
+        <h1 className="title">{viewer ? `Welcome, ${viewer.firstName}!` : "Welcome!"}</h1>
+        <p className="mt-1 text-sm">Choose a cohort to continue learning.</p>
+      </header>
       {cohorts.length === 0 ? <Notice>You are not in a cohort at the moment. <Link href="/" className="link">See open cohorts</Link></Notice> : (
         <ul className="grid gap-4 md:grid-cols-2">
           {cohorts.map((c) => (

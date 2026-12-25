@@ -34,13 +34,17 @@ export default function Help() {
   return (
     <div className="page grid max-w-[46rem]! gap-6">
       <header>
-        <p className="kicker">Help</p>
-        <h1 className="title mt-2">Help</h1>
+        <p className="kicker">Support</p>
+        <h1 className="title mt-2">Help and support</h1>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/concern" className="btn">Report a concern</Link>
+          <a href="#faqs" className="btn-quiet">FAQs</a>
+        </div>
       </header>
 
       {overview.data && (
         <section className="panel">
-          <h2 className="text-base font-semibold">Getting set up</h2>
+          <h2 className="text-base font-semibold">Get ready</h2>
           <ol className="mt-3 grid gap-2.5">
             {overview.data.ready.map((r, n) => (
               <li key={r.key} className="flex items-start gap-3">
@@ -52,14 +56,15 @@ export default function Help() {
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-sm"><b className="font-semibold text-plum">Good to know.</b> Your facilitator confirms attendance after each session, so it can show as &quot;Waiting for confirmation&quot; for a day or two. If a session is missed, the recording appears on the Sessions page when it is ready.</p>
+          <p className="mt-4 text-sm"><b className="font-semibold text-plum">Good to know.</b> Your facilitator confirms attendance after each session, so it can show as &quot;Waiting for confirmation&quot; for a day or two. If a session is missed, the recording appears on the Live sessions page when it is ready.</p>
         </section>
       )}
 
+      <h2 id="faqs" className="scroll-mt-24 text-xl">FAQs</h2>
       <label className="relative block">
-        <span className="sr-only">Search questions</span>
+        <span className="sr-only">Search FAQs</span>
         <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/60"><Icon name="search" size={16} /></span>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions" className="field mt-0! pl-9!" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search FAQs" className="field mt-0! pl-9!" />
       </label>
 
       {!faqs.data ? <Loading error={faqs.error} /> : sections.length === 0 ? (
@@ -79,7 +84,7 @@ export default function Help() {
       ))}
 
       <section className="grid gap-3 border-t border-line pt-6">
-        <h2 className="text-base font-semibold">Ask the team</h2>
+        <h2 className="text-base font-semibold">Support request</h2>
         <HelpDesk cohortId={cohortId} compact />
       </section>
       <p className="text-sm">Still stuck, or worried about someone&apos;s safety? <Link href="/concern" className="link">Report a concern</Link> goes straight to our Child Protection Officer.</p>

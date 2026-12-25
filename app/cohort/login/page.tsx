@@ -29,17 +29,17 @@ export default function Login() {
   }
 
   return (
-    <Split heading="Welcome back." note="Your sessions, tasks and project are where you left them.">
+    <Split heading="Welcome back." note="Sign in to continue your learning journey.">
     <form onSubmit={submit} className="grid max-w-sm gap-5">
-      <div><p className="kicker">ROTAGI Cohorts</p><h1 className="mt-2 text-3xl">Sign in to your cohort</h1><p className="mt-2 text-sm">Use the account you set up when your place was confirmed.</p></div>
+      <div><p className="kicker">ROTAGI Academy</p><h1 className="mt-2 text-3xl">SHE Tech Skills Portal</h1><p className="mt-2 text-sm">Welcome back. Sign in to continue your learning journey.</p></div>
       {error && <Notice tone="error">{error}</Notice>}
       <Field label="Email or username" name="login" autoComplete="username" required />
       <Field label="Password" name="password" type="password" autoComplete="current-password" required />
       {needCode && <Field label="Authenticator code" name="code" inputMode="numeric" autoComplete="one-time-code" required />}
       <button className="btn" disabled={busy}>Sign in →</button>
-      <Link href="/forgot" className="link justify-self-start">Forgot your password?</Link>
+      <Link href="/forgot" className="link justify-self-start">Forgot password</Link>
       {COHORT_DEMO_PASSWORD && <DemoAccounts accounts={TEST_ACCOUNTS} password={COHORT_DEMO_PASSWORD} busy={busy} onPick={(login) => signIn({ login, password: COHORT_DEMO_PASSWORD })} note="Staff accounts skip the authenticator step only where the test API allows it." />}
-      <p className="border-t border-line pt-5 text-sm">Not in a cohort yet? <Link href="/#cohorts" className="link">See cohorts and apply</Link></p>
+      <p className="border-t border-line pt-5 text-sm">Not in a cohort yet? <Link href="/#cohorts" className="link">Apply Now</Link></p>
     </form>
     </Split>
   );
@@ -47,7 +47,7 @@ export default function Login() {
 
 // Demo accounts for testers: the seeded test accounts, shown when lib/demoLogins.ts turns demo sign-in on.
 const TEST_ACCOUNTS = [
-  ["testlearner", "Participant"], ["testadmin", "Administrator"], ["testmanager", "Programme Manager"],
+  ["testlearner", "Participant"], ["testadmin", "Admin"], ["testmanager", "Programme Manager"],
   ["testfacilitator", "Facilitator"], ["testeditor", "Content Editor"], ["testviewer", "Report Viewer"],
   ["testsafeguard", "Child Protection"], ["testfinance", "Finance"],
 ] as const;

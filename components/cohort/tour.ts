@@ -1,26 +1,28 @@
 import type { TourStep } from "@/components/lms/Tour";
 
 // The narrated onboarding video for the cohort portal, shipped with the site (made from the real screens).
-export const COHORT_VIDEO = { src: "/cohort/onboarding.mp4", poster: "/cohort/onboarding-poster.jpg", title: "How ROTAGI Cohorts works" };
+export const COHORT_VIDEO = { src: "/cohort/onboarding.mp4", poster: "/cohort/onboarding-poster.jpg", title: "How SHE Tech Skills works" };
 
 // The tour remembers it has run per person and role. The overview waits for it before opening "Get ready".
 export const tourWho = (user: { username?: string; email?: string; firstName: string }, role: string) => `cohort:${user.username || user.email || user.firstName}:${role}`;
 export const TOUR_DONE = "cohort-tour-done";
+// Any page can start the tour again by sending this event (the overview's "Take a guided tour" button does).
+export const TOUR_START = "cohort-tour-start";
 
 // Steps point at elements marked data-tour="…"; a step whose element is not on screen is skipped
 // (on a phone the sidebar is closed, so the "menu" step speaks for it).
 export function learnerSteps(name: string): TourStep[] {
   return [
     { title: `Welcome, ${name}`, body: "This is where your cohort happens: live sessions, attendance, tasks, your project and your certificate. Here is a short video, then a quick look around.", video: COHORT_VIDEO },
-    { target: "menu", title: "Everything is in the menu", body: "Tap here for every page of your cohort: overview, sessions, attendance, tasks, your project, the map, help and your certificate. Your account and sign-out are at the bottom of the menu." },
-    { target: "nav-overview", title: "Your overview", body: "Your next step, your next live session, announcements and how you are doing, all on one page." },
-    { target: "nav-sessions", title: "Sessions", body: "Join links, dates in your own time, a calendar file to add every session, and recordings when you miss one." },
-    { target: "nav-attendance", title: "Attendance", body: "Your facilitator confirms who attended. If you were marked absent, you can explain why here." },
-    { target: "nav-progress", title: "Progress and tasks", body: "Hand in your tasks, read feedback and see exactly what you still need for your certificate." },
-    { target: "nav-project", title: "My project", body: "Plan your project with checkpoints, keep links to your work, and when it is approved, choose to show it on the public showcase." },
-    { target: "nav-help", title: "Help", body: "Search answers to common questions, or ask the programme team. Worried about safety? Report a concern from the menu." },
+    { target: "menu", title: "Everything is in the menu", body: "Tap here for every page of your cohort: dashboard, sessions, attendance, tasks, your capstone, certificates, support and settings. Your account and sign-out are at the bottom of the menu." },
+    { target: "nav-overview", title: "Your dashboard", body: "Your next step, your next live session, announcements and how you are doing, all on one page." },
+    { target: "nav-sessions", title: "Live sessions", body: "Join links, dates in your own time, a calendar file to add every session, and recordings when you miss one." },
+    { target: "nav-attendance", title: "Attendance", body: "Your facilitator confirms who attended. If you were marked absent, send an attendance appeal here." },
+    { target: "nav-progress", title: "Learning tasks", body: "Hand in your tasks, read feedback and see exactly what you still need for your certificate." },
+    { target: "nav-project", title: "Capstone", body: "Plan your capstone project with checkpoints, keep links to your work, and when it is approved, choose to show it on the public showcase." },
+    { target: "nav-help", title: "Support", body: "Search answers to common questions, or ask the programme team. Worried about safety? Report a concern from the menu." },
     { target: "search", title: "Find any page", body: "Search every page from here. On a keyboard, press Ctrl K." },
-    { target: "account", title: "Your account", body: "Switch cohort, choose your email reminders, take this tour again, or sign out." },
+    { target: "account", title: "Your account", body: "Switch cohort, open your settings, take this tour again, or sign out." },
   ];
 }
 
@@ -35,6 +37,6 @@ export function staffSteps(name: string, roleName: string): TourStep[] {
     { target: "nav-payments", title: "Payments", body: "Acceptance fees, waivers, refunds and the reconciliation export." },
     { target: "nav-reports", title: "Reports", body: "Applicants, enrolments, attendance and completions, with the counting rules beside each figure." },
     { target: "nav-concerns", title: "Concerns", body: "Safeguarding reports come only to you. Triage, record actions and escalate here." },
-    { target: "account", title: "Your account", body: "Sign-in security, email reminders, take this tour again, or sign out." },
+    { target: "account", title: "Your account", body: "Sign-in security, settings, take this tour again, or sign out." },
   ];
 }

@@ -16,7 +16,24 @@ type View = {
   canPay: boolean;
 };
 
-const STEPS = ["submitted", "offered", "accepted", "enrolled"];
+// The progress bar, in the programme's wording. Each step lists the statuses that have reached it.
+const STEPS: { name: string; reached: string[] }[] = [
+  { name: "Application received", reached: ["submitted", "shortlisted", "info_requested", "waitlisted", "offered", "accepted", "enrolled"] },
+  { name: "Under review", reached: ["shortlisted", "info_requested", "waitlisted", "offered", "accepted", "enrolled"] },
+  { name: "Offer received", reached: ["offered", "accepted", "enrolled"] },
+  { name: "Enrolled", reached: ["enrolled"] },
+];
+// What the applicant sees for each status the server sends.
+const NAMES: Record<string, string> = {
+  submitted: "Application received",
+  shortlisted: "Under review",
+  info_requested: "Under review",
+  waitlisted: "Under review",
+  offered: "Offer received",
+  accepted: "Offer accepted",
+  enrolled: "Enrolled",
+  declined: "Not selected",
+};
 const SAYS: Record<string, string> = {
   submitted: "We have your application. Staff read every one; we will email you when there is news.",
   shortlisted: "You are shortlisted. We will email you when there is news.",
@@ -71,24 +88,25 @@ export default function Application() {
     setBusy(false);
   }
 
-  const reached = STEPS.indexOf(app.status);
   return (
     <div className="narrow grid gap-6">
-      {search.get("new") && <Notice>Application sent. We emailed you this page&apos;s link: keep it private, it is how you follow your application.</Notice>}
       <div>
         <p className="kicker">Application {app.reference}</p>
-        <h1 className="title">{app.cohort.name}</h1>
-        <p className="mt-1 text-sm">{day(app.cohort.startsOn)} to {day(app.cohort.endsOn)}</p>
+        <h1 className="title">{search.get("new") ? "Application received" : "Application status"}</h1>
+        <p className="mt-1 text-sm">{app.cohort.name} · {day(app.cohort.startsOn)} to {day(app.cohort.endsOn)}</p>
       </div>
+      {search.get("new") && <Notice>We emailed you this page&apos;s link: keep it private, it is how you track your application.</Notice>}
 
       <ol className="grid grid-cols-4 gap-2 text-center text-xs font-semibold" aria-label="Application progress">
-        {STEPS.map((s, i) => (
-          <li key={s} className={`rounded-lg p-2 ${reached >= i ? "bg-brand text-white" : "bg-pale/50 text-plum"}`} aria-current={app.status === s ? "step" : undefined}>{label(s)}</li>
-        ))}
+        {STEPS.map((s, i) => {
+          const on = s.reached.includes(app.status);
+          const current = on && !STEPS[i + 1]?.reached.includes(app.status);
+          return <li key={s.name} className={`rounded-lg p-2 ${on ? "bg-brand text-white" : "bg-pale/50 text-plum"}`} aria-current={current ? "step" : undefined}>{s.name}</li>;
+        })}
       </ol>
 
       <section className="panel grid gap-3">
-        <h2 className="text-xl">Status: {label(app.statusLabel)}</h2>
+        <h2 className="text-xl">Status: {NAMES[app.status] ?? label(app.statusLabel)}</h2>
         <p>{SAYS[app.status] ?? ""}</p>
         {app.message && <p className="card whitespace-pre-line">{app.message}</p>}
       </section>
@@ -100,14 +118,15 @@ export default function Application() {
 
       {app.offer && app.status === "offered" && (
         <section className="panel grid gap-4">
-          <h2 className="text-xl">Accept your place</h2>
+          <h2 className="text-xl">Your cohort offer</h2>
+          <p>Review the schedule, conditions and any approved acceptance fee or waiver before confirming your place.</p>
           {app.offer.amount > 0 ? (
             <>
               <p>Acceptance fee: <b>{money(app.offer.amount, app.offer.currency)}</b>{app.offer.dueAt && <>, due by <b>{day(app.offer.dueAt)}</b></>}. If it is not paid by then, the offer lapses and the place goes to someone else.{" The payment provider adds its card processing fee on its own page, so the total you pay there is a little more than the fee."}</p>
               {app.offer.terms && <p className="text-sm">{app.offer.terms}</p>}
               {app.payment?.status === "pending" && <Notice>A payment was started and is not confirmed yet. If you paid, wait a minute and reload this page.</Notice>}
               {app.payment && ["failed", "cancelled"].includes(app.payment.status) && <Notice tone="error">Your last payment did not go through. You can try again.</Notice>}
-              {app.canPay && <button className="btn justify-self-start" onClick={pay} disabled={busy}>Pay {money(app.offer.amount, app.offer.currency)} securely</button>}
+              {app.canPay && <button className="btn justify-self-start" onClick={pay} disabled={busy}>Accept offer and pay {money(app.offer.amount, app.offer.currency)} securely</button>}
               {app.waiver ? (
                 <Notice>{!app.waiver.decided ? "Your waiver request is with the programme team. You do not need to pay while it is considered." : app.waiver.approved ? "Your waiver was approved." : "Your waiver request was not approved. You can still pay the fee."}</Notice>
               ) : app.offer.waiversOffered && (
@@ -125,6 +144,12 @@ export default function Application() {
       )}
 
       {app.payment?.status === "paid" && <Notice>Payment received: {money(app.payment.amount, app.payment.currency)} on {day(app.payment.paidAt)}. Reference {app.payment.reference}.</Notice>}
+      {app.status === "accepted" && (
+        <section className="panel grid gap-3">
+          <h2 className="text-xl">Complete enrolment</h2>
+          <p>Guardian consent where applicable, payment or waiver where applicable, and account activation are verified before access. Use the link we emailed you to set up your account.</p>
+        </section>
+      )}
       {app.status === "enrolled" && <a href={to("/login")} className="btn justify-self-start">Sign in</a>}
     </div>
   );

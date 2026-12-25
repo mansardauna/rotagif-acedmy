@@ -4,7 +4,6 @@ import Link from "@/components/cohort/Link";
 import { useApi } from "@/lib/cohort/api";
 import { day, money } from "@/lib/cohort/format";
 import { Loading } from "@/components/cohort/ui";
-import { useViewer } from "@/components/cohort/Shell";
 import CourseGrid from "@/components/cohort/CourseGrid";
 
 export type PublicCohort = {
@@ -30,28 +29,41 @@ const PROGRAMME_ART: [RegExp, string][] = [
 ];
 const artFor = (programme: string) => PROGRAMME_ART.find(([re]) => re.test(programme))?.[1];
 
-// How a place works, from application to certificate, as the portal runs it.
+// How a place works, from application to certificate, in the approved programme wording.
 const STEPS = [
-  { title: "Apply", text: "Choose a cohort and apply in a few minutes. No account is needed. Under 18? Name a parent or guardian." },
-  { title: "Hear back", text: "The programme team reviews every application and tells you their decision through your private link." },
-  { title: "Accept your place", text: "Accept the offer. Where there is an acceptance fee it is paid only now, and waivers are available." },
-  { title: "Learn live", text: "Join live sessions with a facilitator, hand in weekly tasks and keep track of your attendance." },
-  { title: "Build your project", text: "Make something real with support along the way. You choose whether to share it in the showcase." },
-  { title: "Get your certificate", text: "Meet the requirements and your certificate is issued, with a code anyone can check." },
+  { title: "Apply", text: "Choose your learning track and share your goals." },
+  { title: "Receive your outcome", text: "Our team reviews your application against programme criteria." },
+  { title: "Accept your place", text: "Successful applicants complete the enrolment steps in their offer." },
+  { title: "Learn live", text: "Join instructor-led sessions and collaborate with others." },
+  { title: "Build your project", text: "Put your skills into practice through project work." },
+  { title: "Earn your certificate", text: "Meet the programme completion requirements." },
+];
+
+const ELIGIBILITY = [
+  { title: "Who can apply", text: "African girls and young women. Specific age requirements depend on the cohort." },
+  { title: "Learning readiness", text: "Check the track’s experience and device requirements." },
+  { title: "Time commitment", text: "Be available for scheduled sessions and project work." },
+  { title: "Safeguarding", text: "Parent or guardian consent is required for participants under 18." },
 ];
 
 const BENEFITS = [
-  { title: "Guided curriculum", text: "Move from beginner to confident, one week at a time.", image: "/cohort-images/guided-curriculum.png" },
-  { title: "Hands-on projects", text: "Apply your skills to a real brief and build a portfolio that opens doors.", image: "/cohort-images/hands-on-projects.png" },
-  { title: "Mentorship and support", text: "Guidance from facilitators and mentors at every stage.", image: "/cohort-images/mentorship-support.jpg" },
-  { title: "Career readiness", text: "Workplace skills, a stronger CV and preparation for internships and freelancing.", image: "/cohort-images/career-readiness.jpg" },
-  { title: "Community", text: "Learn alongside girls and young women across Africa who share your goals.", image: "/cohort-images/community-networking.jpg" },
-  { title: "Certificate", text: "A ROTAGI certificate once you have met the programme requirements.", image: "/cohort-images/certificate-of-completion.jpg" },
+  { title: "Guided learning", text: "Learn with facilitators through structured sessions.", image: "/cohort-images/guided-curriculum.png" },
+  { title: "Practical experience", text: "Apply your skills to tasks and a capstone project.", image: "/cohort-images/hands-on-projects.png" },
+  { title: "Learning community", text: "Collaborate with peers and receive support.", image: "/cohort-images/community-networking.jpg" },
+  { title: "Career confidence", text: "Develop skills and evidence of your learning.", image: "/cohort-images/career-readiness.jpg" },
+  { title: "Mentorship", text: "Receive guidance as provided by your programme.", image: "/cohort-images/mentorship-support.jpg" },
+  { title: "Recognition", text: "Earn a certificate when completion requirements are met.", image: "/cohort-images/certificate-of-completion.jpg" },
+];
+
+const FAQ = [
+  { q: "How do I apply?", a: "Choose a track and submit the application when applications open." },
+  { q: "Do I need previous experience?", a: "Requirements are published for each cohort." },
+  { q: "Is there a programme fee?", a: "Any approved fees, waivers or sponsorship arrangements will be stated in the cohort offer." },
+  { q: "Will I receive a certificate?", a: "Certificates are awarded when the published completion requirements are met." },
 ];
 
 export default function Home() {
   const { data, error } = useApi<{ cohorts: PublicCohort[] }>("/cohorts");
-  const viewer = useViewer();
   const open = data?.cohorts.filter((c) => c.open) ?? [];
   return (
     <>
@@ -61,15 +73,14 @@ export default function Home() {
         <div aria-hidden="true" className="absolute inset-0 bg-[#41122B]/70" />
         <div className="relative z-10 w-full pb-16 md:pb-20">
           <div className="mx-auto flex w-full max-w-11/12 flex-col">
-            <p className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">ROTAGI SHE Tech Skills · Live cohorts</p>
+            <p className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">ROTAGI Academy · Instructor-led learning</p>
             <h1 className="mt-5 max-w-4xl text-5xl uppercase leading-[1.05] tracking-[-0.02em] !text-white sm:text-7xl">Learn together.<br /><span className="text-[#ffb3da]">Build something real.</span></h1>
             <div className="mt-4 flex w-full flex-col gap-8 md:flex-row md:items-end">
-              <p className="m-0 max-w-2xl text-base leading-[160%] text-white/80 md:text-lg">Live training in AI, digital and enterprise skills for African girls and young women. Join sessions with a facilitator and finish with a project of your own.</p>
+              <p className="m-0 max-w-2xl text-base leading-[160%] text-white/80 md:text-lg">Instructor-led AI and technology training for African girls and young women. Develop practical skills, collaborate with others and prepare for opportunities in the digital economy.</p>
               <div className="flex shrink-0 flex-wrap gap-3 md:ml-auto">
-                <a href="#cohorts" className="inline-flex items-center rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark">See cohorts and apply →</a>
-                {viewer
-                  ? <Link href="/dashboard" className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-black hover:bg-gray-100">My dashboard</Link>
-                  : <Link href="/login" className="inline-flex items-center rounded-full border border-white/60 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10">Sign in</Link>}
+                <a href="#cohorts" className="inline-flex items-center rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark">Apply Now</a>
+                <a href="#tracks" className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-black hover:bg-gray-100">Explore learning tracks</a>
+                <a href="#how" className="inline-flex items-center rounded-full border border-white/60 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10">How it works</a>
               </div>
             </div>
           </div>
@@ -78,9 +89,17 @@ export default function Home() {
 
       <Marquee />
 
+      <section className="wrap pt-20" aria-labelledby="about">
+        <h2 id="about" className="text-4xl leading-[1.05] sm:text-5xl">About SHE Tech Skills</h2>
+        <p className="mt-4 max-w-3xl text-[0.95rem] leading-relaxed sm:text-lg">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
+      </section>
+
       <section id="cohorts" className="wrap scroll-mt-28 pt-20" aria-labelledby="open">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><p className="kicker">Cohorts</p><h2 id="open" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">Find your cohort.</h2></div>
+          <div>
+            <h2 id="open" className="text-4xl leading-[1.05] sm:text-5xl">Upcoming cohorts</h2>
+            <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed">Discover upcoming training opportunities. Application dates, duration and availability will be announced once confirmed.</p>
+          </div>
           <p className="text-sm">Already applied? Open the link in your confirmation email. <Link href="/application" className="link">Lost it?</Link></p>
         </div>
         {!data ? <div className="mt-6"><Loading error={error} /></div> : data.cohorts.length === 0 ? (
@@ -107,8 +126,9 @@ export default function Home() {
                     </div>
                     {c.fee && <p className="text-sm">Acceptance fee {money(c.fee.amount, c.fee.currency)}, paid only if you are offered a place{c.fee.waiversOffered && ". Waivers are available"}.</p>}
                     {c.open && c.applicationsCloseAt && <p className="text-sm">Applications close {day(c.applicationsCloseAt)}.</p>}
-                    <div className="mt-auto pt-2">
-                      {c.open ? <Link href={`/cohorts/${c.slug}`} className="btn">See details and apply →</Link> : <span className="text-sm text-ink/70">Not taking applications</span>}
+                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+                      {c.open ? <Link href={`/cohorts/${c.slug}`} className="btn">Apply Now</Link> : <span className="text-sm text-ink/70">Not taking applications</span>}
+                      <a href="#eligibility" className="btn-quiet">Check eligibility</a>
                     </div>
                   </div>
                 </li>
@@ -119,17 +139,16 @@ export default function Home() {
         {data && data.cohorts.length > 0 && open.length === 0 && <p className="mt-6 text-sm">No cohort is taking applications right now. Please check back soon.</p>}
       </section>
 
-      {/* Every ROTAGI course, with which ones are taking applications and where to apply. Kept up to date by the
+      {/* Every ROTAGI learning track, with which ones are taking applications. Kept up to date by the
           content team in components/cohort/CourseGrid.tsx, alongside the cohorts the portal runs above. */}
       <div className="cohort-catalogue mt-10"><CourseGrid /></div>
 
-      <section className="wrap py-20" aria-labelledby="how">
-        <p className="kicker">How it works</p>
-        <h2 id="how" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">From application to certificate.</h2>
+      <section id="how" className="wrap scroll-mt-28 py-20" aria-labelledby="how-title">
+        <h2 id="how-title" className="text-4xl leading-[1.05] sm:text-5xl">How it works</h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="rounded-xl border border-line bg-white p-6">
-              <span className="grid size-10 place-items-center rounded-full bg-pale font-display text-lg text-brand-dark">{i + 1}</span>
+              <span className="grid size-10 place-items-center rounded-full bg-pale font-display text-lg text-brand-dark">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-xl">{s.title}</h3>
               <p className="mt-1 text-sm">{s.text}</p>
             </li>
@@ -137,10 +156,21 @@ export default function Home() {
         </ol>
       </section>
 
+      <section id="eligibility" className="wrap scroll-mt-28 pb-20" aria-labelledby="eligibility-title">
+        <h2 id="eligibility-title" className="text-4xl leading-[1.05] sm:text-5xl">Who can apply</h2>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ELIGIBILITY.map((e) => (
+            <li key={e.title} className="rounded-xl border border-line bg-white p-6">
+              <h3 className="text-xl">{e.title}</h3>
+              <p className="mt-1 text-sm">{e.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="bg-blush py-20" aria-labelledby="get">
         <div className="wrap">
-          <p className="kicker">What you get</p>
-          <h2 id="get" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">More than a class.</h2>
+          <h2 id="get" className="text-4xl leading-[1.05] sm:text-5xl">More than training</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map((b) => (
               <li key={b.title} className="overflow-hidden rounded-xl border border-line bg-white">
@@ -157,18 +187,34 @@ export default function Home() {
 
       <section className="wrap grid items-center gap-8 pt-20 md:grid-cols-[minmax(0,1fr)_auto]" aria-labelledby="show">
         <div>
-          <p className="kicker">Showcase</p>
-          <h2 id="show" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">See what our learners built.</h2>
-          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed">Final projects from past cohorts, shared with each learner&apos;s permission, and a guardian&apos;s for anyone under 18.</p>
+          <h2 id="show" className="text-4xl leading-[1.05] sm:text-5xl">See what our learners create</h2>
+          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed">Explore approved projects and discover how learners apply their skills to real challenges.</p>
         </div>
-        <Link href="/showcase" className="btn !min-h-11 !rounded-full !px-7">Visit the showcase →</Link>
+        <Link href="/showcase" className="btn !min-h-11 !rounded-full !px-7">Explore project showcase</Link>
+      </section>
+
+      <section className="wrap pt-20" aria-labelledby="stories">
+        <h2 id="stories" className="text-4xl leading-[1.05] sm:text-5xl">Learner stories</h2>
+        <p className="panel mt-8">Stories from ROTAGI alumni will appear here once they have been approved for sharing.</p>
+      </section>
+
+      <section id="faq" className="wrap scroll-mt-28 py-20" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="text-4xl leading-[1.05] sm:text-5xl">Frequently asked questions</h2>
+        <div className="mt-10 grid gap-3">
+          {FAQ.map((f) => (
+            <details key={f.q} className="rounded-xl border border-line bg-white p-5">
+              <summary className="cursor-pointer text-lg font-semibold text-plum">{f.q}</summary>
+              <p className="mt-2 text-sm">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </>
   );
 }
 
 // A big scrolling band under the hero. The words run twice so the loop has no gap; it stands still for anyone who prefers less motion.
-const BAND = ["Learn live", "Build a real project", "Reaching out to African girls", "AI and digital skills", "Proud participant"];
+const BAND = ["Live learning", "Practical projects", "Career development"];
 
 function Marquee() {
   const words = [...BAND, ...BAND];

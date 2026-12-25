@@ -14,10 +14,10 @@ export default function Forgot() {
           .then((r) => setMessage(r.message)).catch((x) => setMessage(x.message));
       }}
     >
-      <h1 className="title">Reset your password</h1>
+      <h1 className="title">Reset password</h1>
       {message && <Notice>{message}</Notice>}
       <Field label="Email" name="email" type="email" required />
-      <button className="btn">Send reset link</button>
+      <button className="btn">Request reset</button>
       <p className="text-sm">Learners who sign in with a username have no email to send a link to. Ask your programme manager or ROTAGI administrator to reset your password: they will give you a one-time link (or give it to your parent or guardian), which works once and expires after 24 hours.</p>
     </form>
   );

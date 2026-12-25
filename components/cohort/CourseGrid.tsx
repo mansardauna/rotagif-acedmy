@@ -137,13 +137,13 @@ export default function CourseGrid() {
   const selectedCourseData = COURSES.find(c => c.id === selectedCourse);
 
   return (
-    <section id="courses" className="py-20 px-5 md:px-10 max-w-[1260px] mx-auto w-full font-dm-sans bg-white">
+    <section id="tracks" className="scroll-mt-28 py-20 px-5 md:px-10 max-w-[1260px] mx-auto w-full font-dm-sans bg-white">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="text-3xl md:text-5xl font-cal-sans text-gray-900 mb-6 uppercase">
-          Explore Our Courses
+          Explore our learning tracks
         </h2>
         <p className="text-lg text-gray-600">
-          Choose a course below and apply for your place in the next cohort.
+          Build relevant skills, gain practical experience and prepare for opportunities in the digital economy.
         </p>
       </div>
 
@@ -179,7 +179,7 @@ export default function CourseGrid() {
                     rel="noopener noreferrer"
                     className="w-full text-center block py-3.5 rounded-xl font-semibold transition-all duration-300 border border-transparent bg-secondary text-white shadow-md shadow-secondary/20 hover:bg-secondary/90 hover:shadow-lg hover:-translate-y-0.5"
                   >
-                    Apply Now
+                    Explore track
                   </a>
                 ) : (
                   <button
@@ -238,7 +238,7 @@ export default function CourseGrid() {
                         rel="noopener noreferrer"
                         className="w-full text-center block py-3.5 rounded-xl font-semibold transition-all duration-300 border border-transparent bg-secondary text-white shadow-md shadow-secondary/20 hover:bg-secondary/90 hover:shadow-lg hover:-translate-y-0.5"
                       >
-                        Apply Now
+                        Explore track
                       </a>
                     ) : (
                       <button

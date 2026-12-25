@@ -33,25 +33,25 @@ export default function TaskPage() {
 
   return (
     <>
-      <PageHead title={task.title} crumbs={[{ href: `/learn/${cohortId}/progress`, label: "Progress" }]} note={<>{task.dueAt ? `Due ${when(task.dueAt)}` : "No deadline"}{!task.required && " · optional"} {sub && <Pill state={sub.status} />}</>} />
+      <PageHead title={task.title} crumbs={[{ href: `/learn/${cohortId}/progress`, label: "Learning tasks" }]} note={<>{task.dueAt ? `Due ${when(task.dueAt)}` : "No deadline"}{!task.required && " · optional"} {sub && <Pill state={sub.status} />}</>} />
       <div className="page grid gap-6 lg:grid-cols-[3fr_2fr]">
         <div className="grid content-start gap-6">
           <section className="panel"><h2 className="text-xl">Instructions</h2><p className="mt-2 whitespace-pre-line">{task.instructions}</p>
             {(task.rubric?.length ?? 0) > 0 && (
-              <div className="mt-4"><p className="text-sm font-semibold text-plum">How it is marked</p>
+              <div className="mt-4"><p className="text-sm font-semibold text-plum">Rubric</p>
                 <ul className="mt-1 grid gap-1 text-sm">{task.rubric!.map((r, n) => <li key={n} className="flex justify-between gap-3"><span>{r.criterion}</span><span>{r.points} points</span></li>)}</ul>
               </div>
             )}
           </section>
           {canHandIn ? (
             <form onSubmit={submit} className="panel grid gap-4">
-              <h2 className="text-xl">{sub ? "Hand in again" : "Hand in"}</h2>
+              <h2 className="text-xl">{sub ? "Submit again" : "Your submission"}</h2>
               {task.answerType !== "link" && <label className="text-sm font-semibold text-plum">Your answer<textarea name="text" className="field min-h-40" defaultValue={last?.text} required={task.answerType === "text"} /></label>}
               {task.answerType !== "text" && <label className="text-sm font-semibold text-plum">Link to your work (https://…)<input name="link" type="url" className="field" defaultValue={last?.link} required={task.answerType === "link"} /></label>}
               {problem && <Notice tone="error">{problem}</Notice>}
-              <button className="btn justify-self-start" disabled={busy}>Hand in</button>
+              <button className="btn justify-self-start" disabled={busy}>Submit task</button>
             </form>
-          ) : <Notice>{sub?.status === "accepted" ? "Accepted. Well done." : "Handed in. Your facilitator will review it."}</Notice>}
+          ) : <Notice>{sub?.status === "accepted" ? "Accepted. Well done." : "Submitted. Your facilitator will review it against the rubric."}</Notice>}
         </div>
         <section className="panel grid content-start gap-3">
           <h2 className="text-xl">Feedback</h2>

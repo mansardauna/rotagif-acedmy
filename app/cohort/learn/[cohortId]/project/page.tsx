@@ -48,7 +48,7 @@ export default function ProjectPage() {
   const save = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = formData(e);
-    run(() => api(base, "PUT", { title: f.title, problem: f.problem, description: f.description, milestones: milestones.filter((m) => m.title.trim()), version: p.version }), "Saved.");
+    run(() => api(base, "PUT", { title: f.title, problem: f.problem, description: f.description, milestones: milestones.filter((m) => m.title.trim()), version: p.version }), "Draft saved.");
   };
   const post = (path: string, ok: string, body: unknown = {}) => run(() => api(`${base}${path}`, "POST", body), ok);
   // Ticking a checkpoint saves straight away, like a checklist.
@@ -62,9 +62,9 @@ export default function ProjectPage() {
   return (
     <>
       <header className="page page-head !pb-0">
-        <p className="kicker">My project</p>
-        <h1 className="title mt-2">{p.title || "Name your project"}</h1>
-        <p className="mt-2 flex items-center gap-2 text-sm">Status <Pill state={p.review === "draft" ? "pending" : p.review}>{label(p.review)}</Pill></p>
+        <p className="kicker">Capstone project</p>
+        <h1 className="title mt-2">Your capstone project</h1>
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm"><b className="font-semibold text-plum">{p.title || "Name your project"}</b> · Status <Pill state={p.review === "draft" ? "pending" : p.review}>{label(p.review)}</Pill></p>
       </header>
       <div className="page grid gap-6 lg:grid-cols-[3fr_2fr]">
         <div className="grid content-start gap-6">
@@ -78,9 +78,9 @@ export default function ProjectPage() {
           <form onSubmit={save} className="panel grid gap-4">
             <h2 className="text-base font-semibold">About your project</h2>
             <fieldset disabled={!editable} className="grid gap-4">
-              <Field label="Title" name="title" defaultValue={p.title} maxLength={120} />
+              <Field label="Project title" name="title" defaultValue={p.title} maxLength={120} />
               <label className="text-sm font-semibold text-plum">What problem does it solve, and for whom?<textarea name="problem" className="field min-h-24" defaultValue={p.problem} /></label>
-              <label className="text-sm font-semibold text-plum">What are you making?<textarea name="description" className="field min-h-32" defaultValue={p.description} /></label>
+              <label className="text-sm font-semibold text-plum">Project summary<textarea name="description" className="field min-h-32" defaultValue={p.description} /></label>
               <div>
                 <p className="text-sm font-semibold text-plum">Milestones</p>
                 <ul className="mt-2 grid gap-2">
@@ -96,7 +96,7 @@ export default function ProjectPage() {
                 <button type="button" className="link mt-2" onClick={() => setMilestones([...milestones, { title: "", status: "todo" }])}>Add a milestone</button>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button className="btn">Save</button>
+                <button className="btn">Save draft</button>
                 <button type="button" className="btn-quiet" onClick={() => confirm("Hand in your project for review? You cannot edit it while it is being reviewed.") && post("/submit", "Handed in. Your facilitator will review it.")}>Hand in for review</button>
               </div>
             </fieldset>
@@ -159,6 +159,7 @@ function Showcase({ p, onRequest, onWithdraw }: { p: Project; onRequest: (body: 
     <section className="panel grid gap-3">
       <h2 className="text-base font-semibold">Public showcase</h2>
       <p>{SHOWCASE_SAYS[status] ?? label(status)}</p>
+      <p className="text-sm">Public publication requires learner permission, staff review and guardian consent where applicable.</p>
       {p.showcase.url && <Link href={p.showcase.url} className="link">See your public page</Link>}
       {["in_review", "guardian_pending", "published"].includes(status) && <button className="btn-quiet justify-self-start" onClick={onWithdraw}>Take it down</button>}
       {canAsk && !open && <button className="btn justify-self-start" onClick={() => setOpen(true)}>Show my project publicly</button>}
@@ -181,7 +182,7 @@ function Showcase({ p, onRequest, onWithdraw }: { p: Project; onRequest: (body: 
           <label className="text-sm font-semibold text-plum">What you built<textarea name="solution" className="field min-h-20" minLength={20} required /></label>
           <Field label="Skills you used (separate with commas)" name="skills" required />
           <label className="text-sm font-semibold text-plum">Screenshot links (optional, one per line, up to 4, https only, not Drive links)<textarea name="imageUrls" className="field min-h-16" placeholder="https://…" /></label>
-          <Field label="Demo link (optional, not a Drive link)" name="demoUrl" type="url" placeholder="https://" />
+          <Field label="Project link (optional, not a Drive link)" name="demoUrl" type="url" placeholder="https://" />
           <label className="flex gap-3 text-sm"><input type="checkbox" name="agreeRights" required /> This is my own work, and I agree to ROTAGI showing this page until I take it down.</label>
           <div className="flex gap-2"><button className="btn">Send for checking</button><button type="button" className="btn-quiet" onClick={() => setOpen(false)}>Cancel</button></div>
         </form>

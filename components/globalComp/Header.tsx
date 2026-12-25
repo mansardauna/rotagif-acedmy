@@ -8,8 +8,9 @@ import { usePathname } from "next/navigation";
 
 // The site header: this copy of the site holds only ROTAGI Academy and the cohort portal.
 const LINKS = [
-  { label: "Academy", href: "/academy" },
-  { label: "Cohorts", href: "/cohort" },
+  // ROTAGI Academy holds two programmes, named as management set them.
+  { label: "Pathways (Self-Paced)", href: "/academy" },
+  { label: "SHE Tech Skills (Cohorts)", href: "/cohort" },
 ];
 
 export default function Header() {
@@ -40,8 +41,8 @@ export default function Header() {
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg font-medium text-gray-900 hover:bg-pink-50">{l.label}</Link>
           ))}
-          <Link href="/cohort/login" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg font-medium text-gray-900 hover:bg-pink-50">Cohort sign-in</Link>
-          <Link href="/login" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-secondary px-6 py-3 text-center font-semibold uppercase text-white">Academy sign-in</Link>
+          <Link href="/cohort/login" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg font-medium text-gray-900 hover:bg-pink-50">SHE Tech Skills sign-in</Link>
+          <Link href="/login" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-secondary px-6 py-3 text-center font-semibold uppercase text-white">Pathways sign-in</Link>
         </nav>
       )}
     </header>

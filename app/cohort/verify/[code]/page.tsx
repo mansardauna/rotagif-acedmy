@@ -10,9 +10,9 @@ export default function Verify() {
   if (!data) return <Loading error={error} />;
   return (
     <div className="narrow grid gap-4">
-      <h1 className="title">Certificate check</h1>
+      <h1 className="title">Certificate verification</h1>
       {data.valid
-        ? <Notice>Genuine ROTAGI certificate: <b>{data.title}</b> ({data.programme}), awarded to <b>{data.name}</b> on {day(data.issuedAt)}.</Notice>
+        ? <Notice>Genuine ROTAGI certificate of completion: <b>{data.title}</b> ({data.programme}), awarded to <b>{data.name}</b> on {day(data.issuedAt)}.</Notice>
         : <Notice tone="error">This certificate was withdrawn by ROTAGI and is no longer valid.</Notice>}
     </div>
   );

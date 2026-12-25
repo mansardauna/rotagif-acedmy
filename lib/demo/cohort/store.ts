@@ -4,7 +4,7 @@ import { seed } from "./seed";
 import type { Db } from "./types";
 import { DAY } from "./util";
 
-export const store = createStore<Db>("cohort", 1, seed);
+export const store = createStore<Db>("cohort", 2, seed);
 export const db = () => store.db;
 
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;

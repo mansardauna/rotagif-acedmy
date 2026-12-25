@@ -1,9 +1,10 @@
 "use client";
 import Link from "@/components/cohort/Link";
+import { TOUR_START } from "@/components/cohort/tour";
 import { useCohortApi, type Figures, type Session } from "@/lib/cohort/learn";
 import { day, when } from "@/lib/cohort/format";
 import Icon from "@/components/cohort/Icon";
-import { Loading, Notice, Pill, Stat } from "@/components/cohort/ui";
+import { Loading, Notice, Pill } from "@/components/cohort/ui";
 import { useEffect, useState } from "react";
 import GetReady from "@/components/cohort/GetReady";
 import { useViewer } from "@/components/cohort/Shell";
@@ -44,20 +45,15 @@ export default function Overview() {
   return (
     <div className="page grid gap-6">
       <header>
-        <p className="kicker">{cohort.programme}</p>
-        <h1 className="title">Hello, {data.firstName}</h1>
-        <p className="mt-1 text-sm">{cohort.name} · {day(cohort.startsOn, tz)} to {day(cohort.endsOn, tz)}</p>
+        <p className="kicker">Participant workspace</p>
+        <h1 className="title">Welcome, {data.firstName}!</h1>
+        <p className="mt-1 text-sm">{cohort.name.startsWith(cohort.programme) ? cohort.name : `${cohort.programme} · ${cohort.name}`}</p>
+        <p className="text-xs text-ink/70">{day(cohort.startsOn, tz)} to {day(cohort.endsOn, tz)}</p>
       </header>
 
       {data.notices.filter((n) => n.urgent).map((n) => <Notice key={n.id} tone="error"><b>{n.title}.</b> {n.body}</Notice>)}
 
-      <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-        <section className="rounded-2xl bg-brand p-6 text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-pale">Your next step</p>
-          <p className="mt-2 font-display text-2xl">{data.nextAction.label}</p>
-          <Link href={data.nextAction.href} className="btn mt-5">Go <span aria-hidden="true">→</span></Link>
-        </section>
-
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
         <section className="panel grid content-start gap-2">
           <p className="kicker">Next live session</p>
           {next ? (
@@ -66,37 +62,50 @@ export default function Overview() {
               <p className="text-sm">{when(next.startsAt, tz)}{next.facilitators.length > 0 && ` · with ${next.facilitators.join(", ")}`}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {next.joinUrl && <a href={next.joinUrl} className="btn-quiet" target="_blank" rel="noopener noreferrer"><Icon name="play" />Join link</a>}
-                <Link href={`/learn/${cohortId}/sessions`} className="btn-quiet">All sessions</Link>
+                <Link href={`/learn/${cohortId}/sessions`} className="btn-quiet">All live sessions</Link>
               </div>
             </>
           ) : <p>No more sessions are scheduled.</p>}
         </section>
+
+        <section className="panel grid content-start gap-2">
+          <p className="kicker">Your progress</p>
+          <p className="font-display text-4xl text-plum">{progress.overall}%</p>
+          <p className="text-sm">{progress.tasks.accepted} of {progress.tasks.required} learning tasks accepted{progress.tasks.overdue ? ` · ${progress.tasks.overdue} overdue` : ""}</p>
+          <p className="text-sm">Attendance {progress.attendance.rate == null ? "—" : `${progress.attendance.rate}%`} · {progress.attendance.attended} of {progress.attendance.denominator} confirmed sessions</p>
+          <Link href={`/learn/${cohortId}/progress`} className="link text-sm">How this is worked out</Link>
+        </section>
+
+        <section className="panel grid content-start gap-2">
+          <p className="kicker">Capstone project</p>
+          <p><Pill state={progress.project} /></p>
+          <Link href={`/learn/${cohortId}/project`} className="btn-quiet justify-self-start">Open your capstone project</Link>
+        </section>
       </div>
 
-      {readyLeft.length > 0 && (
-        <button type="button" onClick={() => setReadyOpen(true)} className="panel flex w-full flex-wrap items-center gap-4 text-left hover:border-brand/40">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-pale text-brand-dark"><Icon name="rocket" size={20} /></span>
-          <span className="min-w-0 flex-1">
-            <b className="block font-semibold text-plum">Get ready: {data.ready.length - readyLeft.length} of {data.ready.length} done</b>
-            <span className="mt-1.5 block h-1.5 max-w-xs rounded-full bg-pale"><span className="block h-1.5 rounded-full bg-brand" style={{ width: `${((data.ready.length - readyLeft.length) / data.ready.length) * 100}%` }} /></span>
-          </span>
-          <span className="btn-quiet !min-h-9 !py-1 text-sm">Continue →</span>
-        </button>
-      )}
+      <section aria-labelledby="ready" className="grid gap-3">
+        <h2 id="ready" className="text-xl">Get ready</h2>
+        {readyLeft.length > 0 ? (
+          <button type="button" onClick={() => setReadyOpen(true)} className="panel flex w-full flex-wrap items-center gap-4 text-left hover:border-brand/40">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-pale text-brand-dark"><Icon name="rocket" size={20} /></span>
+            <span className="min-w-0 flex-1">
+              <b className="block font-semibold text-plum">{data.ready.length - readyLeft.length} of {data.ready.length} done</b>
+              <span className="mt-1.5 block h-1.5 max-w-xs rounded-full bg-pale"><span className="block h-1.5 rounded-full bg-brand" style={{ width: `${((data.ready.length - readyLeft.length) / data.ready.length) * 100}%` }} /></span>
+            </span>
+            <span className="btn-quiet !min-h-9 !py-1 text-sm">Continue →</span>
+          </button>
+        ) : <p className="text-sm">All done. You are ready for your live sessions.</p>}
+      </section>
       <GetReady cohort={cohort.name} steps={data.ready} open={readyOpen} onClose={() => setReadyOpen(false)} />
 
-      <section aria-labelledby="how" className="grid gap-4">
-        <h2 id="how" className="text-xl">How you are doing</h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          <Stat label="Overall" value={`${progress.overall}%`} note={<Link href={`/learn/${cohortId}/progress`} className="link">How this is worked out</Link>} />
-          <Stat label="Attendance" value={progress.attendance.rate == null ? "—" : `${progress.attendance.rate}%`} note={`${progress.attendance.attended} of ${progress.attendance.denominator} confirmed sessions`} />
-          <Stat label="Tasks accepted" value={`${progress.tasks.accepted}/${progress.tasks.required}`} note={progress.tasks.overdue ? `${progress.tasks.overdue} overdue` : "Nothing overdue"} />
-          <Stat label="Project" value={<Pill state={progress.project} />} />
-        </div>
+      <section className="rounded-2xl bg-brand p-6 text-white">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-pale">Your next step</p>
+        <p className="mt-2 font-display text-2xl">{data.nextAction.label}</p>
+        <span className="mt-5 flex flex-wrap gap-3"><Link href={data.nextAction.href} className="btn">Continue learning <span aria-hidden="true">→</span></Link><button type="button" className="btn-quiet" onClick={() => window.dispatchEvent(new Event(TOUR_START))}>Take a guided tour</button></span>
       </section>
 
       {data.missedUnexplained > 0 && (
-        <Notice>You were marked absent from {data.missedUnexplained} session{data.missedUnexplained > 1 ? "s" : ""}. Watch the recording on the <Link href={`/learn/${cohortId}/sessions`} className="link">sessions page</Link>, or <Link href={`/learn/${cohortId}/attendance`} className="link">explain an absence</Link>.</Notice>
+        <Notice>You were marked absent from {data.missedUnexplained} session{data.missedUnexplained > 1 ? "s" : ""}. Watch the recording on the <Link href={`/learn/${cohortId}/sessions`} className="link">Live sessions page</Link>, or <Link href={`/learn/${cohortId}/attendance`} className="link">send an attendance appeal</Link>.</Notice>
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">

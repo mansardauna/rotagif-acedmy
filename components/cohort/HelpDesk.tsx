@@ -33,16 +33,16 @@ export default function HelpDesk({ cohortId, compact = false }: { cohortId?: str
       <div className="grid content-start gap-6">
         {!compact && <Notice><b>Worried about your safety or someone else&apos;s?</b> Do not use this form. <Link href="/concern" className="link">Report a concern</Link> goes straight to our Child Protection Officer.</Notice>}
         <form onSubmit={ask} className="panel grid gap-4">
-          {!compact && <h2 className="text-xl">Ask for help</h2>}
+          {!compact && <h2 className="text-xl">Support request</h2>}
           {sent && <Notice>Sent. We reply here, and by email if you have one.</Notice>}
           <Field label="What is it about?" name="subject" minLength={3} required />
           <label className="text-sm font-semibold text-plum">Tell us more<textarea name="text" className="field min-h-28" minLength={5} required /></label>
           {problem && <Notice tone="error">{problem}</Notice>}
-          <button className="btn justify-self-start">Send</button>
+          <button className="btn justify-self-start">Send request</button>
         </form>
       </div>
       <section className="grid content-start gap-4">
-        {(!compact || data.tickets.length > 0) && <h2 className="text-xl">Your requests</h2>}
+        {(!compact || data.tickets.length > 0) && <h2 className="text-xl">Your support requests</h2>}
         {!compact && data.tickets.length === 0 && <p>None yet.</p>}
         {data.tickets.map((t) => (
           <details key={t.id} className="panel" open={t.status === "answered"}>

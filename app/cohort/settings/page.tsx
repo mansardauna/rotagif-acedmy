@@ -11,10 +11,11 @@ export default function Settings() {
   if (!data) return <Loading error={error} />;
   return (
     <>
-      <PageHead title="Email reminders" kicker="Settings" />
+      <PageHead title="Settings" kicker="" />
       <div className="page grid max-w-[46rem]! gap-4">
         {say && <Notice>{say}</Notice>}
         <section className="panel grid gap-3">
+          <h2 className="text-xl">Email notifications</h2>
           <label className="flex items-start gap-3">
             <input type="checkbox" className="mt-1" checked={data.reminders} onChange={async (e) => {
               await api("/auth/preferences", "PUT", { reminders: e.target.checked });

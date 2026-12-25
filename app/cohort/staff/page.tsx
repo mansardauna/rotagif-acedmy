@@ -1,7 +1,7 @@
 "use client";
 import Link from "@/components/cohort/Link";
 import { useApi } from "@/lib/cohort/api";
-import { useViewer } from "@/components/cohort/Shell";
+import { ROLE_NAMES, useViewer } from "@/components/cohort/Shell";
 import PageHead from "@/components/cohort/PageHead";
 import { Loading, Notice } from "@/components/cohort/ui";
 
@@ -12,9 +12,11 @@ export default function Today() {
   const viewer = useViewer();
   const { data, error } = useApi<Queues>("/admin/queues");
   if (!data) return <Loading error={error} />;
+  const key = Object.keys(ROLE_NAMES).find((r) => r !== "learner" && viewer?.roles.includes(r));
+  const role = key ? ROLE_NAMES[key] : "Staff";
   return (
     <>
-      <PageHead title={`Hello${viewer ? `, ${viewer.firstName}` : ""}`} note="What is waiting for you today." />
+      <PageHead title={`${role} dashboard`} kicker={`${role.toUpperCase()} workspace`} note={`${viewer ? `Welcome, ${viewer.firstName}. ` : ""}What is waiting for you today.`} />
       <div className="page grid gap-6">
         {data.queues.length === 0 ? <Notice>Nothing is waiting. Well done.</Notice> : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

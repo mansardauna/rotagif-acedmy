@@ -47,18 +47,35 @@ export default function Apply() {
     } catch (err) { setProblem((err as Error).message); setBusy(false); }
   }
 
+  const ages = `Ages ${c.minAge}${c.maxAge ? `–${c.maxAge}` : "+"} when the cohort starts. Parent or guardian consent is required for participants under 18.`;
+  const H3 = "text-lg text-plum";
+
   return (
     <div className="narrow grid gap-6">
       <div>
         <p className="kicker">{c.programme}</p>
         <h1 className="title">{c.name}</h1>
         <p className="mt-2">{c.summary}</p>
-        <p className="mt-2 text-sm">{day(c.startsOn)} to {day(c.endsOn)}{c.applicationsCloseAt && ` · applications close ${day(c.applicationsCloseAt)}`}</p>
+      </div>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        <li className="card"><h2 className="font-semibold text-plum">Learning format</h2><p className="mt-1 text-sm">Instructor-led sessions and practical projects</p></li>
+        <li className="card"><h2 className="font-semibold text-plum">Duration</h2><p className="mt-1 text-sm">{day(c.startsOn)} to {day(c.endsOn)}{c.applicationsCloseAt && `. Applications close ${day(c.applicationsCloseAt)}.`}</p></li>
+        <li className="card"><h2 className="font-semibold text-plum">Eligibility</h2><p className="mt-1 text-sm">{ages}</p></li>
+      </ul>
+      <div className="flex flex-wrap items-center gap-3">
+        {c.open && <a href="#apply" className="btn">Apply for this track</a>}
+        <Link href="/#tracks" className="btn-quiet">All tracks</Link>
       </div>
       {c.fee && <Notice>There is an acceptance fee of {money(c.fee.amount, c.fee.currency)}. You pay nothing now: it is only asked for if you are offered a place. The payment provider adds its card processing fee at checkout, so you pay a little more than this.{c.fee.waiversOffered && " You can ask for a waiver if the fee is a barrier."}</Notice>}
       {!c.open ? <Notice>Applications for this cohort are closed.</Notice> : (
-        <form onSubmit={submit} className="panel grid gap-5">
-          <h2 className="text-xl">Apply</h2>
+        <form id="apply" onSubmit={submit} className="panel grid scroll-mt-28 gap-5">
+          <div>
+            <p className="kicker">SHE Tech Skills</p>
+            <h2 className="mt-1 text-2xl">Apply for SHE Tech Skills</h2>
+            <p className="mt-2 text-sm">Take the next step towards building your technology skills. Tell us about yourself, your interests and what you hope to achieve through the programme.</p>
+          </div>
+
+          <h3 className={H3}>01 · Let&rsquo;s get to know you</h3>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="First name" name="firstName" autoComplete="given-name" required />
             <Field label="Last name" name="lastName" autoComplete="family-name" required />
@@ -75,15 +92,26 @@ export default function Apply() {
               <Field label="Their email" name="gEmail" type="email" required />
             </fieldset>
           )}
+
+          <h3 className={H3}>02 · Choose your learning track</h3>
+          <div className="text-sm">
+            <p className="font-semibold text-plum">Preferred learning track</p>
+            <p className="mt-1">{c.programme} · {c.name}</p>
+            <p className="mt-1"><Link href="/#tracks" className="link">Choose a different track</Link></p>
+          </div>
+
+          {c.questions.length > 0 && <h3 className={H3}>03 · Tell us about your learning goals</h3>}
           {c.questions.map((q) => (
             <label key={q.key} className="text-sm font-semibold text-plum">
               {q.label}{!q.required && " (optional)"}
               {q.long ? <textarea name={`q_${q.key}`} className="field min-h-32" required={q.required} maxLength={4000} /> : <input name={`q_${q.key}`} className="field" required={q.required} maxLength={4000} />}
             </label>
           ))}
+
+          <h3 className={H3}>{c.questions.length > 0 ? "04" : "03"} · Review and submit</h3>
           <label className="flex gap-3 text-sm"><input type="checkbox" name="acceptPrivacy" required /> I have read <Link href="/privacy" className="link" target="_blank">how ROTAGI uses the information in this form</Link> (draft notice), which is used to decide on applications and run the cohort.</label>
           {problem && <Notice tone="error">{problem}</Notice>}
-          <button className="btn justify-self-start" disabled={busy}>Send application</button>
+          <button className="btn justify-self-start" disabled={busy}>Submit application</button>
         </form>
       )}
     </div>

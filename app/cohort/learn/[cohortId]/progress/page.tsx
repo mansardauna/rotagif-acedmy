@@ -17,7 +17,7 @@ export default function ProgressPage() {
   const p = data.progress;
   return (
     <>
-      <PageHead title="Progress" />
+      <PageHead title="Learning tasks" note="Submit your tasks, read feedback against each rubric and see what you still need for your certificate of completion." />
       <div className="page grid gap-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <Stat label="Overall" value={`${p.overall}%`} />
@@ -27,16 +27,7 @@ export default function ProgressPage() {
         <p className="text-sm"><b>How the overall figure is worked out:</b> {p.overallFormula}</p>
 
         <section className="panel">
-          <h2 className="text-xl">Certificate requirements</h2>
-          <ul className="mt-3 grid gap-3">
-            {p.requirements.map((r) => <li key={r.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-plum/10 pb-3 last:border-0"><span><b className="text-plum">{r.label}</b><span className="block text-sm">{r.detail}</span></span><Pill state={r.state} /></li>)}
-          </ul>
-          {data.certificate ? <Notice>Your certificate has been issued. <Link href={`/learn/${cohortId}/certificate`} className="link">See it</Link></Notice>
-            : p.certificateReady && <p className="mt-3">Everything is met. Programme staff will check and issue your certificate.</p>}
-        </section>
-
-        <section className="panel">
-          <h2 className="text-xl">Tasks</h2>
+          <h2 className="text-xl">Your tasks</h2>
           <ul className="mt-3 grid gap-2">
             {p.tasks.list.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center justify-between gap-2">
@@ -46,6 +37,15 @@ export default function ProgressPage() {
             ))}
             {p.tasks.list.length === 0 && <li>No tasks yet.</li>}
           </ul>
+        </section>
+
+        <section className="panel">
+          <h2 className="text-xl">Certificate requirements</h2>
+          <ul className="mt-3 grid gap-3">
+            {p.requirements.map((r) => <li key={r.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-plum/10 pb-3 last:border-0"><span><b className="text-plum">{r.label}</b><span className="block text-sm">{r.detail}</span></span><Pill state={r.state} /></li>)}
+          </ul>
+          {data.certificate ? <Notice>Your certificate has been issued. <Link href={`/learn/${cohortId}/certificate`} className="link">See it</Link></Notice>
+            : p.certificateReady && <p className="mt-3">Everything is met. Programme staff will check and issue your certificate.</p>}
         </section>
       </div>
     </>
