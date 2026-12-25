@@ -5,6 +5,7 @@ import { useApi } from "@/lib/cohort/api";
 import { day, money } from "@/lib/cohort/format";
 import { Loading } from "@/components/cohort/ui";
 import CourseGrid from "@/components/cohort/CourseGrid";
+import Slider from "@/components/cohort/Slider";
 
 export type PublicCohort = {
   slug: string; programme: string; name: string; summary: string; startsOn: string; endsOn: string; timezone: string;
@@ -89,121 +90,144 @@ export default function Home() {
 
       <Marquee />
 
-      <section className="wrap pt-20" aria-labelledby="about">
-        <h2 id="about" className="text-4xl leading-[1.05] sm:text-5xl">About SHE Tech Skills</h2>
-        <p className="mt-4 max-w-3xl text-[0.95rem] leading-relaxed sm:text-lg">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
-      </section>
-
-      <section id="cohorts" className="wrap scroll-mt-28 pt-20" aria-labelledby="open">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="open" className="text-4xl leading-[1.05] sm:text-5xl">Upcoming cohorts</h2>
-            <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed">Discover upcoming training opportunities. Application dates, duration and availability will be announced once confirmed.</p>
+      <section className="wrap grid gap-10 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center" aria-labelledby="about">
+        <div>
+          <p className="kicker">SHE Tech Skills</p>
+          <h2 id="about" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">About SHE Tech Skills</h2>
+          <p className="mt-4 text-[0.95rem] leading-relaxed sm:text-lg">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#cohorts" className="btn">Apply Now</a>
+            <a href="#eligibility" className="btn-quiet">Check eligibility</a>
           </div>
-          <p className="text-sm">Already applied? Open the link in your confirmation email. <Link href="/application" className="link">Lost it?</Link></p>
         </div>
-        {!data ? <div className="mt-6"><Loading error={error} /></div> : data.cohorts.length === 0 ? (
-          <p className="panel mt-8">No cohorts are open right now. Please check back soon.</p>
-        ) : (
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {data.cohorts.map((c) => {
-              const art = artFor(`${c.programme} ${c.name}`);
-              return (
-                <li key={c.slug} className="flex flex-col overflow-hidden rounded-xl border border-line bg-white">
-                  {art ? (
-                    <div className="relative h-48 bg-blush">
-                      <Image src={art} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
-                      <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.open ? "bg-brand text-white" : "bg-white text-plum"}`}>{c.open ? "Applications open" : "In progress"}</span>
-                    </div>
-                  ) : <div className="cover !h-48"><span>{c.open ? "Applications open" : "In progress"}</span></div>}
-                  <div className="flex flex-1 flex-col gap-3 p-5">
-                    <p className="kicker">{c.programme}</p>
-                    <h3 className="text-xl">{c.name}</h3>
-                    <p className="line-clamp-3 text-sm">{c.summary}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="chip">{day(c.startsOn)} to {day(c.endsOn)}</span>
-                      <span className="chip">Ages {c.minAge}{c.maxAge ? `–${c.maxAge}` : "+"}</span>
-                    </div>
-                    {c.fee && <p className="text-sm">Acceptance fee {money(c.fee.amount, c.fee.currency)}, paid only if you are offered a place{c.fee.waiversOffered && ". Waivers are available"}.</p>}
-                    {c.open && c.applicationsCloseAt && <p className="text-sm">Applications close {day(c.applicationsCloseAt)}.</p>}
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                      {c.open ? <Link href={`/cohorts/${c.slug}`} className="btn">Apply Now</Link> : <span className="text-sm text-ink/70">Not taking applications</span>}
-                      <a href="#eligibility" className="btn-quiet">Check eligibility</a>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {data && data.cohorts.length > 0 && open.length === 0 && <p className="mt-6 text-sm">No cohort is taking applications right now. Please check back soon.</p>}
-      </section>
-
-      {/* Every ROTAGI learning track, with which ones are taking applications. Kept up to date by the
-          content team in components/cohort/CourseGrid.tsx, alongside the cohorts the portal runs above. */}
-      <div className="cohort-catalogue mt-10"><CourseGrid /></div>
-
-      <section id="how" className="wrap scroll-mt-28 py-20" aria-labelledby="how-title">
-        <h2 id="how-title" className="text-4xl leading-[1.05] sm:text-5xl">How it works</h2>
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="rounded-xl border border-line bg-white p-6">
-              <span className="grid size-10 place-items-center rounded-full bg-pale font-display text-lg text-brand-dark">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 text-xl">{s.title}</h3>
-              <p className="mt-1 text-sm">{s.text}</p>
+        <ul className="grid grid-cols-2 gap-4">
+          {BENEFITS.slice(0, 4).map((b, i) => (
+            <li key={b.title} className={`relative overflow-hidden rounded-xl ${i % 2 ? "mt-8" : ""}`}>
+              <div className="relative aspect-[4/5]"><Image src={b.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /></div>
+              <span className="absolute inset-x-3 bottom-3 rounded-lg bg-white/90 px-3 py-2 text-sm font-semibold text-plum backdrop-blur">{b.title}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      <section id="eligibility" className="wrap scroll-mt-28 pb-20" aria-labelledby="eligibility-title">
-        <h2 id="eligibility-title" className="text-4xl leading-[1.05] sm:text-5xl">Who can apply</h2>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {ELIGIBILITY.map((e) => (
+      {!data ? (
+        <section id="cohorts" className="wrap scroll-mt-28 py-20"><h2 className="text-4xl sm:text-5xl">Upcoming cohorts</h2><div className="mt-6"><Loading error={error} /></div></section>
+      ) : data.cohorts.length === 0 ? (
+        <section id="cohorts" className="wrap scroll-mt-28 py-20"><h2 className="text-4xl sm:text-5xl">Upcoming cohorts</h2><p className="panel mt-8">No cohorts are open right now. Please check back soon.</p></section>
+      ) : (
+        <Slider
+          id="cohorts"
+          kicker={open.length ? `${open.length} taking applications` : "Cohorts"}
+          title="Upcoming cohorts"
+          intro={<>Discover upcoming training opportunities. Application dates, duration and availability will be announced once confirmed. <span className="whitespace-nowrap">Already applied? <Link href="/application" className="link">Track your application</Link></span></>}
+          items={[...data.cohorts].sort((a, b) => Number(b.open) - Number(a.open))}
+          keyOf={(c) => c.slug}
+          render={(c) => {
+            const art = artFor(`${c.programme} ${c.name}`);
+            return (
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
+                <div className="relative h-48 bg-blush">
+                  {art ? <Image src={art} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover" /> : <div className="cover !h-48" />}
+                  <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.open ? "bg-brand text-white" : "bg-white text-plum"}`}>{c.open ? "Applications open" : "In progress"}</span>
+                </div>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <p className="kicker">{c.programme}</p>
+                  <h3 className="text-xl">{c.name}</h3>
+                  <p className="line-clamp-3 text-sm">{c.summary}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="chip">{day(c.startsOn)} to {day(c.endsOn)}</span>
+                    <span className="chip">Ages {c.minAge}{c.maxAge ? `–${c.maxAge}` : "+"}</span>
+                  </div>
+                  {c.fee && <p className="text-sm">Acceptance fee {money(c.fee.amount, c.fee.currency)}, paid only if you are offered a place{c.fee.waiversOffered && ". Waivers are available"}.</p>}
+                  {c.open && c.applicationsCloseAt && <p className="text-sm">Applications close {day(c.applicationsCloseAt)}.</p>}
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+                    {c.open ? <Link href={`/cohorts/${c.slug}`} className="btn">Apply Now</Link> : <span className="text-sm text-ink/70">Not taking applications</span>}
+                    <a href="#eligibility" className="btn-quiet">Check eligibility</a>
+                  </div>
+                </div>
+              </article>
+            );
+          }}
+        />
+      )}
+
+      <CourseGrid />
+
+      <Slider
+        id="how"
+        tone="blush"
+        kicker="From application to certificate"
+        title="How it works"
+        items={STEPS}
+        perView={4}
+        keyOf={(s) => s.title}
+        render={(s, i) => (
+          <div className="flex h-full flex-col rounded-xl border border-line bg-white p-6">
+            <span className="font-display text-5xl leading-none text-brand/25">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="mt-6 text-xl">{s.title}</h3>
+            <p className="mt-1 text-sm">{s.text}</p>
+          </div>
+        )}
+      />
+
+      <section id="eligibility" className="wrap scroll-mt-28 py-16 sm:py-20" aria-labelledby="eligibility-title">
+        <p className="kicker">Eligibility</p>
+        <h2 id="eligibility-title" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">Who can apply</h2>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ELIGIBILITY.map((e, i) => (
             <li key={e.title} className="rounded-xl border border-line bg-white p-6">
-              <h3 className="text-xl">{e.title}</h3>
+              <span className="grid size-9 place-items-center rounded-full bg-pale text-sm font-semibold text-brand-dark">{i + 1}</span>
+              <h3 className="mt-4 text-lg">{e.title}</h3>
               <p className="mt-1 text-sm">{e.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="bg-blush py-20" aria-labelledby="get">
-        <div className="wrap">
-          <h2 id="get" className="text-4xl leading-[1.05] sm:text-5xl">More than training</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFITS.map((b) => (
-              <li key={b.title} className="overflow-hidden rounded-xl border border-line bg-white">
-                <div className="relative h-44"><Image src={b.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" /></div>
-                <div className="p-5">
-                  <h3 className="text-xl">{b.title}</h3>
-                  <p className="mt-1 text-sm">{b.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+      <Slider
+        tone="blush"
+        kicker="What you get"
+        title="More than training"
+        items={BENEFITS}
+        keyOf={(b) => b.title}
+        render={(b) => (
+          <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
+            <div className="relative h-48"><Image src={b.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover" /></div>
+            <div className="p-5">
+              <h3 className="text-xl">{b.title}</h3>
+              <p className="mt-1 text-sm">{b.text}</p>
+            </div>
+          </article>
+        )}
+      />
+
+      <section className="wrap grid gap-5 py-16 sm:py-20 md:grid-cols-2" aria-label="Showcase and learner stories">
+        <div className="banner relative overflow-hidden rounded-2xl p-8 text-white sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">Project showcase</p>
+          <h2 id="show" className="mt-2 text-3xl leading-[1.05] !text-white sm:text-4xl">See what our learners create</h2>
+          <p className="mt-4 max-w-md text-white/85">Explore approved projects and discover how learners apply their skills to real challenges.</p>
+          <Link href="/showcase" className="mt-6 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-plum hover:bg-pale">Explore project showcase →</Link>
+        </div>
+        <div className="flex flex-col justify-between rounded-2xl border border-line bg-white p-8 sm:p-10">
+          <div>
+            <p className="kicker">Learner stories</p>
+            <h2 id="stories" className="mt-2 text-3xl leading-[1.05] sm:text-4xl">In their own words</h2>
+            <p className="mt-4">Stories from ROTAGI alumni will appear here once they have been approved for sharing.</p>
+          </div>
+          <p className="mt-6 text-sm">Are you a ROTAGI alumna? <a href="/contact" className="link">Get in touch</a> to share your story.</p>
         </div>
       </section>
 
-      <section className="wrap grid items-center gap-8 pt-20 md:grid-cols-[minmax(0,1fr)_auto]" aria-labelledby="show">
+      <section id="faq" className="wrap grid scroll-mt-28 gap-10 pb-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" aria-labelledby="faq-title">
         <div>
-          <h2 id="show" className="text-4xl leading-[1.05] sm:text-5xl">See what our learners create</h2>
-          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed">Explore approved projects and discover how learners apply their skills to real challenges.</p>
+          <p className="kicker">FAQs</p>
+          <h2 id="faq-title" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">Frequently asked questions</h2>
+          <p className="mt-4 text-sm">Something else on your mind? <Link href="/login" className="link">Sign in</Link> and ask through Support, or <Link href="/concern" className="link">report a concern</Link>.</p>
         </div>
-        <Link href="/showcase" className="btn !min-h-11 !rounded-full !px-7">Explore project showcase</Link>
-      </section>
-
-      <section className="wrap pt-20" aria-labelledby="stories">
-        <h2 id="stories" className="text-4xl leading-[1.05] sm:text-5xl">Learner stories</h2>
-        <p className="panel mt-8">Stories from ROTAGI alumni will appear here once they have been approved for sharing.</p>
-      </section>
-
-      <section id="faq" className="wrap scroll-mt-28 py-20" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="text-4xl leading-[1.05] sm:text-5xl">Frequently asked questions</h2>
-        <div className="mt-10 grid gap-3">
+        <div className="grid gap-3 self-start">
           {FAQ.map((f) => (
-            <details key={f.q} className="rounded-xl border border-line bg-white p-5">
-              <summary className="cursor-pointer text-lg font-semibold text-plum">{f.q}</summary>
+            <details key={f.q} className="group rounded-xl border border-line bg-white p-5 open:border-brand/40">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-plum">{f.q}<span className="text-brand transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
               <p className="mt-2 text-sm">{f.a}</p>
             </details>
           ))}

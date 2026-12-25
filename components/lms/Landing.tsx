@@ -5,16 +5,12 @@ import Link from "@/components/lms/Link";
 import { useApi } from "@/lib/lms/api";
 import { Notice } from "@/components/lms/ui";
 import { useWelcomeVideo, WelcomePlayer } from "@/components/lms/WelcomeVideo";
+import { getAllPrograms } from "@/lib/programs";
 
 type Course = { id: string; slug: string; title: string; summary: string; minAge: number; maxAge: number | null };
 
-// ROTAGI's four pathways, as named on rotagif.com.
-const pathways = [
-  { name: "She Ignite", art: "/lms/stages/ignite.svg", ages: "10–12", about: "First steps into technology and AI through hands-on activities." },
-  { name: "She Blossom", art: "/lms/stages/blossom.svg", ages: "13–15", about: "AI, coding and problem-solving through bigger team projects." },
-  { name: "She Blaze", art: "/lms/stages/blaze.svg", ages: "16–18", about: "Advanced AI, coding and leadership before higher study and work." },
-  { name: "She Ascend", art: "/lms/stages/ascend.svg", ages: "18–40", about: "AI, tech and leadership for careers and businesses." },
-];
+// ROTAGI's four pathways: the photos and words come from the pathway pages (lib/programs.ts).
+const pathways = getAllPrograms();
 
 export default function Landing() {
   const { data, error } = useApi<{ courses: Course[] }>("/courses");
@@ -60,19 +56,24 @@ export default function Landing() {
         <h2 id="paths" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">One road, four stages.</h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pathways.map((p, i) => (
-            <li key={p.name} className="flex flex-col overflow-hidden rounded-xl border border-line bg-white">
-              <div className="relative grid h-44 place-items-center bg-blush">
-                <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-plum">Stage {i + 1}</span>
-                <Image src={p.art} alt="" width={240} height={160} className="h-40 w-auto" />
-              </div>
-              <div className="p-5">
-                <span className="chip">Ages {p.ages}</span>
-                <h3 className="mt-3 text-xl">{p.name}</h3>
-                <p className="mt-1 text-sm">{p.about}</p>
-              </div>
+            <li key={p.slug}>
+              <Link href={`/programs/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-[0_10px_30px_-14px_rgb(16_24_40/0.22)]">
+                <span className="relative block h-48 overflow-hidden bg-blush">
+                  <Image src={p.detailImage} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-plum">Stage {i + 1}</span>
+                </span>
+                <span className="flex flex-1 flex-col p-5">
+                  <span className="chip self-start">{p.ageRange}</span>
+                  <span className="mt-3 font-display text-xl text-plum group-hover:text-brand-dark">{p.name}</span>
+                  <span className="mt-1 text-sm font-semibold text-brand-dark">{p.headline}</span>
+                  <span className="mt-1 line-clamp-4 text-sm">{p.tagline}</span>
+                  <span className="mt-auto pt-4 text-sm font-semibold text-brand-dark">Explore the pathway →</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ol>
+        <Link href="/programs" className="btn-quiet mt-8">Compare all four pathways</Link>
       </section>
 
       <section id="courses" className="wrap pb-4" aria-labelledby="open">

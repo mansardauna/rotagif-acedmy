@@ -18,7 +18,7 @@ export type User = { id: string; firstName: string; lastName: string; email?: st
 // Settings has a "take the tour again" button; it asks the shell to start the tour.
 export const TOUR_EVENT = "rotagi-academy-tour";
 
-const PUBLIC_ONLY = ["/login", "/register", "/join", "/forgot", "/reset", "/consent", "/verify", "/terms", "/privacy"];
+const PUBLIC_ONLY = ["/login", "/register", "/join", "/forgot", "/reset", "/consent", "/verify", "/terms", "/privacy", "/programs"];
 // Only roles that can be given and do something. There is no separate Assessor: the course instructor marks work.
 export const ROLE_NAMES: Record<string, string> = { admin: "Administrator", publisher: "Course Approver", author: "Instructor", safeguarding: "Child Protection Officer", viewer: "Report Viewer", learner: "Learner" };
 

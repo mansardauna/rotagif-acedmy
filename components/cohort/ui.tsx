@@ -58,6 +58,9 @@ export function Split({ heading, note, logo = true, children }: { heading: strin
             <span className="font-display text-lg leading-none">ROTAGI Academy<span className="block pt-1 font-sans text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-white/80">SHE Tech Skills</span></span>
           </Link>
         )}
+        <span className="relative mb-8 grid size-40 place-items-center rounded-full bg-white p-5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] sm:size-48">
+          <Image src="/brand/rotagi-head.png" alt="ROTAGI branded head" width={540} height={560} priority className="h-auto w-full" />
+        </span>
         <p className="relative font-display text-4xl leading-[1] !text-white sm:text-6xl">{heading}</p>
         <div className="relative my-6 h-1 w-16 rounded-full bg-white/70" />
         <p className="relative max-w-sm text-lg text-white/90">{note}</p>

@@ -45,3 +45,13 @@ body:has(.cohort-ui #sidebar) .asw-menu-btn { left: auto !important; right: 20px
 
 /* While a modal or the tour is open, the floating accessibility button steps aside so it never covers their buttons. */
 body:has([data-cohort-modal], [aria-labelledby="tour-title"]) .asw-menu-btn { display: none !important; }
+
+/* Slider arrows beside a section heading (components/cohort/Slider.tsx). */
+.slider-arrow {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+  border: 1px solid var(--color-line, #eadde4); background: #fff; color: var(--color-plum, #41122b);
+  transition: background-color .15s, border-color .15s, opacity .15s;
+}
+.slider-arrow:hover:not(:disabled) { background: var(--color-pale, #fde7f1); border-color: var(--color-brand, #d62d88); }
+.slider-arrow:disabled { opacity: .35; cursor: default; }
+.slider-arrow:focus-visible { outline: 2px solid var(--color-brand, #d62d88); outline-offset: 2px; }
