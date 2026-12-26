@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 // The site header: this copy of the site holds only ROTAGI Academy and the cohort portal.
 const LINKS = [
   // ROTAGI Academy holds two programmes, named as management set them.
-  { label: "Pathways (Self-Paced)", href: "/academy" },
+  { label: "Pathways (Self-Paced)", href: "/academy/programs" },
   { label: "SHE Tech Skills (Cohorts)", href: "/cohort" },
 ];
 

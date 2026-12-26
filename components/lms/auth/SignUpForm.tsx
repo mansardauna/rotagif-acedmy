@@ -64,7 +64,7 @@ export default function SignUpForm() {
   }
 
   return (
-    <Split logo heading="Your pass starts here." note="Ages 10 and up. Under 18? A parent or guardian says yes before your account opens.">
+    <Split logo heading="Your pass starts here." note="Ages 10 and up. Under 18? A parent or guardian must consent.">
       <form onSubmit={submit} className="grid max-w-md gap-5">
         <h1 className="text-3xl font-semibold">Create a learner account</h1>
         {error && <Notice tone="error">{error}</Notice>}

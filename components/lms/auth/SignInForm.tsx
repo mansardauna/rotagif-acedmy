@@ -35,7 +35,7 @@ export default function SignInForm() {
   }
 
   return (
-    <Split logo heading="Welcome back." note="Your lessons are where you left them.">
+    <Split logo heading="Welcome back." note="Continue your learning journey.">
       <form onSubmit={submit} className="grid max-w-sm gap-5">
         <h1 className="text-3xl font-semibold">Sign in</h1>
         {error && <Notice tone="error">{error}</Notice>}

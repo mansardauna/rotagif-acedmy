@@ -11,7 +11,7 @@ import { adminRoutes } from "./admin";
 import { concernRoutes } from "./concerns";
 import { reportRoutes } from "./reports";
 
-export const store = createStore("lms", 1, seed);
+export const store = createStore("lms", 2, seed);
 bindSource(() => store.db);
 
 export const server = createRouter();

@@ -32,10 +32,10 @@ const weekOf = (day: string) => {
   return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY_MS).toISOString().slice(0, 10);
 };
 const STAGES = [
-  { id: "ignite", name: "She Ignite", fits: (min: number) => min <= 12 },
-  { id: "blossom", name: "She Blossom", fits: (min: number) => min >= 13 && min <= 15 },
-  { id: "blaze", name: "She Blaze", fits: (min: number) => min >= 16 && min <= 17 },
-  { id: "ascend", name: "She Ascend", fits: (min: number) => min >= 18 },
+  { id: "ignite", name: "SHE Ignite", fits: (min: number) => min <= 12 },
+  { id: "blossom", name: "SHE Blossom", fits: (min: number) => min >= 13 && min <= 15 },
+  { id: "blaze", name: "SHE Blaze", fits: (min: number) => min >= 16 && min <= 17 },
+  { id: "ascend", name: "SHE Ascend", fits: (min: number) => min >= 18 },
 ];
 export function streaks(days: string[], today = new Date().toISOString().slice(0, 10)) {
   const weeks = new Set(days.map(weekOf));

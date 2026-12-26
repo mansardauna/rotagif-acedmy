@@ -4,6 +4,14 @@ import { useParams } from "next/navigation";
 import Link from "@/components/lms/Link";
 import { getAllPrograms, getProgramBySlug } from "@/lib/programs";
 
+// The prototype's one-line summary of each pathway.
+const LINES: Record<string, string> = {
+  "she-ignite": "Explore, discover and develop foundational skills.",
+  "she-blossom": "Develop practical skills, creativity and confidence.",
+  "she-blaze": "Build skills for future education and career opportunities.",
+  "she-ascend": "Develop professional and entrepreneurial capabilities.",
+};
+
 // One learning pathway, in the academy's own style.
 export default function Program() {
   const { slug } = useParams<{ slug: string }>();
@@ -26,11 +34,12 @@ export default function Program() {
       <Link href="/programs" className="link text-sm">← All pathways</Link>
 
       <header className="mt-6 max-w-3xl">
-        <p className="kicker">Stage {stage + 1} · {program.level}</p>
+        <p className="kicker">ROTAGI Academy · {program.ageRange.replace("-", "–")}</p>
         <h1 className="mt-2 text-4xl leading-[1.05] sm:text-6xl">{program.name}</h1>
-        <p className="mt-3 text-xl font-semibold text-brand-dark">{program.headline}</p>
+        <p className="mt-3 text-xl font-semibold text-brand-dark">{LINES[program.slug] ?? program.headline}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="chip">{program.ageRange}</span>
+          <span className="chip">Stage {stage + 1} · {program.level}</span>
+          <span className="chip">{program.headline}</span>
           <span className="chip">{program.duration === "Self-paced" ? "Online · self-paced" : program.duration}</span>
         </div>
       </header>
@@ -41,7 +50,9 @@ export default function Program() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
-          <p className="text-lg leading-relaxed">{program.tagline}</p>
+          <h2 className="text-2xl">About this pathway</h2>
+          <p className="mt-3 text-lg leading-relaxed">Age-appropriate learning opportunities across technology and other relevant subject areas.</p>
+          <p className="mt-4 leading-relaxed">{program.tagline}</p>
           <p className="mt-4 leading-relaxed">{program.description}</p>
           <p className="mt-4 text-sm">{program.schedule}.</p>
         </div>
@@ -49,13 +60,14 @@ export default function Program() {
           <p className="font-display text-xl text-plum">Ready to start?</p>
           <p className="mt-2 text-sm">Get your free learner pass to join the {program.name} courses as they open.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/register" className="btn">Get your learner pass →</Link>
-            <Link href="/#courses" className="btn-quiet">See courses</Link>
+            <Link href="/" className="btn">Explore courses</Link>
+            <Link href="/register" className="btn-quiet">Get your learner pass</Link>
           </div>
         </aside>
       </div>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
+      <h2 className="mt-12 text-2xl">Learning opportunities</h2>
+      <div className="mt-5 grid gap-5 md:grid-cols-3">
         {lists.map((l) => (
           <section key={l.title} className="rounded-xl border border-line bg-white p-6" aria-label={l.title}>
             <h2 className="text-xl">{l.title}</h2>

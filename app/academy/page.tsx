@@ -13,10 +13,10 @@ type Course = { id: string; slug: string; title: string; summary: string; minAge
 
 // ROTAGI's four pathways, as named on rotagif.com.
 const pathways = [
-  { name: "She Ignite", min: 10, max: 12 },
-  { name: "She Blossom", min: 13, max: 15 },
-  { name: "She Blaze", min: 16, max: 18 },
-  { name: "She Ascend", min: 19, max: 40 },
+  { name: "SHE Ignite", min: 10, max: 12 },
+  { name: "SHE Blossom", min: 13, max: 15 },
+  { name: "SHE Blaze", min: 16, max: 18 },
+  { name: "SHE Ascend", min: 19, max: 40 },
 ];
 const ages = (c: Course) => (c.maxAge ? `Ages ${c.minAge}–${c.maxAge}` : `Ages ${c.minAge}+`);
 
@@ -36,7 +36,7 @@ function Catalogue() {
 
   return (
     <>
-      <PageHead title="Course catalogue" note="Self-paced courses. Your place is saved as you go.">
+      <PageHead title="Explore available courses" note="Self-paced courses. Your place is saved as you go.">
         <label className="w-full sm:w-72"><span className="sr-only">Search courses</span>
           <input type="search" className="field" placeholder="Search courses" value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
@@ -55,7 +55,7 @@ function Catalogue() {
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {shown?.map((c) => (
             <li key={c.id}>
-              <CourseCard seed={c.slug} chip={ages(c)} title={c.title} text={c.summary} href={`/courses/${c.slug}`} action="View" meta={[["clock", "Self-paced"]]} />
+              <CourseCard seed={c.slug} chip={ages(c)} title={c.title} text={c.summary} href={`/courses/${c.slug}`} action="Get started" meta={[["clock", "Self-paced"]]} />
             </li>
           ))}
         </ul>

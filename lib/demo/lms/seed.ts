@@ -70,7 +70,7 @@ const COURSES: CourseDef[] = [
   },
   {
     slug: "science-is-everywhere", title: "Science Is Everywhere", minAge: 10, maxAge: 12, instructor: "funmi.adeyemi", published: true,
-    summary: "A She Ignite course for curious girls aged 10 to 12. Find the science in your garden, your kitchen and your mum's phone, and try a real experiment at home.",
+    summary: "A SHE Ignite course for curious girls aged 10 to 12. Find the science in your garden, your kitchen and your mum's phone, and try a real experiment at home.",
     modules: [
       ["Living things", [
         lesson("How plants make their own food", {
@@ -105,7 +105,7 @@ const COURSES: CourseDef[] = [
   },
   {
     slug: "discover-coding-with-scratch", title: "Discover Coding with Scratch", minAge: 13, maxAge: 15, instructor: "testinstructor", published: true,
-    summary: "A She Blossom course. Learn how computers think, then build your first animated story in Scratch, the free coding tool used by millions of young people. No experience needed.",
+    summary: "A SHE Blossom course. Learn how computers think, then build your first animated story in Scratch, the free coding tool used by millions of young people. No experience needed.",
     modules: [
       ["Thinking like a coder", [
         lesson("What is coding?", {
@@ -141,7 +141,7 @@ const COURSES: CourseDef[] = [
   },
   {
     slug: "python-first-steps", title: "Python Programming: First Steps", minAge: 16, maxAge: 18, instructor: "testinstructor", published: true,
-    summary: "A She Blaze course. Write real Python code from your first line to a small project you can show off: a market price calculator. Python powers data science, AI and many of the tech jobs coming to Lagos, Nairobi and Kigali.",
+    summary: "A SHE Blaze course. Write real Python code from your first line to a small project you can show off: a market price calculator. Python powers data science, AI and many of the tech jobs coming to Lagos, Nairobi and Kigali.",
     modules: [
       ["Getting started", [
         lesson("Why girls should code", {
@@ -222,7 +222,7 @@ const COURSES: CourseDef[] = [
   },
   {
     slug: "career-launchpad", title: "Career Launchpad: CVs, Interviews & Confidence", minAge: 19, maxAge: 40, instructor: "testinstructor", published: true,
-    summary: "A She Ascend course for young women ready for work, further study or their own business. Write a CV that gets read, prepare for interviews, and speak with confidence.",
+    summary: "A SHE Ascend course for young women ready for work, further study or their own business. Write a CV that gets read, prepare for interviews, and speak with confidence.",
     modules: [
       ["Getting ready", [
         lesson("Learn anything in 20 hours", {
@@ -252,7 +252,7 @@ const COURSES: CourseDef[] = [
   },
   {
     slug: "lead-out-loud", title: "Lead Out Loud: Leadership & Public Speaking", minAge: 16, maxAge: 18, instructor: "testinstructor", published: false,
-    summary: "A new She Blaze course, waiting for approval. Build the confidence to lead a club, run a meeting and give a short speech that people remember.",
+    summary: "A new SHE Blaze course, waiting for approval. Build the confidence to lead a club, run a meeting and give a short speech that people remember.",
     modules: [
       ["Finding your voice", [
         lesson("Confidence and body language", {

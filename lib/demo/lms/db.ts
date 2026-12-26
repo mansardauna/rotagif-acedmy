@@ -80,10 +80,10 @@ export const CONSENT_POLICY = "draft-1";
 export const ADULT_AGE = 18;
 export const MINIMUM_AGE = 10;
 export const PATHWAYS: Record<string, { name: string; min: number; max: number }> = {
-  ignite: { name: "She Ignite", min: 10, max: 12 },
-  blossom: { name: "She Blossom", min: 13, max: 15 },
-  blaze: { name: "She Blaze", min: 16, max: 18 },
-  ascend: { name: "She Ascend", min: 19, max: 40 },
+  ignite: { name: "SHE Ignite", min: 10, max: 12 },
+  blossom: { name: "SHE Blossom", min: 13, max: 15 },
+  blaze: { name: "SHE Blaze", min: 16, max: 18 },
+  ascend: { name: "SHE Ascend", min: 19, max: 40 },
 };
 
 export function ageOn(birthDate: string, when: Date | string = new Date()) {
@@ -132,6 +132,7 @@ export function audit(actorId: string | undefined, action: string, targetType?: 
 export const publicUser = (u: User) => ({
   id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, username: u.username, roles: u.roles,
   mfaEnabled: u.mfaEnabled, mfaRequired: twoStepRequired(u), linkedSite: false,
+  pathway: u.birthDate ? Object.entries(PATHWAYS).find(([, p]) => { const age = ageOn(u.birthDate!); return age >= p.min && age <= p.max; })?.[0] ?? null : null,
 });
 
 // ---- Who is asking ---------------------------------------------------------------------------------------------------

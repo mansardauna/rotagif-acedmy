@@ -11,13 +11,14 @@ import CourseCard from "@/components/lms/CourseCard";
 import { BarChart, Donut } from "@/components/lms/Charts";
 import Achievements from "@/components/lms/Achievements";
 import RoleHome, { type Overview } from "@/components/lms/RoleHome";
-import { ROLE_NAMES, useViewer } from "@/components/lms/Shell";
+import { ROLE_NAMES, TOUR_EVENT, useViewer } from "@/components/lms/Shell";
+import { PATHWAYS } from "@/lib/lms/age";
 
 type Data = {
   courses: { id: string; slug: string; title: string; total: number; completed: number; nextLesson: { id: string; title: string } | null }[];
   certificates: { code: string; courseTitle: string }[];
 };
-type Me = { id: string; firstName: string; lastName: string };
+type Me = { id: string; firstName: string; lastName: string; pathway?: string | null };
 
 // Finished only when there are lessons and every one is done: a course with nothing released yet is not finished.
 const courseState = (c: Data["courses"][number]) =>
@@ -77,8 +78,8 @@ function LearnerDashboard() {
     <div className="page grid gap-14 !pt-10">
       <div className="grid gap-6">
         <header>
-          <p className="kicker">Your learning space</p>
-          <h1 className="mt-2 text-[1.7rem] leading-tight sm:text-[2rem]">{me ? `Hello, ${me.firstName}. Ready to keep going?` : "Hello. Ready to keep going?"}</h1>
+          <p className="kicker">Learner dashboard</p>
+          <h1 className="mt-2 text-[1.7rem] leading-tight sm:text-[2rem]">{me ? `Welcome, ${me.firstName}!` : "Welcome!"}</h1>
           <p className="mt-2 max-w-3xl text-[0.9rem] leading-relaxed">Learn about technology and AI one lesson at a time, whenever it suits you. Finish a course and you get a certificate in your name that anyone can verify with its code.</p>
           <dl className="mt-4 flex flex-wrap gap-2">
             {stats.map(([icon, label, value]) => (
@@ -93,8 +94,9 @@ function LearnerDashboard() {
         <div className="relative flex flex-wrap items-center gap-4 overflow-hidden rounded-xl border border-brand/15 bg-blush py-4 pl-9 pr-4">
           <span aria-hidden="true" className="ribbon absolute inset-y-0 left-0 w-4" />
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm"><Icon name="award" /></span>
-          <p className="min-w-[14rem] flex-1 text-[0.9rem] text-plum"><b className="font-semibold">Proud participant.</b> Every course you complete adds a certificate to your collection.</p>
-          <Link href="/certificates" className="btn-quiet !min-h-8 !px-3.5 !text-[0.8rem]">View certificates</Link>
+          <p className="min-w-[14rem] flex-1 text-[0.9rem] text-plum"><b className="block font-semibold">Your learner pass</b>{[PATHWAYS.find((p) => p.id === me?.pathway)?.name, "Learner"].filter(Boolean).join(" · ")}</p>
+          <Link href="/pass" className="btn-quiet !min-h-8 !px-3.5 !text-[0.8rem]">View learner pass</Link>
+          <button type="button" className="btn-quiet !min-h-8 !px-3.5 !text-[0.8rem]" onClick={() => window.dispatchEvent(new Event(TOUR_EVENT))}>Take the guided tour</button>
         </div>
       </div>
 
@@ -112,11 +114,11 @@ function LearnerDashboard() {
 
       {current && (
         <section aria-labelledby="resume">
-          <h2 id="resume" className="mb-4 font-sans text-[0.95rem] !font-semibold">Continue your journey</h2>
+          <h2 id="resume" className="mb-4 font-sans text-[0.95rem] !font-semibold">Continue learning</h2>
           <div className="grid overflow-hidden rounded-xl border border-line sm:grid-cols-[12rem_minmax(0,1fr)]">
             <div className="grid place-items-center gap-2 bg-gradient-to-b from-pale to-blush p-6 max-sm:border-b sm:border-r border-line">
               <ProgressRing done={current.completed} total={current.total} size={128} />
-              <p className="text-[0.8rem] font-medium text-brand-dark">{current.completed} / {current.total} lessons</p>
+              <p className="text-[0.8rem] font-medium text-brand-dark">{current.total ? Math.round((current.completed / current.total) * 100) : 0}% complete · {current.completed} / {current.total} lessons</p>
             </div>
             <div className="grid content-start gap-4 p-6">
               <div>
@@ -125,7 +127,7 @@ function LearnerDashboard() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-brand/30 px-3.5 py-2.5">
                 <p className="flex min-w-0 items-center gap-3"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon name="play" size={14} /></span><span className="min-w-0 leading-tight"><span className="block text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-ink/60">Up next</span><b className="block truncate text-[0.88rem] font-semibold text-plum">{current.nextLesson!.title}</b></span></p>
-                <Link href={`/lessons/${current.nextLesson!.id}`} className="btn !min-h-8 !px-3.5 !text-[0.8rem]">Continue <Icon name="arrow" size={15} /></Link>
+                <Link href={`/lessons/${current.nextLesson!.id}`} className="btn !min-h-8 !px-3.5 !text-[0.8rem]">Continue course <Icon name="arrow" size={15} /></Link>
               </div>
               <Link href={`/courses/${current.slug}`} className="justify-self-start text-[0.82rem] font-medium text-brand-dark hover:underline">See all lessons in this course</Link>
             </div>

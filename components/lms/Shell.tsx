@@ -12,7 +12,7 @@ import SiteHeader from "@/components/globalComp/Header";
 import SiteFooter from "@/components/globalComp/Footer";
 import { silentSiteSignIn, skipSiteSignIn } from "@/lib/lms/site";
 
-export type User = { id: string; firstName: string; lastName: string; email?: string; username?: string; mfaRequired: boolean; mfaEnabled?: boolean; roles: string[]; linkedSite?: boolean };
+export type User = { id: string; firstName: string; lastName: string; email?: string; username?: string; mfaRequired: boolean; mfaEnabled?: boolean; roles: string[]; linkedSite?: boolean; pathway?: string | null };
 
 // The side menu is for signed-in people. Visitors, and the account screens, get the public website.
 // Settings has a "take the tour again" button; it asks the shell to start the tour.
@@ -91,7 +91,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const it = (href: string, label: string, also: string[] = []): NavItem => ({ href, label, also });
   const sections: Section[] = [
     { key: "home", label: "Dashboard", title: "Dashboard", icon: "home", items: [it("/dashboard", "Dashboard")] },
-    { key: "explore", label: "Courses", title: "Course catalogue", icon: "search", items: [it("/", "Course catalogue", ["/courses/", "/lessons/"])] },
+    { key: "explore", label: "Courses", title: "Explore courses", icon: "search", items: [it("/", "Explore available courses", ["/courses/", "/lessons/"])] },
     { key: "certs", label: "Certificates", title: "Certificates", icon: "award", items: [it("/certificates", "Certificates", ["/certificates/"])] },
     ...(user.mfaRequired ? [{ key: "locked", label: "Unlock", title: `${roleName} tools`, icon: "lock" as const, items: [it("/security", "Locked: set up two-step sign-in")] }] : []),
     ...(has("author") ? [{ key: "teach", label: "Teach", title: "My teaching", icon: "pencil" as const, items: [
@@ -201,8 +201,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 // The tour's steps. Only areas this person has are included; the tour also skips anything not on screen.
 const AREA_STEPS: Record<string, Omit<TourStep, "target">> = {
   home: { title: "Your dashboard", body: "Start here every time. It shows where you left off, your progress and anything waiting for you." },
-  explore: { title: "Find a course", body: "Browse every course open to you, filter by pathway and join with one click." },
-  certs: { title: "Your certificates", body: "Finish a course and its certificate appears here, with a code anyone can check." },
+  explore: { title: "Explore courses", body: "Browse every course open to you, filter by pathway and join with one click." },
+  certs: { title: "Certificates", body: "Finish a course and its certificate appears here, with a code anyone can check." },
   teach: { title: "Teach", body: "Write lessons, add YouTube videos and quizzes, follow your learners and review the work they send." },
   approve: { title: "Approve", body: "New and changed lessons wait here until you check and release them to learners." },
   admin: { title: "Administration", body: "Accounts, duplicate learners, the audit log and every course on the platform." },
@@ -216,17 +216,18 @@ function tourSteps(name: string, areas: string[], welcome: WelcomeMedia | null):
       ? { title: `Welcome to ROTAGI Academy, ${name}!`, body: "Watch this short video on how the academy works, then we will show you around.", video: welcome }
       : { title: `Welcome to ROTAGI Academy, ${name}!`, body: "Here is a quick look around so you always know where things are. It takes under a minute." },
     ...areas.filter((a) => AREA_STEPS[a]).map((a) => ({ target: `rail-${a}`, ...AREA_STEPS[a] })),
-    { target: "progress", title: "Your progress at a glance", body: "These charts show how much of each course you have done. They fill up as you finish lessons." },
+    { target: "progress", title: "Learning activities", body: "These charts show how much of each course you have done. They fill up as you finish lessons." },
     { target: "badges", title: "Streaks and badges", body: "Learn at least once a week to grow your streak, and earn a badge for each pathway stage you finish." },
-    { target: "rail-concern", title: "Worried about something?", body: "Report a concern at any time. Only child protection officers can read it." },
-    { target: "rail-settings", title: "Your settings", body: "Change your name, password, emails and data saver here. You can also take this tour again from Settings." },
+    { target: "rail-settings", title: "Settings", body: "Change your name, password, emails and data saver here. You can also take this tour again from Settings." },
+    { target: "rail-concern", title: "Report a concern", body: "Tell us at any time if something worried you or made you feel unsafe. Only child protection officers can read it." },
     { target: "account", title: "Your account", body: "Sign out here, or take this tour again whenever you like." },
   ];
 }
 
 function Website({ path, children }: { path: string; children: React.ReactNode }) {
-  // Only the academy landing page carries the main website's header and footer.
-  if (path === "/") {
+  // The public front of the academy (Learning Pathways, the pathway pages and the course catalogue) carries the
+  // main website's header and footer; every other page stands alone.
+  if (path === "/" || path === "/programs" || path.startsWith("/programs/")) {
     return (
       <>
         <SiteHeader />

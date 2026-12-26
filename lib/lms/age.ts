@@ -4,10 +4,10 @@ export const MINIMUM_AGE = 10;
 export const ADULT_AGE = 18;
 
 export const PATHWAYS = [
-  { id: "ignite", name: "She Ignite", min: 10, max: 12 },
-  { id: "blossom", name: "She Blossom", min: 13, max: 15 },
-  { id: "blaze", name: "She Blaze", min: 16, max: 18 },
-  { id: "ascend", name: "She Ascend", min: 19, max: 40 },
+  { id: "ignite", name: "SHE Ignite", min: 10, max: 12 },
+  { id: "blossom", name: "SHE Blossom", min: 13, max: 15 },
+  { id: "blaze", name: "SHE Blaze", min: 16, max: 18 },
+  { id: "ascend", name: "SHE Ascend", min: 19, max: 40 },
 ] as const;
 export type PathwayId = (typeof PATHWAYS)[number]["id"];
 
