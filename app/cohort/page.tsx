@@ -6,6 +6,8 @@ import { day, money } from "@/lib/cohort/format";
 import { Loading } from "@/components/cohort/ui";
 import CourseGrid from "@/components/cohort/CourseGrid";
 import Slider from "@/components/cohort/Slider";
+import { WelcomePlayer } from "@/components/lms/WelcomeVideo";
+import { COHORT_VIDEO } from "@/components/cohort/tour";
 import { Award, BriefcaseBusiness, CalendarDays, Compass, HandHeart, Users, UserRound, Wallet, Wrench, type LucideIcon } from "lucide-react";
 
 export type PublicCohort = {
@@ -89,24 +91,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap grid gap-10 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center" aria-labelledby="about">
+      <section className="wrap grid items-center gap-8 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="intro-video">
         <div>
-          <p className="kicker">SHE Tech Skills</p>
-          <h2 id="about" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">About SHE Tech Skills</h2>
-          <p className="mt-4 text-[0.95rem] leading-relaxed sm:text-lg">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/apply" className="btn">Apply Now</Link>
-            <a href="#eligibility" className="btn-quiet">Check eligibility</a>
-          </div>
+          <p className="kicker">Getting started</p>
+          <h2 id="intro-video" className="mt-2 text-3xl leading-[1.05] sm:text-4xl">How SHE Tech Skills works</h2>
+          <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
+          <Link href="/apply" className="btn mt-6">Apply Now</Link>
         </div>
-        <ul className="grid grid-cols-2 gap-4">
-          {BENEFITS.slice(0, 4).map((b, i) => (
-            <li key={b.title} className={`relative overflow-hidden rounded-xl ${i % 2 ? "mt-8" : ""}`}>
-              <div className="relative aspect-[4/5]"><Image src={b.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /></div>
-              <span className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-lg bg-white/90 px-3 py-2 text-sm font-semibold text-plum backdrop-blur"><b.icon aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />{b.title}</span>
-            </li>
-          ))}
-        </ul>
+        <WelcomePlayer video={COHORT_VIDEO} className="shadow-[0_24px_60px_-20px_rgb(214_45_136/0.45)]" />
       </section>
 
       {!data ? (
@@ -152,22 +144,21 @@ export default function Home() {
 
       <CourseGrid />
 
-      <Slider
-        id="how"
-        tone="blush"
-        kicker="From application to certificate"
-        title="How it works"
-        items={STEPS}
-        perView={4}
-        keyOf={(s) => s.title}
-        render={(s, i) => (
-          <div className="flex h-full flex-col rounded-xl border border-line bg-white p-6">
-            <span className="font-display text-5xl leading-none text-brand/25">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-6 text-xl">{s.title}</h3>
-            <p className="mt-1 text-sm">{s.text}</p>
-          </div>
-        )}
-      />
+      <section id="how" className="scroll-mt-28 bg-blush py-16 sm:py-20" aria-labelledby="how-title">
+        <div className="wrap">
+          <p className="kicker">From application to certificate</p>
+          <h2 id="how-title" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">How it works</h2>
+          <ol className="mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex h-full flex-col rounded-xl border border-line bg-white p-4">
+                <span className="font-display text-3xl leading-none text-brand/25">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
+                <p className="mt-1 text-[0.82rem] leading-snug">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section id="eligibility" className="wrap scroll-mt-28 py-16 sm:py-20" aria-labelledby="eligibility-title">
         <p className="kicker">Eligibility</p>
