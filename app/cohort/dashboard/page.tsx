@@ -31,7 +31,7 @@ export default function Dashboard() {
         <h1 className="title">{viewer ? `Welcome, ${viewer.firstName}!` : "Welcome!"}</h1>
         <p className="mt-1 text-sm">Choose a cohort to continue learning.</p>
       </header>
-      {cohorts.length === 0 ? <Notice>You are not in a cohort at the moment. <Link href="/" className="link">See open cohorts</Link></Notice> : (
+      {cohorts.length === 0 ? <Notice>You are not in a cohort at the moment. <Link href="/apply" className="link">Apply for a cohort</Link> or <Link href="/application" className="link">track your application</Link>.</Notice> : (
         <ul className="grid gap-4 md:grid-cols-2">
           {cohorts.map((c) => (
             <li key={c.id} className="panel">

@@ -15,7 +15,7 @@ type User = { firstName: string; lastName: string; username?: string; email?: st
 type MyCohort = { id: string; name: string; programme: string; communityEnabled?: boolean };
 
 // Pages anyone can open without signing in. They get the public website, not the sidebar.
-const PUBLIC = ["/", "/cohorts", "/application", "/pay", "/activate", "/showcase", "/verify", "/login", "/forgot", "/reset", "/consent", "/privacy"];
+const PUBLIC = ["/", "/apply", "/cohorts", "/application", "/pay", "/activate", "/showcase", "/verify", "/login", "/forgot", "/reset", "/consent", "/privacy"];
 // Sign-in pages with the pink side panel, which carries its own logo.
 const SPLIT = ["/login", "/activate"];
 export const ROLE_NAMES: Record<string, string> = {
@@ -319,7 +319,8 @@ function Website({ path, signedIn, children }: { path: string; signedIn: boolean
               <Link href="/showcase" className="text-plum hover:text-brand-dark">Showcase</Link>
               {signedIn ? <Link href="/dashboard" className="btn !min-h-9 !py-1">Dashboard</Link> : <>
                 <Link href="/login" className="text-brand-dark hover:underline">Sign in</Link>
-                <Link href="/#cohorts" className="btn !min-h-9 !py-1">Apply</Link>
+                <Link href="/application" className="text-plum hover:text-brand-dark">Track application</Link>
+                <Link href="/apply" className="btn !min-h-9 !py-1">Apply</Link>
               </>}
             </div>
           </div>

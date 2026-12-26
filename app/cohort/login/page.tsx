@@ -39,7 +39,7 @@ export default function Login() {
       <button className="btn" disabled={busy}>Sign in →</button>
       <Link href="/forgot" className="link justify-self-start">Forgot password</Link>
       {COHORT_DEMO_PASSWORD && <DemoAccounts accounts={TEST_ACCOUNTS} password={COHORT_DEMO_PASSWORD} busy={busy} onPick={(login) => signIn({ login, password: COHORT_DEMO_PASSWORD })} note="Staff accounts skip the authenticator step only where the test API allows it." />}
-      <p className="border-t border-line pt-5 text-sm">Not in a cohort yet? <Link href="/#cohorts" className="link">Apply Now</Link></p>
+      <p className="border-t border-line pt-5 text-sm">Not in a cohort yet? <Link href="/apply" className="link">Apply Now</Link> · <Link href="/application" className="link">Track your application</Link></p>
     </form>
     </Split>
   );

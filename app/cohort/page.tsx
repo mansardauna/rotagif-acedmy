@@ -79,7 +79,7 @@ export default function Home() {
             <div className="mt-4 flex w-full flex-col gap-8 md:flex-row md:items-end">
               <p className="m-0 max-w-2xl text-base leading-[160%] text-white/80 md:text-lg">Instructor-led AI and technology training for African girls and young women. Develop practical skills, collaborate with others and prepare for opportunities in the digital economy.</p>
               <div className="flex shrink-0 flex-wrap gap-3 md:ml-auto">
-                <a href="#cohorts" className="inline-flex items-center rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark">Apply Now</a>
+                <Link href="/apply" className="inline-flex items-center rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark">Apply Now</Link>
                 <a href="#tracks" className="inline-flex items-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-black hover:bg-gray-100">Explore learning tracks</a>
                 <a href="#how" className="inline-flex items-center rounded-full border border-white/60 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10">How it works</a>
               </div>
@@ -96,7 +96,7 @@ export default function Home() {
           <h2 id="about" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">About SHE Tech Skills</h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed sm:text-lg">Our cohort-based training programmes empower African girls and young women to develop practical AI, technology and digital skills through instructor-led learning, mentorship, hands-on projects and collaboration.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#cohorts" className="btn">Apply Now</a>
+            <Link href="/apply" className="btn">Apply Now</Link>
             <a href="#eligibility" className="btn-quiet">Check eligibility</a>
           </div>
         </div>
