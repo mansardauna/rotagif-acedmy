@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Brain, PenTool, Layout, Video, Code, Briefcase, CheckSquare, Headset, Search, Star, DollarSign, Share2 } from "lucide-react";
+import { Brain, PenTool, Layout, Video, Code, Briefcase, CheckSquare, Headset, Search, Star, DollarSign, Share2, Clock, MonitorPlay, UserCheck } from "lucide-react";
 import Slider from "./Slider";
 
 // Every ROTAGI learning track, with which ones are taking applications. Kept up to date by the content team.
@@ -131,18 +131,25 @@ export default function CourseGrid() {
       items={COURSES}
       keyOf={(c) => c.id}
       render={(c) => (
-        <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
-          <div className="relative aspect-[4/3] overflow-hidden bg-blush">
+        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(65_18_43/0.35)]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-blush">
             <Image src={c.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-            <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.available ? "bg-brand text-white" : "bg-white text-plum"}`}>{c.available ? "Applications open" : "Opening soon"}</span>
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#41122B]/60 to-transparent" />
+            <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold ${c.available ? "bg-brand text-white" : "bg-white/90 text-plum"}`}>{c.available ? "Applications open" : "Opening soon"}</span>
+            <span className="absolute bottom-3 left-3 grid size-8 place-items-center rounded-full bg-white text-brand-dark shadow-sm"><c.icon aria-hidden="true" size={15} strokeWidth={1.75} /></span>
           </div>
           <div className="flex flex-1 flex-col p-5">
-            <h3 className="text-xl">{c.title}</h3>
-            <p className="mt-1 flex-1 text-sm">{c.description}</p>
-            <div className="pt-5">
+            <h3 className="text-xl leading-snug">{c.title}</h3>
+            <p className="mt-1.5 text-sm text-ink/80">{c.description}</p>
+            <ul className="mt-4 grid gap-2 border-t border-line pt-4 text-[0.82rem]">
+              <li className="flex items-center gap-2"><MonitorPlay aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />Instructor-led sessions and practical projects</li>
+              <li className="flex items-center gap-2"><Clock aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />Duration to be confirmed for each intake</li>
+              <li className="flex items-center gap-2"><UserCheck aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />See published cohort requirements</li>
+            </ul>
+            <div className="mt-auto pt-5">
               {c.available && c.applyUrl
                 ? <a href={c.applyUrl} target="_blank" rel="noopener noreferrer" className="btn">Explore track →</a>
-                : <span className="text-sm text-ink/70">Not taking applications yet</span>}
+                : <span className="inline-flex items-center rounded-full bg-pale px-3 py-1 text-xs font-semibold text-plum">Applications opening soon</span>}
             </div>
           </div>
         </article>

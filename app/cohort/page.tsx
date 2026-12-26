@@ -6,6 +6,7 @@ import { day, money } from "@/lib/cohort/format";
 import { Loading } from "@/components/cohort/ui";
 import CourseGrid from "@/components/cohort/CourseGrid";
 import Slider from "@/components/cohort/Slider";
+import { Award, BriefcaseBusiness, CalendarDays, Compass, HandHeart, Users, UserRound, Wallet, Wrench, type LucideIcon } from "lucide-react";
 
 export type PublicCohort = {
   slug: string; programme: string; name: string; summary: string; startsOn: string; endsOn: string; timezone: string;
@@ -47,13 +48,13 @@ const ELIGIBILITY = [
   { title: "Safeguarding", text: "Parent or guardian consent is required for participants under 18." },
 ];
 
-const BENEFITS = [
-  { title: "Guided learning", text: "Learn with facilitators through structured sessions.", image: "/cohort-images/guided-curriculum.png" },
-  { title: "Practical experience", text: "Apply your skills to tasks and a capstone project.", image: "/cohort-images/hands-on-projects.png" },
-  { title: "Learning community", text: "Collaborate with peers and receive support.", image: "/cohort-images/community-networking.jpg" },
-  { title: "Career confidence", text: "Develop skills and evidence of your learning.", image: "/cohort-images/career-readiness.jpg" },
-  { title: "Mentorship", text: "Receive guidance as provided by your programme.", image: "/cohort-images/mentorship-support.jpg" },
-  { title: "Recognition", text: "Earn a certificate when completion requirements are met.", image: "/cohort-images/certificate-of-completion.jpg" },
+const BENEFITS: { title: string; icon: LucideIcon; text: string; image: string }[] = [
+  { title: "Guided learning", icon: Compass, text: "Learn with facilitators through structured sessions.", image: "/cohort-images/guided-curriculum.png" },
+  { title: "Practical experience", icon: Wrench, text: "Apply your skills to tasks and a capstone project.", image: "/cohort-images/hands-on-projects.png" },
+  { title: "Learning community", icon: Users, text: "Collaborate with peers and receive support.", image: "/cohort-images/community-networking.jpg" },
+  { title: "Career confidence", icon: BriefcaseBusiness, text: "Develop skills and evidence of your learning.", image: "/cohort-images/career-readiness.jpg" },
+  { title: "Mentorship", icon: HandHeart, text: "Receive guidance as provided by your programme.", image: "/cohort-images/mentorship-support.jpg" },
+  { title: "Recognition", icon: Award, text: "Earn a certificate when completion requirements are met.", image: "/cohort-images/certificate-of-completion.jpg" },
 ];
 
 const FAQ = [
@@ -88,8 +89,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee />
-
       <section className="wrap grid gap-10 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center" aria-labelledby="about">
         <div>
           <p className="kicker">SHE Tech Skills</p>
@@ -104,7 +103,7 @@ export default function Home() {
           {BENEFITS.slice(0, 4).map((b, i) => (
             <li key={b.title} className={`relative overflow-hidden rounded-xl ${i % 2 ? "mt-8" : ""}`}>
               <div className="relative aspect-[4/5]"><Image src={b.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /></div>
-              <span className="absolute inset-x-3 bottom-3 rounded-lg bg-white/90 px-3 py-2 text-sm font-semibold text-plum backdrop-blur">{b.title}</span>
+              <span className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-lg bg-white/90 px-3 py-2 text-sm font-semibold text-plum backdrop-blur"><b.icon aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />{b.title}</span>
             </li>
           ))}
         </ul>
@@ -125,24 +124,24 @@ export default function Home() {
           render={(c) => {
             const art = artFor(`${c.programme} ${c.name}`);
             return (
-              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
-                <div className="relative h-48 bg-blush">
-                  {art ? <Image src={art} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover" /> : <div className="cover !h-48" />}
-                  <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.open ? "bg-brand text-white" : "bg-white text-plum"}`}>{c.open ? "Applications open" : "In progress"}</span>
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_18px_40px_-20px_rgb(65_18_43/0.35)]">
+                <div className="relative h-44 overflow-hidden bg-blush">
+                  {art ? <Image src={art} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover transition-transform duration-500 group-hover:scale-105" /> : <div className="cover !h-44" />}
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#41122B]/80 via-[#41122B]/10 to-transparent" />
+                  <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold ${c.open ? "bg-brand text-white" : "bg-white/90 text-plum"}`}>{c.open ? "Applications open" : "In progress"}</span>
+                  <p className="absolute inset-x-4 bottom-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/90">SHE Tech Skills · {c.programme}</p>
                 </div>
-                <div className="flex flex-1 flex-col gap-3 p-5">
-                  <p className="kicker">{c.programme}</p>
-                  <h3 className="text-xl">{c.name}</h3>
-                  <p className="line-clamp-3 text-sm">{c.summary}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="chip">{day(c.startsOn)} to {day(c.endsOn)}</span>
-                    <span className="chip">Ages {c.minAge}{c.maxAge ? `–${c.maxAge}` : "+"}</span>
-                  </div>
-                  {c.fee && <p className="text-sm">Acceptance fee {money(c.fee.amount, c.fee.currency)}, paid only if you are offered a place{c.fee.waiversOffered && ". Waivers are available"}.</p>}
-                  {c.open && c.applicationsCloseAt && <p className="text-sm">Applications close {day(c.applicationsCloseAt)}.</p>}
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-xl leading-snug">{c.name}</h3>
+                  <p className="mt-1.5 line-clamp-3 text-sm text-ink/80">{c.summary}</p>
+                  <ul className="mt-4 grid gap-2 border-t border-line pt-4 text-[0.82rem]">
+                    <li className="flex items-center gap-2"><CalendarDays aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />{day(c.startsOn)} to {day(c.endsOn)}</li>
+                    <li className="flex items-center gap-2"><UserRound aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />Ages {c.minAge}{c.maxAge ? `–${c.maxAge}` : "+"}{c.open && c.applicationsCloseAt ? ` · Applications close ${day(c.applicationsCloseAt)}` : ""}</li>
+                    {c.fee && <li className="flex items-center gap-2"><Wallet aria-hidden="true" size={14} strokeWidth={1.75} className="shrink-0 text-brand" />Fee {money(c.fee.amount, c.fee.currency)}, only if offered a place{c.fee.waiversOffered && " · waivers available"}</li>}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                     {c.open ? <Link href={`/cohorts/${c.slug}`} className="btn">Apply Now</Link> : <span className="text-sm text-ink/70">Not taking applications</span>}
-                    <a href="#eligibility" className="btn-quiet">Check eligibility</a>
+                    <a href="#eligibility" className="text-sm font-semibold text-brand-dark hover:underline">Check eligibility</a>
                   </div>
                 </div>
               </article>
@@ -184,22 +183,23 @@ export default function Home() {
         </ul>
       </section>
 
-      <Slider
-        tone="blush"
-        kicker="What you get"
-        title="More than training"
-        items={BENEFITS}
-        keyOf={(b) => b.title}
-        render={(b) => (
-          <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white">
-            <div className="relative h-48"><Image src={b.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 90vw" className="object-cover" /></div>
-            <div className="p-5">
-              <h3 className="text-xl">{b.title}</h3>
-              <p className="mt-1 text-sm">{b.text}</p>
-            </div>
-          </article>
-        )}
-      />
+      <section className="bg-blush py-16 sm:py-20" aria-labelledby="benefits">
+        <div className="wrap">
+          <p className="kicker">What you get</p>
+          <h2 id="benefits" className="mt-2 text-4xl leading-[1.05] sm:text-5xl">More than training</h2>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {BENEFITS.map((b) => (
+              <li key={b.title} className="flex items-start gap-3.5 rounded-xl border border-line bg-white p-5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-pale text-brand-dark"><b.icon aria-hidden="true" size={15} strokeWidth={1.75} /></span>
+                <span>
+                  <h3 className="text-base font-semibold">{b.title}</h3>
+                  <p className="mt-0.5 text-sm">{b.text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="wrap grid gap-5 py-16 sm:py-20 md:grid-cols-2" aria-label="Showcase and learner stories">
         <div className="banner relative overflow-hidden rounded-2xl p-8 text-white sm:p-10">
@@ -234,23 +234,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  );
-}
-
-// A big scrolling band under the hero. The words run twice so the loop has no gap; it stands still for anyone who prefers less motion.
-const BAND = ["Live learning", "Practical projects", "Career development"];
-
-function Marquee() {
-  const words = [...BAND, ...BAND];
-  return (
-    <div className="marquee-band mt-10 overflow-hidden border-y-4 border-dashed border-white/40 bg-brand py-5 text-white sm:py-7" aria-label={BAND.join(", ")}>
-      <div className="marquee-band-track flex w-max" aria-hidden="true">
-        {words.map((w, i) => (
-          <span key={i} className="flex items-center gap-8 pr-8 font-display text-3xl uppercase leading-none sm:gap-12 sm:pr-12 sm:text-5xl lg:text-6xl">
-            {w}<span className="text-[#ffb3da]">●</span>
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }

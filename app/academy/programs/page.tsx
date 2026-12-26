@@ -18,19 +18,27 @@ export default function Programs() {
   const programs = getAllPrograms();
   const welcome = useWelcomeVideo();
   return (
-    <div className="wrap grid gap-16 pb-20">
-      <header className="max-w-3xl pt-4">
-        <p className="kicker">ROTAGI Academy · Self-paced learning</p>
-        <h1 className="mt-2 text-4xl leading-[1.05] sm:text-6xl">Learning Pathways</h1>
-        <p className="mt-4 text-[0.95rem] leading-relaxed">Online learning for African girls and young women. Explore AI, technology and digital skills, alongside courses in personal and professional development.</p>
-        <p className="mt-3 text-[0.95rem] leading-relaxed">Learn at your own pace with courses and interactive activities designed for your age and learning level.</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/" className="btn">Explore courses</Link>
-          <Link href="/register" className="btn-quiet">Get your learner pass</Link>
-          <Link href="/login" className="btn-quiet">Sign in</Link>
+    <>
+      {/* The same hero as the website's former programmes page (components/programs/ProgramsHero.tsx). */}
+      <section className="relative flex min-h-[400px] overflow-hidden bg-[#41122B] md:min-h-[500px] lg:mx-4 lg:rounded-lg">
+        <Image src="/programs-hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#41122B]/70" />
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-center px-6 py-16 text-center text-white lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">ROTAGI Academy · Self-paced learning</p>
+          <h1 className="mt-4 text-4xl uppercase leading-tight !text-white lg:text-6xl">Learning Pathways</h1>
+          <div className="mx-auto mt-4 max-w-2xl space-y-3 text-base text-gray-100 md:text-lg">
+            <p>Online learning for African girls and young women. Explore AI, technology and digital skills, alongside courses in personal and professional development.</p>
+            <p>Learn at your own pace with courses and interactive activities designed for your age and learning level.</p>
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/" className="inline-flex items-center rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white hover:bg-brand-dark">Explore courses</Link>
+            <Link href="/register" className="inline-flex items-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-black hover:bg-gray-100">Get your learner pass</Link>
+            <Link href="/login" className="inline-flex items-center rounded-full border border-white/60 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10">Sign in</Link>
+          </div>
         </div>
-      </header>
+      </section>
 
+    <div className="wrap grid gap-16 pb-20 pt-16">
       <section aria-labelledby="find">
         <h2 id="find" className="text-3xl leading-[1.05] sm:text-4xl">Find your learning pathway</h2>
         <p className="mt-3 text-[0.95rem]">Choose a pathway suited to your age group and learning journey.</p>
@@ -62,5 +70,6 @@ export default function Programs() {
         {welcome && <WelcomePlayer video={welcome} className="shadow-[0_24px_60px_-20px_rgb(214_45_136/0.45)]" />}
       </section>
     </div>
+    </>
   );
 }
